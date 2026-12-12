@@ -1,10 +1,10 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#f6efe6" />
-  <meta name="description" content="肺部 3D 教學頁：以肺臟 Blender 模型製作，可旋轉、縮放，切換外觀、透視與發炎模式，觀察氣管、支氣管、左右肺、發炎區與橫膈，並播放呼吸動畫。" />
+  <meta name="description" content="肺部 3D 教學頁：以肺臟 Blender 模型製作，可旋轉、縮放，切換外觀、透視與發炎模式，觀察氣管、支氣管、左右肺、發炎區與橫膈，並以吸氣、呼氣、連續呼吸三種模式觀察肺臟脹縮與橫膈升降。" />
   <title>肺部 3D｜呼吸系統構造</title>
   <style>
 /* 肺部 3D — bright flat teaching layout
@@ -49,7 +49,7 @@ button { font: inherit; color: inherit; }
 
 .app {
   display: grid;
-  grid-template-columns: clamp(322px, 23.5vw, 402px) minmax(0, 1fr);
+  grid-template-columns: clamp(340px, 27vw, 540px) minmax(0, 1fr);
   gap: 16px;
   height: 100vh;
   height: 100dvh;
@@ -60,9 +60,9 @@ button { font: inherit; color: inherit; }
 .rail {
   display: flex;
   flex-direction: column;
-  gap: clamp(10px, 1.15vh, 16px);
+  gap: clamp(16px, 2.2vh, 30px);
   min-height: 0;
-  padding: clamp(18px, 1.6vw, 26px);
+  padding: clamp(20px, 1.7vw, 30px);
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 20px;
@@ -71,13 +71,18 @@ button { font: inherit; color: inherit; }
   scrollbar-width: thin;
 }
 
+/* 內容少，視窗夠高時把四塊平均分佈，避免下方留一大片空白 */
+@media (min-height: 700px) and (min-width: 981px) {
+  .rail { justify-content: space-evenly; }
+}
+
 .brand { display: block; }
 
 .eyebrow {
-  margin: 0 0 4px;
-  font-size: 12.5px;
+  margin: 0 0 5px;
+  font-size: clamp(13px, .85vw, 17px);
   font-weight: 700;
-  letter-spacing: .16em;
+  letter-spacing: .18em;
   text-transform: uppercase;
   color: var(--accent);
 }
@@ -85,9 +90,9 @@ button { font: inherit; color: inherit; }
 .brand h1 {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: clamp(9px, .8vw, 14px);
   margin: 0;
-  font-size: clamp(32px, 2.1vw, 42px);
+  font-size: clamp(38px, 3.4vw, 68px);
   font-weight: 800;
   letter-spacing: .01em;
   line-height: 1.1;
@@ -105,8 +110,8 @@ button { font: inherit; color: inherit; }
 }
 
 .brand .sub {
-  margin: 7px 0 0;
-  font-size: 14px;
+  margin: 9px 0 0;
+  font-size: clamp(15px, 1.1vw, 22px);
   color: var(--muted);
   letter-spacing: .02em;
 }
@@ -115,24 +120,24 @@ button { font: inherit; color: inherit; }
 .modes {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  gap: clamp(7px, .8vw, 12px);
 }
 
 .mode {
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  padding: 11px 8px 10px;
+  gap: 4px;
+  padding: clamp(11px, 1.1vw, 20px) clamp(7px, .7vw, 12px);
   text-align: left;
   background: #fff;
   border: 1.5px solid var(--line);
-  border-radius: 13px;
+  border-radius: 14px;
   cursor: pointer;
   transition: background .18s, border-color .18s, box-shadow .18s, transform .18s;
 }
 
-.mode .m-name { font-size: 19px; font-weight: 800; letter-spacing: .04em; }
-.mode .m-sub { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+.mode .m-name { font-size: clamp(20px, 1.75vw, 34px); font-weight: 800; letter-spacing: .04em; }
+.mode .m-sub { font-size: clamp(13px, 1vw, 19px); color: var(--muted); white-space: nowrap; }
 
 .mode:hover { border-color: #d8c6b2; }
 .mode:focus-visible { outline: 3px solid #9bc4c0; outline-offset: 2px; }
@@ -144,63 +149,32 @@ button { font: inherit; color: inherit; }
 .mode.is-on[data-mode="covid"] { background: var(--green-soft); border-color: var(--green); box-shadow: 3px 3px 0 #dfe8cc; }
 .mode.is-on[data-mode="covid"] .m-name { color: #5a8130; }
 
-/* detail */
-.detail {
-  padding: 14px 15px 15px;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-left: 5px solid var(--accent);
-  border-radius: 13px;
-}
-
-.detail-step {
-  margin: 0 0 2px;
-  font-size: 12.5px;
-  font-weight: 700;
-  letter-spacing: .1em;
-  color: var(--accent);
-}
-
-.detail h2 {
-  margin: 0 0 6px;
-  font-size: clamp(21px, 1.4vw, 26px);
-  font-weight: 800;
-  line-height: 1.25;
-}
-
-.detail p:last-child {
-  margin: 0;
-  font-size: clamp(15px, .95vw, 16.5px);
-  line-height: 1.72;
-  color: #4d4239;
-}
-
 /* actions */
 .actions {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 7px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(7px, .7vw, 12px);
 }
 
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
-  min-height: 42px;
+  gap: 9px;
+  min-height: clamp(46px, 3.6vw, 74px);
   padding: 8px 6px;
   background: #fff;
   border: 1.5px solid var(--line);
-  border-radius: 11px;
-  font-size: 14.5px;
+  border-radius: 13px;
+  font-size: clamp(15px, 1.25vw, 23px);
   font-weight: 700;
   cursor: pointer;
   transition: background .16s, border-color .16s, box-shadow .16s;
 }
 
 .btn .dot {
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
   background: #d6c8b9;
   transition: background .16s;
@@ -213,106 +187,112 @@ button { font: inherit; color: inherit; }
 .btn.ghost { color: var(--muted); }
 .btn.ghost:hover { color: var(--ink); }
 
-/* air path */
-.path { padding-top: 2px; }
+/* breathing control */
+.breath {
+  padding: clamp(14px, 1.3vw, 26px);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
 
-.path-title {
-  margin: 0 0 6px;
-  font-size: 12.5px;
+.breath-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 clamp(8px, .8vw, 14px);
+}
+
+.breath-title {
+  margin: 0;
+  font-size: clamp(15px, 1.2vw, 23px);
   font-weight: 800;
   letter-spacing: .12em;
   color: #9a7c62;
 }
 
-.path ol {
-  margin: 0;
-  padding: 0 0 0 15px;
-  list-style: none;
-  border-left: 2px dashed #e6d6c3;
-}
-
-.path li {
-  position: relative;
-  display: flex;
+.breath-vol {
+  display: inline-flex;
   align-items: baseline;
-  gap: 8px;
-  padding: 2px 0;
-  line-height: 1.45;
+  gap: 7px;
+  font-size: clamp(13px, 1.05vw, 20px);
+  font-weight: 700;
+  letter-spacing: .04em;
+  color: var(--muted);
+  white-space: nowrap;
 }
 
-.path li::before {
-  content: "";
-  position: absolute;
-  left: -21px;
-  top: 8px;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #fff;
-  border: 2px solid var(--c, #c15f50);
-}
-
-.path li:nth-child(1) { --c: #b08356; }
-.path li:nth-child(2) { --c: #b08356; }
-.path li:nth-child(3) { --c: #c77c6d; }
-.path li:nth-child(4) { --c: #cf8f58; }
-.path li:nth-child(5) { --c: #6d9a3e; }
-
-.path b { font-size: 14px; font-weight: 800; white-space: nowrap; }
-.path span { font-size: 12.5px; color: var(--muted); }
-
-/* breathing note */
-.breath-note {
-  padding: 10px 12px 11px;
-  background: #fdf7f1;
-  border-left: 4px solid #e0b7ac;
-  border-radius: 0 10px 10px 0;
-}
-
-.bn-title {
-  margin: 0 0 4px;
-  font-size: 12.5px;
+.breath-vol b {
+  font-size: clamp(26px, 2.4vw, 46px);
   font-weight: 800;
-  letter-spacing: .1em;
-  color: #a8493c;
+  line-height: 1;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  transition: color .25s;
 }
 
-.breath-note p {
-  display: flex;
-  gap: 8px;
-  margin: 0 0 3px;
-  font-size: 12.5px;
-  line-height: 1.55;
-  color: #54473d;
-}
+.breath.is-ex .breath-vol b { color: #27736e; }
 
-.breath-note p:last-child { margin-bottom: 0; }
-.breath-note b { flex: none; font-weight: 800; color: #a8493c; }
-
-/* facts */
-.facts {
+.breath-modes {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
-  margin: auto 0 0;
-  padding: 12px 4px 0;
-  list-style: none;
-  border-top: 1px dashed #e3d4c2;
+  gap: clamp(6px, .6vw, 11px);
 }
 
-.facts li { display: flex; flex-direction: column; gap: 1px; padding-left: 10px; border-left: 3px solid #f0e3d4; }
-.facts li:nth-child(1) { border-left-color: #e8b9ae; }
-.facts li:nth-child(2) { border-left-color: #b7d3cf; }
-.facts li:nth-child(3) { border-left-color: #cfdcb3; }
-.facts b { font-size: clamp(20px, 1.3vw, 24px); font-weight: 800; line-height: 1.15; }
-.facts span { font-size: 12.5px; color: var(--muted); }
+.b-mode {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: clamp(12px, 1.25vw, 22px) 4px clamp(11px, 1.15vw, 20px);
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: 13px;
+  cursor: pointer;
+  transition: background .18s, border-color .18s, box-shadow .18s;
+}
 
-.note {
+.b-mode .b-name { font-size: clamp(17px, 1.5vw, 30px); font-weight: 800; letter-spacing: .02em; white-space: nowrap; }
+.b-mode .b-sub { font-size: clamp(12.5px, 1vw, 19px); color: var(--muted); white-space: nowrap; }
+
+.b-mode:hover { border-color: #d8c6b2; }
+.b-mode:focus-visible { outline: 3px solid #9bc4c0; outline-offset: 2px; }
+
+.b-mode.is-on[data-bm="inhale"] { background: var(--accent-soft); border-color: var(--accent); box-shadow: 3px 3px 0 #e9cfc9; }
+.b-mode.is-on[data-bm="inhale"] .b-name { color: #a3473a; }
+.b-mode.is-on[data-bm="exhale"] { background: var(--teal-soft); border-color: var(--teal); box-shadow: 3px 3px 0 #cfe3e0; }
+.b-mode.is-on[data-bm="exhale"] .b-name { color: #23706c; }
+.b-mode.is-on[data-bm="cycle"] { background: #e8eef6; border-color: var(--blue); box-shadow: 3px 3px 0 #d3e0ee; }
+.b-mode.is-on[data-bm="cycle"] .b-name { color: #35628f; }
+
+.breath-track {
+  height: clamp(9px, .75vw, 14px);
+  margin: clamp(9px, .9vw, 15px) 0 clamp(8px, .8vw, 13px);
+  background: #f4ebdf;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.breath-fill {
+  width: 0;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999px;
+  transition: background .25s;
+}
+
+.breath.is-ex .breath-fill { background: var(--teal); }
+
+.breath-state {
   margin: 0;
-  font-size: 12.5px;
-  line-height: 1.6;
-  color: #8a7b6d;
+  font-size: clamp(14px, 1.15vw, 21px);
+  line-height: 1.65;
+  color: #54473d;
+  text-wrap: balance;
 }
+
+.breath-state b { font-weight: 800; color: #a8493c; }
+.breath.is-ex .breath-state b { color: #23706c; }
 
 /* ------------------------------------------------------------------ stage */
 .stage {
@@ -396,13 +376,13 @@ button { font: inherit; color: inherit; }
   background: rgba(255, 253, 249, .9);
   border: 1px solid var(--line);
   border-radius: 12px;
-  font-size: 14.5px;
+  font-size: clamp(15px, 1.05vw, 21px);
   font-weight: 600;
   color: #4b4037;
 }
 
 .legend .lg { display: inline-flex; align-items: center; gap: 7px; }
-.legend i { width: 13px; height: 13px; border-radius: 4px; display: inline-block; }
+.legend i { width: .9em; height: .9em; min-width: 12px; min-height: 12px; border-radius: 4px; display: inline-block; }
 
 .breath-chip {
   position: absolute;
@@ -410,12 +390,12 @@ button { font: inherit; color: inherit; }
   right: 78px;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 16px 9px;
+  gap: 9px;
+  padding: 9px 17px 10px;
   background: rgba(255, 253, 249, .93);
   border: 1.5px solid #e3c9c2;
   border-radius: 999px;
-  font-size: 15px;
+  font-size: clamp(15px, 1.15vw, 22px);
   font-weight: 800;
   letter-spacing: .06em;
   color: #a8493c;
@@ -426,9 +406,21 @@ button { font: inherit; color: inherit; }
 }
 
 .breath-chip.is-on { opacity: 1; transform: none; }
-.breath-chip .bc-arrow { font-size: 17px; transition: transform .35s ease; }
+.breath-chip .bc-arrow { font-size: 1.15em; transition: transform .35s ease; }
 .breath-chip.is-ex .bc-arrow { transform: rotate(180deg); }
 .breath-chip.is-ex { color: #2f7d78; border-color: #c3dcda; }
+
+.breath-chip .bc-sub {
+  margin-left: 2px;
+  padding-left: 10px;
+  border-left: 1px solid #eadbd2;
+  font-size: clamp(13px, .92vw, 18px);
+  font-weight: 700;
+  letter-spacing: 0;
+  color: #8a7b6d;
+}
+
+.breath-chip.is-ex .bc-sub { border-left-color: #cfe2e0; color: #6e9b97; }
 
 .stage-hint {
   position: absolute;
@@ -436,10 +428,10 @@ button { font: inherit; color: inherit; }
   bottom: 22px;
   transform: translateX(-50%);
   margin: 0;
-  padding: 6px 13px;
+  padding: 7px 15px;
   border-radius: 999px;
   background: rgba(255, 253, 249, .78);
-  font-size: 12.5px;
+  font-size: clamp(13px, .95vw, 18px);
   color: #8a7b6d;
   white-space: nowrap;
   pointer-events: none;
@@ -491,25 +483,19 @@ button { font: inherit; color: inherit; }
 
 /* ------------------------------------------------------------- responsive */
 @media (max-height: 860px) and (min-width: 981px) {
-  .path { display: none; }
-  .facts { margin-top: auto; }
-  .rail { gap: 7px; padding: 18px; }
-  .detail p:last-child { line-height: 1.62; }
-  .facts { padding-top: 9px; }
+  .rail { gap: 10px; padding: 18px; }
 }
 
 @media (min-width: 1600px) {
   :root { --lab: 30px; }
-  .detail p:last-child { font-size: 17px; }
-  .legend { font-size: 17px; }
-  .stage-hint { font-size: 14px; }
-  .breath-chip { font-size: 18px; padding: 9px 18px 10px; }
+  .legend { font-size: clamp(15px, 1vw, 21px); }
+  .stage-hint { font-size: clamp(14px, .95vw, 18px); }
+  .breath-chip { font-size: clamp(16px, 1.1vw, 22px); padding: 9px 18px 10px; }
 }
 
 @media (max-width: 1180px) {
   :root { --lab: 22px; }
-  .app { grid-template-columns: 300px minmax(0, 1fr); }
-  .mode .m-sub { font-size: 12.5px; }
+  .app { grid-template-columns: clamp(320px, 30vw, 380px) minmax(0, 1fr); }
 }
 
 @media (max-width: 980px) {
@@ -533,6 +519,7 @@ button { font: inherit; color: inherit; }
   .legend { left: 14px; bottom: 14px; font-size: 13px; padding: 8px 11px; }
   .stage-hint { display: none; }
   .breath-chip { top: 14px; right: 66px; font-size: 14px; }
+  .breath-chip .bc-sub { display: none; }
 }
 
 @media (max-width: 640px) {
@@ -543,13 +530,7 @@ button { font: inherit; color: inherit; }
   .mode { padding: 9px 6px 8px; border-radius: 11px; }
   .mode .m-name { font-size: 16px; }
   .mode .m-sub { font-size: 12.5px; letter-spacing: -.02em; }
-  .detail { padding: 12px 13px 13px; }
-  .detail h2 { font-size: 20px; }
-  .detail p:last-child { font-size: 14.5px; line-height: 1.68; }
-  .btn { min-height: 40px; font-size: 13px; }
-  .facts b { font-size: 18px; }
-  .facts span { font-size: 12.5px; }
-  .note { font-size: 12.5px; }
+  .btn { min-height: 44px; }
   .legend { display: none; }
   .stage-hint { display: none; }
 }
@@ -620,45 +601,32 @@ button { font: inherit; color: inherit; }
         </button>
       </section>
 
-      <section class="detail" aria-live="polite">
-        <p class="detail-step" id="detailStep">整組呼吸器官</p>
-        <h2 id="detailName">肺 Lungs</h2>
-        <p id="detailText">空氣由鼻腔進入，經氣管、左右主支氣管分支成細支氣管，最後到達肺泡。肺泡壁只有一層細胞，氧氣在這裡擴散進血液，二氧化碳則擴散出來。</p>
+      <section class="breath" id="breathPanel" aria-label="呼吸模式">
+        <div class="breath-head">
+          <p class="breath-title">呼吸模式</p>
+          <span class="breath-vol">吸氣量 <b id="breathVol">0%</b></span>
+        </div>
+        <div class="breath-modes" role="group" aria-label="選擇呼吸模式">
+          <button type="button" class="b-mode" data-bm="inhale" aria-pressed="false">
+            <span class="b-name">吸氣</span><span class="b-sub">肺變大</span>
+          </button>
+          <button type="button" class="b-mode" data-bm="exhale" aria-pressed="false">
+            <span class="b-name">呼氣</span><span class="b-sub">肺變小</span>
+          </button>
+          <button type="button" class="b-mode is-on" data-bm="cycle" aria-pressed="true">
+            <span class="b-name">連續呼吸</span><span class="b-sub">持續循環</span>
+          </button>
+        </div>
+        <div class="breath-track" role="img" aria-label="吸氣量指示"><div class="breath-fill" id="breathFill"></div></div>
+        <p class="breath-state" id="breathState"><b>連續呼吸</b>：吸氣與呼氣反覆交替，橫膈持續上下來回。</p>
       </section>
 
       <div class="actions">
-        <button type="button" id="breathBtn" class="btn toggle is-on" aria-pressed="true"><span class="dot"></span>呼吸</button>
         <button type="button" id="labelsBtn" class="btn toggle is-on" aria-pressed="true"><span class="dot"></span>標示</button>
         <button type="button" id="spinBtn" class="btn toggle" aria-pressed="false"><span class="dot"></span>旋轉</button>
         <button type="button" id="resetBtn" class="btn ghost">回正</button>
       </div>
-
-      <section class="path" aria-label="空氣路徑">
-        <p class="path-title">空氣路徑</p>
-        <ol>
-          <li><b>鼻腔</b><span>過濾、加溫、加濕</span></li>
-          <li><b>喉</b><span>聲帶振動發聲</span></li>
-          <li><b>氣管</b><span>C 形軟骨撐開</span></li>
-          <li><b>支氣管</b><span>左右分支進肺</span></li>
-          <li><b>肺泡</b><span>氧氣與二氧化碳交換</span></li>
-        </ol>
-      </section>
-
-      <section class="breath-note" aria-label="呼吸動作">
-        <p class="bn-title">呼吸怎麼發生</p>
-        <p><b>吸氣</b><span>橫膈收縮下降，胸腔變大、壓力變小，空氣被吸進肺。</span></p>
-        <p><b>呼氣</b><span>橫膈放鬆上升，胸腔變小，空氣被擠出。</span></p>
-      </section>
-
-      <ul class="facts" aria-label="一般成人參考值">
-        <li><b>3 億</b><span>肺泡數</span></li>
-        <li><b>70 m²</b><span>交換面積</span></li>
-        <li><b>0.5 L</b><span>每次吸氣</span></li>
-      </ul>
-
-      <p class="note">COVID-19 肺部教材模型；綠色是發炎區的教學標示，不是真實顏色。數值為一般成人參考值，模型非實際比例。</p>
     </aside>
-
     <main class="stage" id="stage">
       <canvas id="scene" aria-label="3D 肺部模型，可拖曳旋轉、滾輪縮放"></canvas>
       <svg id="leaders" aria-hidden="true"></svg>
@@ -670,8 +638,10 @@ button { font: inherit; color: inherit; }
         <span class="lg"><i style="background:#6d9a3e"></i>發炎區</span>
       </div>
 
-      <div class="breath-chip" id="breathChip" aria-hidden="true"><span class="bc-arrow">↑</span><span id="breathText">吸氣</span></div>
-      <p class="stage-hint">拖曳旋轉 · 滾輪縮放 · 點標示看說明</p>
+      <div class="breath-chip" id="breathChip" aria-hidden="true">
+        <span class="bc-arrow">↑</span><span id="breathText">吸氣</span><span class="bc-sub" id="breathSub">胸腔變大 · 橫膈下降</span>
+      </div>
+      <p class="stage-hint">拖曳旋轉 · 滾輪縮放 · 點標示聚焦構造</p>
 
       <div class="loading" id="loading"><span class="ring" aria-hidden="true"></span>建立肺部模型</div>
       <div class="error" id="error" hidden>
@@ -5379,12 +5349,6 @@ THREE.GLTFLoader = GLTFLoader;
     PARTS[key].groups.forEach(function (g) { GROUP_PART[g] = key; });
   });
 
-  var MODE_TEXT = {
-    surface: { step: '整組呼吸器官', name: '肺 Lungs', text: '空氣由鼻腔進入，經氣管、左右主支氣管分支成細支氣管，最後到達肺泡。肺泡壁只有一層細胞，氧氣在這裡擴散進血液，二氧化碳則擴散出來。' },
-    xray: { step: '透視 · 內部構造', name: '氣道與血管', text: '肺臟被調淡，看見裡面的支氣管樹，以及纏繞在肺泡旁的肺靜脈（紅）與肺動脈（藍）。氣體交換就在這層薄膜上發生。' },
-    covid: { step: '發炎 · COVID-19', name: '發炎中的肺', text: '綠色標出這份模型裡的發炎區。肺泡發炎、積水後，氧氣通過肺泡壁與微血管的速度變慢，血液含氧量下降。' }
-  };
-
   var MODE_OPACITY = {
     surface: { leftlung: 1, rightlung: 1, larynx: 1, trachea: 1, bronchil: 1, bronchir: 1, artery: 0, vein: 0, inflaml: 0, inflamr: 0, diaphragm: 1 },
     xray: { leftlung: 0.15, rightlung: 0.15, larynx: 1, trachea: 0.9, bronchil: 1, bronchir: 1, artery: 1, vein: 1, inflaml: 0, inflamr: 0, diaphragm: 0.5 },
@@ -5399,23 +5363,50 @@ THREE.GLTFLoader = GLTFLoader;
   var svg = document.getElementById('leaders');
   var loadingEl = document.getElementById('loading');
   var errorEl = document.getElementById('error');
-  var detailStep = document.getElementById('detailStep');
-  var detailName = document.getElementById('detailName');
-  var detailText = document.getElementById('detailText');
   var breathChip = document.getElementById('breathChip');
   var breathText = document.getElementById('breathText');
+  var breathSub = document.getElementById('breathSub');
+  var breathPanel = document.getElementById('breathPanel');
+  var breathVolEl = document.getElementById('breathVol');
+  var breathFill = document.getElementById('breathFill');
+  var breathStateEl = document.getElementById('breathState');
 
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 這份模型的形變（morph）幅度偏小，吸到滿和呼到乾只差約 10%，
+  // 所以除了形變倍率，再多給肺臟一點均勻放大、橫膈一點垂直位移，
+  // 讓「肺變大 / 橫膈下降」在教學螢幕上一眼就能分辨。
+  var BREATH = {
+    inhale: 2.4,        // 連續呼吸：吸氣秒數
+    exhale: 2.9,        // 連續呼吸：呼氣秒數（吐氣比吸氣慢一點）
+    lungGain: 1.6,      // 肺臟形變倍率
+    lungScaleX: 0.03,   // 吸滿時肺臟左右加寬的比例
+    lungScaleY: 0.11,   // 吸滿時肺臟往下拉長的比例（以肺尖為定點）
+    lungScaleZ: 0.06,   // 吸滿時肺臟前後加厚的比例
+    diaGain: 1.55,      // 橫膈形變倍率（方向相反）
+    diaDrop: 0.8,       // 吸滿時橫膈額外下降的模型單位
+    diaAnchor: 0.34,    // 橫膈標示點隨呼吸上下移動（世界單位）
+    follow: 7.5,        // 連續呼吸追上目標的速度
+    ease: 3.2           // 單一模式收斂的速度
+  };
+  BREATH.cycle = BREATH.inhale + BREATH.exhale;
+
+  var BREATH_TEXT = {
+    inhale: { name: '吸氣', text: '：橫膈收縮下降、胸腔變大、壓力變小，空氣被吸進肺。' },
+    exhale: { name: '呼氣', text: '：橫膈放鬆上升、胸腔變小、壓力變大，空氣被擠出。' },
+    cycle: { name: '連續呼吸', text: '：吸氣與呼氣交替，橫膈持續上下來回。' }
+  };
 
   var state = {
     mode: 'surface',
     selected: null,
     labels: true,
     spin: false,
-    breath: !reduced,
-    breathingPhase: 0,
-    influence: 0,
-    forcedInfluence: null,
+    breathMode: reduced ? 'inhale' : 'cycle',
+    value: 0,        // 0 = 完全呼氣，1 = 完全吸氣
+    phase: 'inhale',
+    cycleT0: 0,
+    forced: null,    // 外部指定固定值（除錯用）
     ready: false
   };
 
@@ -5431,8 +5422,8 @@ THREE.GLTFLoader = GLTFLoader;
   var pointers = new Map();
   var pinchStart = 0;
   var pinchDist = 0;
-  var startedAt = 0;
-  var lastBreathSide = '';
+  var lastPhase = '';
+  var lastPct = -1;
 
   /* ------------------------------------------------------------------ three */
   function boot() {
@@ -5478,7 +5469,7 @@ THREE.GLTFLoader = GLTFLoader;
     buildUI();
     resize();
     loadModel();
-    startedAt = performance.now();
+    state.cycleT0 = performance.now();
     requestAnimationFrame(loop);
   }
 
@@ -5566,10 +5557,16 @@ THREE.GLTFLoader = GLTFLoader;
       });
 
       if (o.morphTargetInfluences && o.morphTargetInfluences.length) {
-        // The asset's shape key pairs "lungs inflated" with "diaphragm raised".
-        // Physiologically the diaphragm drops while the lungs inflate, so the
-        // diaphragm morph is driven in reverse.
-        morphMeshes.push({ mesh: o, invert: key === 'diaphragm' });
+        // 這份模型把「肺充氣」和「橫膈抬起」寫在同一組形變裡；生理上吸氣時
+        // 橫膈是往下壓的，所以橫膈的形變要反向驅動。
+        var record = { mesh: o, invert: key === 'diaphragm', basePos: o.position.clone(), pivot: null };
+        if (isLung) {
+          // 肺臟以「肺尖」為定點放大：吸氣時往下、往外長，肺尖不會頂到喉嚨。
+          if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+          var bb = o.geometry.boundingBox;
+          record.pivot = new THREE.Vector3((bb.min.x + bb.max.x) / 2, bb.max.y, (bb.min.z + bb.max.z) / 2);
+        }
+        morphMeshes.push(record);
       }
     });
 
@@ -5579,13 +5576,13 @@ THREE.GLTFLoader = GLTFLoader;
     state.ready = true;
     if (loadingEl) loadingEl.classList.add('is-gone');
     window.__APP_READY__ = true;
-    updateDetail(null);
-    updateBreathButton();
+    applyBreath(0);
+    updateBreathUI();
   }
 
   /* ------------------------------------------------------------------ mode */
   function setMode(mode) {
-    if (!MODE_TEXT[mode] || state.mode === mode) return;
+    if (!MODE_OPACITY[mode] || state.mode === mode) return;
     state.mode = mode;
     var buttons = document.querySelectorAll('.mode');
     for (var i = 0; i < buttons.length; i += 1) {
@@ -5627,9 +5624,8 @@ THREE.GLTFLoader = GLTFLoader;
 
     if (state.selected && PARTS[state.selected].modes.indexOf(state.mode) === -1) {
       select(null, false);
-    } else {
-      if (state.selected) select(state.selected, false);
-      updateDetail(state.selected);
+    } else if (state.selected) {
+      select(state.selected, false);
     }
     updateLegend();
   }
@@ -5690,11 +5686,14 @@ THREE.GLTFLoader = GLTFLoader;
     document.getElementById('spinBtn').addEventListener('click', function () {
       setSpin(!state.spin);
     });
-    document.getElementById('breathBtn').addEventListener('click', function () {
-      setBreathing(!state.breath);
-    });
+    var bmodes = document.querySelectorAll('.b-mode');
+    for (var j = 0; j < bmodes.length; j += 1) {
+      bmodes[j].addEventListener('click', function () {
+        setBreathMode(this.dataset.bm);
+      });
+    }
     document.getElementById('resetBtn').addEventListener('click', reset);
-    updateBreathButton();
+    updateBreathUI();
   }
 
   function setLabels(on) {
@@ -5713,18 +5712,48 @@ THREE.GLTFLoader = GLTFLoader;
     btn.setAttribute('aria-pressed', String(on));
   }
 
-  function setBreathing(on) {
-    state.forcedInfluence = null;
-    state.breath = on;
-    updateBreathButton();
+  /* 三種呼吸模式：吸氣（停在吸滿）、呼氣（停在吐乾）、連續呼吸（來回循環） */
+  function setBreathMode(mode) {
+    if (['inhale', 'exhale', 'cycle'].indexOf(mode) === -1) return;
+    state.breathMode = mode;
+    state.forced = null;
+    state.phase = mode === 'exhale' ? 'exhale' : 'inhale';
+    if (mode === 'cycle') {
+      // 從目前的吸氣量接回循環，避免切換時跳一下
+      state.cycleT0 = performance.now() - cycleOffsetFor(state.value) * 1000;
+    }
+    updateBreathUI();
   }
 
-  function updateBreathButton() {
-    var btn = document.getElementById('breathBtn');
-    btn.classList.toggle('is-on', state.breath);
-    btn.setAttribute('aria-pressed', String(state.breath));
-    breathChip.classList.toggle('is-on', state.breath && state.ready);
-    if (!state.breath) breathChip.classList.remove('is-ex');
+  function updateBreathUI() {
+    var buttons = document.querySelectorAll('.b-mode');
+    for (var i = 0; i < buttons.length; i += 1) {
+      var on = buttons[i].dataset.bm === state.breathMode;
+      buttons[i].classList.toggle('is-on', on);
+      buttons[i].setAttribute('aria-pressed', String(on));
+    }
+    var info = BREATH_TEXT[state.breathMode];
+    breathStateEl.innerHTML = '<b>' + info.name + '</b>' + info.text;
+    breathChip.classList.toggle('is-on', state.ready);
+    lastPhase = '';
+    updateBreathReadout();
+  }
+
+  function updateBreathReadout() {
+    var pct = Math.round(state.value * 100);
+    if (pct !== lastPct) {
+      lastPct = pct;
+      breathVolEl.textContent = pct + '%';
+      breathFill.style.width = pct + '%';
+    }
+    if (state.phase !== lastPhase) {
+      lastPhase = state.phase;
+      var inhaling = state.phase === 'inhale';
+      breathPanel.classList.toggle('is-ex', !inhaling);
+      breathChip.classList.toggle('is-ex', !inhaling);
+      breathText.textContent = inhaling ? '吸氣' : '呼氣';
+      breathSub.textContent = inhaling ? '胸腔變大 · 橫膈下降' : '胸腔變小 · 橫膈上升';
+    }
   }
 
   function buildLabels() {
@@ -5736,7 +5765,8 @@ THREE.GLTFLoader = GLTFLoader;
       el.dataset.key = key;
       el.tabIndex = 0;
       el.setAttribute('role', 'button');
-      el.setAttribute('aria-label', part.name + '，看說明');
+      el.setAttribute('aria-label', part.name + '，聚焦這個構造');
+      el.title = part.text;
       el.innerHTML = '<span class="dot"></span><span class="txt">' + part.name.split(' ')[0] + '</span>';
       el.addEventListener('click', function (e) {
         e.stopPropagation();
@@ -5774,20 +5804,6 @@ THREE.GLTFLoader = GLTFLoader;
     });
   }
 
-  function updateDetail(key) {
-    if (!key) {
-      var t = MODE_TEXT[state.mode];
-      detailStep.textContent = t.step;
-      detailName.textContent = t.name;
-      detailText.textContent = t.text;
-      return;
-    }
-    var part = PARTS[key];
-    detailStep.textContent = '構造 · ' + part.en;
-    detailName.textContent = part.name;
-    detailText.textContent = part.text;
-  }
-
   /* ------------------------------------------------------------------ selection */
   function select(key, focus) {
     state.selected = key;
@@ -5814,7 +5830,6 @@ THREE.GLTFLoader = GLTFLoader;
       });
       if (labels[k]) labels[k].el.classList.toggle('is-on', on);
     });
-    updateDetail(key);
     if (focus && key) {
       var p = PARTS[key];
       goal.tx = p.center[0];
@@ -5879,37 +5894,81 @@ THREE.GLTFLoader = GLTFLoader;
     }
   }
 
-  function applyMorph(value) {
-    state.influence = value;
+  // 把 0（完全呼氣）～1（完全吸氣）套到模型上：
+  // 肺臟放大、橫膈下降，兩種形變都乘上放大倍率，讓動作更明顯。
+  function applyBreath(value) {
+    state.value = value;
+    var lungInf = value * BREATH.lungGain;
+    var diaInf = (1 - value) * BREATH.diaGain;
+    var sx = 1 + BREATH.lungScaleX * value;
+    var sy = 1 + BREATH.lungScaleY * value;
+    var sz = 1 + BREATH.lungScaleZ * value;
     for (var i = 0; i < morphMeshes.length; i += 1) {
       var item = morphMeshes[i];
       var inf = item.mesh.morphTargetInfluences;
-      var v = item.invert ? 1 - value : value;
+      var v = item.invert ? diaInf : lungInf;
       for (var j = 0; j < inf.length; j += 1) inf[j] = v;
+      item.mesh.position.copy(item.basePos);
+      if (item.pivot) {
+        item.mesh.scale.set(sx, sy, sz);
+        item.mesh.position.x += item.pivot.x * (1 - sx);
+        item.mesh.position.y += item.pivot.y * (1 - sy);
+        item.mesh.position.z += item.pivot.z * (1 - sz);
+      }
+      if (item.invert) item.mesh.position.y -= BREATH.diaDrop * value;
     }
   }
 
+  function smoothStep(x) {
+    x = Math.max(0, Math.min(1, x));
+    return x * x * (3 - 2 * x);
+  }
+
+  function inverseSmoothStep(x) {
+    x = Math.max(0, Math.min(1, x));
+    var lo = 0;
+    var hi = 1;
+    for (var i = 0; i < 20; i += 1) {
+      var mid = (lo + hi) / 2;
+      if (smoothStep(mid) < x) lo = mid; else hi = mid;
+    }
+    return (lo + hi) / 2;
+  }
+
+  // 循環中「吸氣量 = value」出現在第幾秒
+  function cycleOffsetFor(value) {
+    if (value <= 0.5) return inverseSmoothStep(value) * BREATH.inhale;
+    return BREATH.inhale + inverseSmoothStep(1 - value) * BREATH.exhale;
+  }
+
   function stepBreathing(dt, now) {
-    if (state.forcedInfluence !== null) {
-      applyMorph(state.forcedInfluence);
+    if (state.forced !== null) {
+      applyBreath(state.forced);
+      updateBreathReadout();
       return;
     }
-    var period = 4.6;
-    var target = 0;
-    if (state.breath) {
-      state.breathingPhase = ((now - startedAt) / 1000) / period * Math.PI * 2;
-      target = 0.5 - 0.5 * Math.cos(state.breathingPhase);
-    }
-    var ease = 1 - Math.exp(-dt * (state.breath ? 6.5 : 3));
-    applyMorph(state.influence + (target - state.influence) * ease);
-    if (state.breath) {
-      var side = Math.sin(state.breathingPhase) > 0 ? 'in' : 'out';
-      if (side !== lastBreathSide) {
-        lastBreathSide = side;
-        breathChip.classList.toggle('is-ex', side === 'out');
-        breathText.textContent = side === 'in' ? '吸氣' : '呼氣';
+    var target;
+    if (state.breathMode === 'inhale') {
+      target = 1;
+      state.phase = 'inhale';
+    } else if (state.breathMode === 'exhale') {
+      target = 0;
+      state.phase = 'exhale';
+    } else {
+      var t = ((now - state.cycleT0) / 1000) % BREATH.cycle;
+      if (t < 0) t += BREATH.cycle;
+      if (t < BREATH.inhale) {
+        target = smoothStep(t / BREATH.inhale);
+        state.phase = 'inhale';
+      } else {
+        target = 1 - smoothStep((t - BREATH.inhale) / BREATH.exhale);
+        state.phase = 'exhale';
       }
     }
+    var k = state.breathMode === 'cycle' ? BREATH.follow : BREATH.ease;
+    var ease = reduced ? 1 : 1 - Math.exp(-dt * k);
+    applyBreath(state.value + (target - state.value) * ease);
+    updateBreathReadout();
   }
 
   function stepMaterials(dt) {
@@ -5976,7 +6035,12 @@ THREE.GLTFLoader = GLTFLoader;
       var part = PARTS[key];
       if (!rec) return;
       var hidden = rec.el.dataset.modeHidden === '1';
-      v.copy(rec.anchor).project(camera);
+      if (key === 'diaphragm') {
+        // 橫膈隨呼吸上下移動，標示點也跟著走，才不會浮在肌肉外面
+        v.set(rec.anchor.x, rec.anchor.y + BREATH.diaAnchor * (1 - 2 * state.value), rec.anchor.z).project(camera);
+      } else {
+        v.copy(rec.anchor).project(camera);
+      }
       var behind = v.z > 1;
       var ax = (v.x * 0.5 + 0.5) * w;
       var ay = (-v.y * 0.5 + 0.5) * h;
@@ -6148,7 +6212,9 @@ THREE.GLTFLoader = GLTFLoader;
     else if (e.key === '1') setMode('surface');
     else if (e.key === '2') setMode('xray');
     else if (e.key === '3') setMode('covid');
-    else if (e.key === 'b' || e.key === 'B') setBreathing(!state.breath);
+    else if (e.key === '4' || e.key === 'i' || e.key === 'I') setBreathMode('inhale');
+    else if (e.key === '5' || e.key === 'e' || e.key === 'E') setBreathMode('exhale');
+    else if (e.key === '6' || e.key === 'b' || e.key === 'B') setBreathMode('cycle');
     else if (e.key === 'l' || e.key === 'L') setLabels(!state.labels);
   });
 
@@ -6161,9 +6227,12 @@ THREE.GLTFLoader = GLTFLoader;
         selected: state.selected,
         labels: state.labels,
         spin: state.spin,
-        breathing: state.breath,
-        influence: Math.round(state.influence * 1000) / 1000,
-        diaphragmInfluence: Math.round((1 - state.influence) * 1000) / 1000,
+        breathing: state.breathMode,
+        phase: state.phase,
+        value: Math.round(state.value * 1000) / 1000,
+        influence: Math.round(state.value * 1000) / 1000,
+        lungInfluence: Math.round(state.value * BREATH.lungGain * 1000) / 1000,
+        diaphragmInfluence: Math.round((1 - state.value) * BREATH.diaGain * 1000) / 1000,
         morphMeshes: morphMeshes.length,
         bbox: (function () {
           if (!state.ready) return null;
@@ -6178,12 +6247,15 @@ THREE.GLTFLoader = GLTFLoader;
       };
     },
     setMode: setMode,
-    setBreathing: setBreathing,
+    setBreathMode: setBreathMode,
     setInfluence: function (v) {
-      state.breath = false;
-      updateBreathButton();
-      state.forcedInfluence = Math.max(0, Math.min(1, v));
-      applyMorph(state.forcedInfluence);
+      state.forced = Math.max(0, Math.min(1, v));
+      applyBreath(state.forced);
+      updateBreathReadout();
+    },
+    resume: function () {
+      state.forced = null;
+      setBreathMode(state.breathMode);
     },
     setLabels: setLabels,
     setSpin: setSpin,

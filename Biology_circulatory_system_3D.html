@@ -25,6 +25,7 @@
   --red:#a5311d;
   --red-line:#f2b2a4;
   --pad:20px;
+  --tool:46px;
 }
 
 html{font-size:clamp(14px,1.05vw,32px)}
@@ -378,16 +379,15 @@ h1{
   letter-spacing:.06em;
 }
 
-/* ------------------------------------------------------------------ fullscreen */
-.fs-btn{
+/* ------------------------------------------------------------------ tools: fullscreen + help */
+.fs-btn,.help-btn{
   position:fixed;
   top:calc(var(--pad) + 10px);
-  right:calc(var(--pad) + 10px);
   z-index:60;
   display:grid;
   place-items:center;
-  width:46px;
-  height:46px;
+  width:var(--tool);
+  height:var(--tool);
   padding:0;
   border:2px solid var(--line-strong);
   border-radius:14px;
@@ -395,16 +395,26 @@ h1{
   color:var(--ink);
   box-shadow:3px 3px 0 var(--shadow);
   cursor:pointer;
-  transition:transform .12s ease,box-shadow .12s ease,border-color .12s ease,color .12s ease;
+  transition:transform .12s ease,box-shadow .12s ease,border-color .12s ease,color .12s ease,background .12s ease;
 }
-.fs-btn:hover{
+.fs-btn{right:calc(var(--pad) + 10px)}
+.help-btn{
+  right:calc(var(--pad) + 10px);
+  font-family:inherit;
+  font-size:1.5rem;
+  font-weight:800;
+  line-height:1;
+}
+.has-fs .help-btn{right:calc(var(--pad) + 20px + var(--tool))}
+.fs-btn:hover,.help-btn:hover{
   transform:translate(-1px,-1px);
   border-color:var(--coral);
   color:var(--coral-deep);
   box-shadow:4px 4px 0 var(--shadow);
 }
-.fs-btn:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--shadow)}
-.fs-btn:focus-visible{outline:3px solid #2b1512;outline-offset:2px}
+.fs-btn:active,.help-btn:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--shadow)}
+.fs-btn:focus-visible,.help-btn:focus-visible{outline:3px solid #2b1512;outline-offset:2px}
+.help-btn[aria-expanded="true"]{border-color:var(--coral);background:var(--coral-soft);color:var(--coral-deep)}
 
 .fs-ico{display:block;width:21px;height:21px}
 .fs-collapse{display:none}
@@ -412,6 +422,101 @@ h1{
 .fs-btn.is-full .fs-collapse{display:block}
 
 [hidden]{display:none!important}
+
+/* 桌面版：心跳狀態標籤要避開右上角的工具鍵 */
+@media (min-width:901px){
+  #phase{right:calc(var(--tool) + 24px)}
+  .has-fs #phase{right:calc(var(--tool) * 2 + 34px)}
+}
+
+/* ------------------------------------------------------------------ help modal */
+.help-open,.help-open body{overflow:hidden}
+.help-modal{
+  position:fixed;
+  inset:0;
+  z-index:100;
+  display:flex;
+  padding:16px;
+  background:rgba(43,21,18,.5);
+  overflow:auto;
+}
+.help-card{
+  position:relative;
+  width:min(46rem,100%);
+  margin:auto;
+  max-height:calc(100vh - 32px);
+  max-height:calc(100dvh - 32px);
+  overflow:auto;
+  padding:1.1rem 1.3rem 1.2rem;
+  background:var(--card);
+  border:2px solid var(--line-strong);
+  border-radius:1.2rem;
+  box-shadow:6px 6px 0 var(--shadow);
+}
+.help-head{display:flex;align-items:center;justify-content:space-between;gap:.8rem}
+.help-head h2{margin:0;font-size:1.4rem;font-weight:800;letter-spacing:.05em}
+.help-x{
+  appearance:none;
+  flex:none;
+  width:2.2rem;
+  height:2.2rem;
+  padding:0;
+  border:2px solid var(--line);
+  border-radius:.7rem;
+  background:#fff;
+  color:var(--muted);
+  font-family:inherit;
+  font-size:1rem;
+  font-weight:800;
+  line-height:1;
+  cursor:pointer;
+  transition:transform .12s ease,box-shadow .12s ease,border-color .12s ease,color .12s ease;
+}
+.help-x:hover{transform:translate(-1px,-1px);border-color:var(--coral);color:var(--coral-deep);box-shadow:3px 3px 0 var(--shadow)}
+.help-x:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--shadow)}
+.help-x:focus-visible{outline:3px solid #2b1512;outline-offset:2px}
+.help-sub{margin:.3rem 0 .9rem;font-size:.92rem;font-weight:600;line-height:1.5;color:var(--muted)}
+.help-cols{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.help-box{
+  padding:.75rem .85rem .85rem;
+  border:2px solid var(--line);
+  border-radius:.9rem;
+  background:#fffaf7;
+}
+.help-box h3{
+  display:flex;
+  align-items:center;
+  gap:.4rem;
+  margin:0 0 .5rem;
+  font-size:1.08rem;
+  font-weight:800;
+  letter-spacing:.03em;
+  color:var(--coral-deep);
+}
+.help-box h3 svg{flex:none;width:1.4rem;height:1.4rem}
+.help-list{margin:0;padding:0;list-style:none;display:grid;gap:.42rem}
+.help-list li{
+  display:grid;
+  grid-template-columns:5.6rem minmax(0,1fr);
+  gap:.5rem;
+  font-size:.92rem;
+  font-weight:600;
+  line-height:1.5;
+  color:#4a322c;
+}
+.help-list b{font-weight:800;color:var(--ink)}
+.help-note{
+  margin:.85rem 0 0;
+  padding:.55rem .75rem;
+  border-radius:.7rem;
+  background:var(--coral-soft);
+  color:#6b3a30;
+  font-size:.88rem;
+  font-weight:600;
+  line-height:1.55;
+}
+.help-foot{display:flex;justify-content:flex-end;margin-top:.95rem}
+.help-ok{padding:.45rem 1.5rem}
 
 /* ------------------------------------------------------------------ compact desktop */
 @media (max-width:1180px){
@@ -456,14 +561,23 @@ h1{
 }
 
 @media (max-width:560px){
-  :root{--pad:11px}
+  :root{--pad:11px;--tool:40px}
   .app{gap:10px}
-  .fs-btn{width:40px;height:40px;border-radius:12px}
+  .fs-btn,.help-btn{border-radius:12px}
   .fs-ico{width:19px;height:19px}
+  .help-btn{font-size:1.3rem}
+  .help-card{padding:.9rem .9rem 1rem;border-radius:1rem}
+  .help-head h2{font-size:1.2rem}
+  .help-cols{grid-template-columns:1fr;gap:.6rem}
+  .help-list li{grid-template-columns:5rem minmax(0,1fr)}
   .lab{padding:.15rem .45rem;gap:.25rem;border-width:1.5px;font-size:.85rem}
   .lab .lab-dot{display:none}
   #phase{right:10px;top:10px}
   .btn{letter-spacing:0;padding:.4rem .2rem}
+}
+
+@media (max-width:380px){
+  .brand{padding-right:calc(var(--tool) * 2 + 28px)}
 }
 </style>
 </head>
@@ -538,6 +652,61 @@ h1{
     <path d="M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5" />
   </svg>
 </button>
+
+<button type="button" class="help-btn" id="helpBtn" aria-label="操作說明" title="操作說明" aria-haspopup="dialog" aria-expanded="false">？</button>
+
+<div class="help-modal" id="helpModal" hidden>
+  <div class="help-card" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="help-head">
+      <h2 id="helpTitle">操作說明</h2>
+      <button type="button" class="help-x" id="helpClose" aria-label="關閉操作說明">✕</button>
+    </div>
+    <p class="help-sub">用滑鼠或手指移動 3D 心臟模型，看看血液怎麼流動。</p>
+
+    <div class="help-cols">
+      <section class="help-box">
+        <h3>
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6.5" y="3" width="11" height="18" rx="5.5" />
+            <path d="M12 7v3.5" />
+          </svg>
+          滑鼠操作（電腦）
+        </h3>
+        <ul class="help-list">
+          <li><b>旋轉</b><span>按住左鍵拖曳</span></li>
+          <li><b>平移</b><span>按住右鍵拖曳，或按住 Shift＋左鍵拖曳</span></li>
+          <li><b>放大／縮小</b><span>轉動滾輪</span></li>
+          <li><b>回正面</b><span>在 3D 畫面上連點兩下，或按「回正面」</span></li>
+          <li><b>切換循環</b><span>按左側的 ① ② ③</span></li>
+        </ul>
+      </section>
+
+      <section class="help-box">
+        <h3>
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3.2" />
+            <path d="M12 3.5V6M12 18v2.5M3.5 12H6M18 12h2.5M6 6l1.8 1.8M16.2 16.2 18 18M18 6l-1.8 1.8M7.8 16.2 6 18" />
+          </svg>
+          手指操作（手機、平板）
+        </h3>
+        <ul class="help-list">
+          <li><b>旋轉</b><span>一根手指拖曳</span></li>
+          <li><b>平移</b><span>兩根手指一起拖曳</span></li>
+          <li><b>放大／縮小</b><span>兩根手指張開或捏合，可以同時平移</span></li>
+          <li><b>回正面</b><span>按「回正面」按鈕</span></li>
+          <li><b>切換循環</b><span>按 ① ② ③</span></li>
+          <li><b>捲動頁面</b><span>在 3D 畫面以外的地方滑動</span></li>
+        </ul>
+      </section>
+    </div>
+
+    <p class="help-note">小提醒：心臟被移到畫面外面時，按「回正面」就能找回來。</p>
+
+    <div class="help-foot">
+      <button type="button" class="btn primary help-ok" id="helpOk">關閉</button>
+    </div>
+  </div>
+</div>
 
 <script>/**
  * @license
@@ -1058,13 +1227,43 @@ function fitCamera() {
   var d2 = needW / (2 * Math.tan(vFov / 2) * aspect);
   cam.dist = Math.max(d1, d2);
 }
+// ---------- 操作說明視窗 ----------
+var helpOpen = false;
+var helpBtn = document.getElementById('helpBtn');
+var helpModal = document.getElementById('helpModal');
+var helpClose = document.getElementById('helpClose');
+var helpOk = document.getElementById('helpOk');
+function openHelp() {
+  if (!helpModal || helpOpen) return;
+  helpOpen = true;
+  drag = null;
+  helpModal.hidden = false;
+  document.documentElement.classList.add('help-open');
+  if (helpBtn) helpBtn.setAttribute('aria-expanded', 'true');
+  if (helpClose) helpClose.focus();
+}
+function closeHelp() {
+  if (!helpModal || !helpOpen) return;
+  helpOpen = false;
+  helpModal.hidden = true;
+  document.documentElement.classList.remove('help-open');
+  if (helpBtn) { helpBtn.setAttribute('aria-expanded', 'false'); helpBtn.focus(); }
+}
+if (helpBtn) helpBtn.addEventListener('click', openHelp);
+if (helpClose) helpClose.addEventListener('click', closeHelp);
+if (helpOk) helpOk.addEventListener('click', closeHelp);
+if (helpModal) helpModal.addEventListener('click', function (e) { if (e.target === helpModal) closeHelp(); });
+document.addEventListener('keydown', function (e) {
+  if ((e.key === 'Escape' || e.key === 'Esc') && helpOpen) closeHelp();
+});
+
 var drag = null;
 canvas.addEventListener('mousedown', function (e) {
   drag = { x: e.clientX, y: e.clientY, pan: e.button === 2 || e.shiftKey };
   e.preventDefault();
 });
 window.addEventListener('mousemove', function (e) {
-  if (!drag) return;
+  if (!drag || helpOpen) return;
   var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
   drag.x = e.clientX; drag.y = e.clientY;
   if (drag.pan) {
@@ -1080,6 +1279,7 @@ window.addEventListener('mousemove', function (e) {
 window.addEventListener('mouseup', function () { drag = null; });
 canvas.addEventListener('contextmenu', function (e) { e.preventDefault(); });
 window.addEventListener('wheel', function (e) {
+  if (helpOpen) return;
   if (e.target && e.target.closest && e.target.closest('.rail')) return;
   e.preventDefault();
   cam.dist = Math.max(0.25, Math.min(3.2, cam.dist * Math.exp(e.deltaY * 0.0012)));
@@ -1177,6 +1377,7 @@ if (fsBtn) {
   if (!fsRequest || !fsExit) {
     fsBtn.hidden = true;
   } else {
+    document.documentElement.classList.add('has-fs');
     fsBtn.addEventListener('click', function () {
       var p;
       try { p = fsCurrent() ? fsExit.call(document) : fsRequest.call(fsEl); } catch (err) { p = null; }

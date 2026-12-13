@@ -5471,8 +5471,9 @@ THREE.GLTFLoader = GLTFLoader;
   scene.add(fill);
 
   /* ---------------------------------------------------------------- layout */
-  var CELL = { pos: [-3.9, 2.55, 0], scale: 0.2 };
-  var LIVER = { pos: [2.7, 2.55, 0], scale: 1.45 };
+  // the liver sits on the viewer's left (the body's right side); the cell takes the right
+  var CELL = { pos: [3.9, 2.55, 0], scale: 0.2 };
+  var LIVER = { pos: [-2.7, 2.55, 0], scale: 1.45 };
   var KID = { scale: 0.72, L: [-1.75, -0.2, 0], R: [1.75, -0.2, 0] };
   var BLD = { pos: [0, -3.1, 0], scale: 0.62 };
 
@@ -5548,29 +5549,29 @@ THREE.GLTFLoader = GLTFLoader;
   var matTrunk = new THREE.MeshStandardMaterial({ color: 0xffffff, vertexColors: true, roughness: 0.42, metalness: 0, transparent: true, opacity: 0.62 });
 
   var cellC = CELL.pos;
-  var cellExit = [cellC[0] + 0.80, cellC[1] - 0.60, 0.08];
-  var liverPorta = [2.15, 1.98, 0.05];
-  var liverInner = [2.65, 2.45, 0.0];
-  var liverTop = [2.78, 3.38, -0.2];
+  var cellExit = [cellC[0] - 0.80, cellC[1] - 0.60, 0.08];
+  var liverPorta = [-2.15, 1.98, 0.05];
+  var liverInner = [-2.65, 2.45, 0.0];
+  var liverTop = [-2.78, 3.38, -0.2];
 
   var portalCurve = makeCurve([
-    [cellC[0] + 0.60, cellC[1] - 0.45, 0.06],
+    [cellC[0] - 0.60, cellC[1] - 0.45, 0.06],
     cellExit,
-    [-2.5, 1.48, 0.2],
-    [-1.2, 1.3, 0.25],
-    [0.3, 1.4, 0.25],
-    [1.45, 1.72, 0.15],
+    [2.5, 1.48, 0.2],
+    [1.2, 1.3, 0.25],
+    [-0.3, 1.4, 0.25],
+    [-1.45, 1.72, 0.15],
     liverPorta,
-    [2.42, 2.2, 0.0]
+    [-2.42, 2.2, 0.0]
   ]);
   makeTube(portalCurve, 0.085, matPortal, 90, 16);
 
   var trunkCurve = makeCurve([
-    [2.6, 3.0, -0.15],
+    [-2.6, 3.0, -0.15],
     liverTop,
-    [2.3, 3.95, -0.25],
-    [1.1, 4.05, -0.25],
-    [0.1, 3.65, -0.2],
+    [-2.3, 3.95, -0.25],
+    [-1.1, 4.05, -0.25],
+    [-0.1, 3.65, -0.2],
     [0, 2.6, -0.2],
     [0, 1.2, -0.15],
     [0, 0.35, -0.05]
@@ -5641,7 +5642,7 @@ THREE.GLTFLoader = GLTFLoader;
 
   (function () {
     // A: protein in the cell -> ammonia -> portal vein -> liver
-    var aCurve = makeCurve([[cellC[0] - 0.25, cellC[1] + 0.2, 0.05], [cellC[0] + 0.30, cellC[1] - 0.18, 0.06]]
+    var aCurve = makeCurve([[cellC[0] + 0.25, cellC[1] + 0.2, 0.05], [cellC[0] - 0.30, cellC[1] - 0.18, 0.06]]
       .concat(sampleCurve(portalCurve, 26), [liverInner]));
     mA.exit = tAt(aCurve, cellExit);
     FLOWS.push({
@@ -5778,18 +5779,18 @@ THREE.GLTFLoader = GLTFLoader;
   ];
 
   var CAMS = [
-    { theta: 0.0, phi: 1.5, dist: 15.8, t: [-0.35, 0.05, 0] },
-    { theta: 0.2, phi: 1.5, dist: 5.8, t: [-3.72, 2.45, 0] },
-    { theta: 0.0, phi: 1.5, dist: 12.2, t: [-0.45, 1.9, 0] },
-    { theta: -0.22, phi: 1.5, dist: 6.4, t: [2.6, 2.72, 0] },
-    { theta: 0.0, phi: 1.5, dist: 11.2, t: [0.45, 1.7, 0] },
-    { theta: 0.14, phi: 1.5, dist: 6.4, t: [-1.3, -0.25, 0] },
+    { theta: 0.0, phi: 1.5, dist: 15.8, t: [0.35, 0.05, 0] },
+    { theta: -0.2, phi: 1.5, dist: 5.8, t: [3.72, 2.45, 0] },
+    { theta: 0.0, phi: 1.5, dist: 12.2, t: [0.45, 1.9, 0] },
+    { theta: 0.22, phi: 1.5, dist: 6.4, t: [-2.6, 2.72, 0] },
+    { theta: 0.0, phi: 1.5, dist: 11.2, t: [-0.45, 1.7, 0] },
+    { theta: 0.14, phi: 1.5, dist: 6.4, t: [-1.3, -0.42, 0] },
     { theta: 0.0, phi: 1.5, dist: 6.2, t: [0, -2.6, 0] }
   ];
   var LEVELS = [0.55, 0.06, 0.06, 0.06, 0.06, 0.1, 0.74];
 
-  var view = { theta: 0, phi: 1.5, dist: 15.8, tx: -0.35, ty: 0.05, tz: 0 };
-  var goal = { theta: 0, phi: 1.5, dist: 15.8, tx: -0.35, ty: 0.05, tz: 0 };
+  var view = { theta: 0, phi: 1.5, dist: 15.8, tx: 0.35, ty: 0.05, tz: 0 };
+  var goal = { theta: 0, phi: 1.5, dist: 15.8, tx: 0.35, ty: 0.05, tz: 0 };
 
   function aspect() { return Math.max(0.3, camera.aspect || 1.4); }
   function fitDist(w, h, padW, padH) {
@@ -6034,12 +6035,12 @@ THREE.GLTFLoader = GLTFLoader;
 
   /* ---------------------------------------------------------------- labels */
   var LABELS = [
-    { key: 'cell', text: '細胞', tone: 'blue', side: 'left', at: [cellC[0] - 0.72, cellC[1] + 0.7, 0.2] },
-    { key: 'liver', text: '肝臟', tone: 'coral', side: 'right', at: [3.85, 3.05, 0.3] },
+    { key: 'cell', text: '細胞', tone: 'blue', side: 'right', at: [cellC[0] + 0.72, cellC[1] + 0.7, 0.2] },
+    { key: 'liver', text: '肝臟', tone: 'coral', side: 'left', at: [LIVER.pos[0] - 0.9, LIVER.pos[1] + 0.55, 0.3] },
     { key: 'adrenal', text: '腎上腺', tone: 'amber', side: 'left', at: kidneyPoint(KP.adrenalTop, -1, KID.L) },
     { key: 'kidneyL', text: '腎臟', tone: 'coral', side: 'left', at: kidneyPoint(KP.lateral, -1, KID.L) },
     { key: 'kidneyR', text: '腎臟', tone: 'coral', side: 'right', at: kidneyPoint(KP.lateral, 1, KID.R) },
-    { key: 'portal', text: '肝門靜脈', tone: 'blue', side: 'left', at: [-1.2, 1.3, 0.25] },
+    { key: 'portal', text: '肝門靜脈', tone: 'blue', side: 'right', at: [1.2, 1.3, 0.25] },
     { key: 'artery', text: '腎動脈', tone: 'red', side: 'right', at: [0, 0.95, -0.15] },
     { key: 'ureter', text: '輸尿管', tone: 'sand', side: 'left', at: [-1.02, -1.85, -0.1] },
     { key: 'bladder', text: '膀胱', tone: 'teal', side: 'right', at: [0.48, -3.02, 0.3] },

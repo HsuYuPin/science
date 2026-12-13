@@ -169,7 +169,7 @@ h1{
 .route{display:block}
 .route+.route{margin-top:.3rem}
 .route .chip{display:inline-block;margin-bottom:.1rem}
-.route-text{display:block;white-space:nowrap}
+.route-text{display:block}
 
 .chip{
   display:inline-block;
@@ -1024,6 +1024,10 @@ function updateLabels() {
     }
     L.el.style.display = ''; L.line.style.display = ''; L.dot.style.display = '';
     var tx = x + L.def.dx * labelK, ty = y + L.def.dy * labelK;
+    if (!L.w) { L.w = L.el.offsetWidth; L.h = L.el.offsetHeight; }
+    var hw = L.w / 2 + 6, hh = L.h / 2 + 6;
+    if (tx < hw) tx = hw; else if (tx > w - hw) tx = w - hw;
+    if (ty < hh) ty = hh; else if (ty > h - hh) ty = h - hh;
     L.el.style.left = tx + 'px'; L.el.style.top = ty + 'px';
     L.dot.setAttribute('cx', x); L.dot.setAttribute('cy', y);
     L.line.setAttribute('x1', x); L.line.setAttribute('y1', y);
@@ -1081,6 +1085,21 @@ window.addEventListener('wheel', function (e) {
   cam.dist = Math.max(0.25, Math.min(3.2, cam.dist * Math.exp(e.deltaY * 0.0012)));
 }, { passive: false });
 var touches = {};
+function findTouch(list, id) {
+  // Object.keys() 取得的是字串鍵，這裡要轉成字串再比對
+  for (var i = 0; i < list.length; i++) if (String(list[i].identifier) === id) return list[i];
+  return null;
+}
+// 雙指平移：兩根手指一起移動時，把畫面往同方向帶；移動範圍有上限，避免模型被甩出畫面
+function panBy(dx, dy) {
+  var k = cam.dist * 0.0016;
+  cam.target.x -= dx * k * Math.cos(cam.theta);
+  cam.target.z += dx * k * Math.sin(cam.theta);
+  cam.target.y += dy * k;
+  cam.target.x = Math.max(-0.45, Math.min(0.45, cam.target.x));
+  cam.target.y = Math.max(-0.45, Math.min(0.55, cam.target.y));
+  cam.target.z = Math.max(-0.30, Math.min(0.30, cam.target.z));
+}
 canvas.addEventListener('touchstart', function (e) {
   for (var i = 0; i < e.changedTouches.length; i++) {
     var t = e.changedTouches[i];
@@ -1091,21 +1110,23 @@ canvas.addEventListener('touchstart', function (e) {
 canvas.addEventListener('touchmove', function (e) {
   var ids = Object.keys(touches);
   if (ids.length === 1) {
-    var t = e.changedTouches[0];
-    var p = touches[t.identifier];
-    if (p) {
+    var t = findTouch(e.touches, ids[0]);
+    var p = touches[ids[0]];
+    if (t && p) {
       cam.theta -= (t.clientX - p.x) * 0.008;
       cam.phi = Math.max(-1.2, Math.min(1.2, cam.phi + (t.clientY - p.y) * 0.008));
       p.x = t.clientX; p.y = t.clientY;
     }
   } else if (ids.length >= 2) {
-    var a = e.changedTouches[0], b = e.changedTouches[1];
-    var pa = touches[a.identifier], pb = touches[b.identifier];
-    if (pa && pb) {
+    var ta = findTouch(e.touches, ids[0]), tb = findTouch(e.touches, ids[1]);
+    var pa = touches[ids[0]], pb = touches[ids[1]];
+    if (ta && tb && pa && pb) {
       var d0 = Math.hypot(pa.x - pb.x, pa.y - pb.y);
-      var d1 = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
-      if (d0 > 1) cam.dist = Math.max(0.25, Math.min(3.2, cam.dist * d0 / d1));
-      pa.x = a.clientX; pa.y = a.clientY; pb.x = b.clientX; pb.y = b.clientY;
+      var d1 = Math.hypot(ta.clientX - tb.clientX, ta.clientY - tb.clientY);
+      if (d0 > 1 && d1 > 1) cam.dist = Math.max(0.25, Math.min(3.2, cam.dist * d0 / d1));
+      panBy((ta.clientX + tb.clientX) / 2 - (pa.x + pb.x) / 2,
+            (ta.clientY + tb.clientY) / 2 - (pa.y + pb.y) / 2);
+      pa.x = ta.clientX; pa.y = ta.clientY; pb.x = tb.clientX; pb.y = tb.clientY;
     }
   }
   e.preventDefault();
@@ -1123,6 +1144,10 @@ function setMode(m) {
   modeBtns.forEach(function (b) { b.classList.toggle('active', b.dataset.mode === m); });
 }
 modeBtns.forEach(function (b) { b.addEventListener('click', function () { setMode(b.dataset.mode); }); });
+(function () {
+  var h = (window.location.hash || '').replace('#', '');
+  if (h === 'sys' || h === 'pulm' || h === 'all') setMode(h);
+})();
 document.getElementById('btnPlay').addEventListener('click', function () {
   state.playing = !state.playing;
   this.textContent = state.playing ? '暫停' : '播放';
@@ -1166,7 +1191,8 @@ if (fsBtn) {
 // ---------- resize ----------
 function resize() {
   var w = stage.clientWidth, h = stage.clientHeight;
-  labelK = Math.max(1, Math.min(2.6, w / 884));
+  labelK = Math.max(0.62, Math.min(2.6, w / 884));
+  labelEls.forEach(function (L) { L.w = 0; });
   renderer.setSize(w, h, false);
   camera.aspect = w / Math.max(1, h);
   camera.updateProjectionMatrix();

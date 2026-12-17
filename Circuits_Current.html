@@ -2,8 +2,11 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>串並聯綜合電路演示</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>串並聯綜合電路演示｜昱成自然</title>
+<meta name="author" content="昱成自然">
+<meta name="copyright" content="© 昱成自然｜教材作者，未經授權請勿轉載、改作或冒用">
+<!-- 作者：昱成自然｜本教材由昱成自然製作，版權所有，請勿盜用 -->
 <style>
   :root{
     --bg:#070b16;
@@ -14,61 +17,94 @@
     --amber:#fbbf24;
     --sky:#38bdf8;
     --green:#4ade80;
+    --panel-w:clamp(356px, 23vw, 420px);
   }
   *{box-sizing:border-box;}
+  html,body{margin:0;height:100%;}
   body{
-    margin:0;padding:16px;
+    overflow:hidden;
     background:radial-gradient(1600px 900px at 50% -10%, #152238 0%, var(--bg) 60%);
     color:var(--text);
     font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif;
-    min-height:100vh;
+  }
+  button{font-family:inherit;}
+
+  /* 固定為一個視窗高度的教學版面，電子白板上不必捲動即可看到完整電路。 */
+  #app{
+    position:fixed;inset:0;height:100dvh;overflow:hidden;
+    display:flex;flex-direction:column;
+    padding:calc(10px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));
+  }
+  .topbar{
+    flex:none;min-height:52px;margin-bottom:8px;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
   }
   h1{
-    font-size:24px;margin:0 0 16px;letter-spacing:1px;
-    display:flex;align-items:center;gap:12px;font-weight:600;
+    margin:0;min-width:0;font-size:clamp(24px, 2vw, 36px);line-height:1.22;letter-spacing:1px;
+    display:flex;align-items:center;gap:12px;font-weight:700;
   }
   h1::before{
-    content:"";width:8px;height:28px;border-radius:4px;
+    content:"";flex:none;width:8px;height:1.05em;border-radius:4px;
     background:linear-gradient(180deg,var(--amber),#f97316);
   }
-  .wrap{
-    max-width:1920px;
-    margin:0 auto;
-    display:grid;grid-template-columns:minmax(0, 1fr) 360px;gap:20px;
-    align-items:start;
+
+  /* 全螢幕按鈕：右上角、只有圖示；可及名稱放在 aria-label。 */
+  .icon-btn{
+    flex:none;width:52px;height:52px;padding:0;margin:0;
+    display:inline-flex;align-items:center;justify-content:center;
+    background:#131c2e;color:#f1f5f9;border:1px solid #31405e;border-radius:14px;
+    cursor:pointer;pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+    box-shadow:0 6px 18px rgba(0,0,0,.32);
+    transition:background .18s,border-color .18s,color .18s,transform .18s;
   }
-  @media (max-width:1150px){
-    .wrap{grid-template-columns:1fr;}
+  .icon-btn:hover{background:#1b2942;border-color:#475b80;color:#fff;}
+  .icon-btn:active{transform:scale(.96);}
+  .icon-btn:focus-visible{outline:3px solid var(--amber);outline-offset:3px;}
+  .icon-btn svg{display:block;width:27px;height:27px;}
+  .icon-btn .icon-exit{display:none;}
+  .icon-btn.is-fullscreen .icon-enter{display:none;}
+  .icon-btn.is-fullscreen .icon-exit{display:block;}
+
+  .wrap{
+    flex:1 1 auto;min-height:0;width:100%;max-width:2600px;margin:0 auto;
+    display:grid;grid-template-columns:minmax(0, 1fr) var(--panel-w);gap:16px;align-items:stretch;
   }
   .stage{
-    background:var(--card);
-    border:1px solid var(--border);
-    border-radius:18px;
-    padding:12px;
+    min-width:0;min-height:0;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+    padding:12px;background:var(--card);border:1px solid var(--border);border-radius:18px;
     box-shadow:0 12px 48px rgba(0,0,0,.45);
-    overflow:hidden;
   }
-  canvas{display:block;width:100%;height:auto;border-radius:12px;}
-  .side{display:flex;flex-direction:column;gap:16px;}
+  canvas{
+    display:block;max-width:100%;max-height:100%;
+    aspect-ratio:1400 / 850;object-fit:contain;
+    background:var(--bg);border-radius:12px;
+  }
+
+  .side{
+    min-width:0;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+    display:flex;flex-direction:column;gap:12px;
+    padding:1px 4px 2px 1px;scrollbar-width:thin;scrollbar-color:#334155 transparent;
+    /* 頁面右下角有作者浮水印，面板底部預留空間，避免量測結果被遮住。 */
+    margin-bottom:36px;
+  }
   .card{
-    background:var(--card);
-    border:1px solid var(--border);
-    border-radius:16px;
-    padding:18px 20px;
+    flex:none;background:var(--card);border:1px solid var(--border);border-radius:16px;
+    padding:clamp(13px, 1.05vw, 18px) clamp(14px, 1.1vw, 20px);
     box-shadow:0 10px 30px rgba(0,0,0,.35);
   }
   .card h2{
-    font-size:14px;margin:0 0 14px;color:var(--muted);
-    font-weight:600;letter-spacing:1.5px;
+    margin:0 0 10px;color:#a8b7ce;font-size:clamp(15px, .95vw, 18px);
+    line-height:1.3;font-weight:700;letter-spacing:1.2px;
   }
-  
-  .seg-group { display: flex; flex-direction: column; gap: 8px; }
+
+  .seg-group{display:flex;flex-direction:column;gap:8px;}
   .seg{display:flex;gap:6px;background:#0d1524;padding:6px;border-radius:12px;}
   .seg button{
-    flex:1;padding:10px 0;border:0;border-radius:8px;cursor:pointer;
-    background:transparent;color:var(--muted);
-    font-size:14px;font-weight:600;font-family:inherit;
-    transition:.18s;
+    flex:1;min-width:0;padding:10px 4px;border:0;border-radius:8px;cursor:pointer;
+    background:transparent;color:#9fb0c9;
+    font-size:clamp(13px, .98vw, 16.5px);font-weight:700;line-height:1.35;
+    transition:.18s;white-space:nowrap;
   }
   .seg button:hover{color:var(--text);background:#16223a;}
   .seg button.active{
@@ -77,40 +113,77 @@
     box-shadow:0 4px 14px rgba(251,191,36,.35);
   }
 
-  .ctrl{margin-bottom:16px; transition: opacity 0.3s;}
-  .ctrl.hidden{display: none;}
+  .ctrl{margin-bottom:9px;transition:opacity .3s;}
+  .ctrl:last-child{margin-bottom:0;}
+  .ctrl.hidden{display:none;}
   .ctrl-head{
-    display:flex;justify-content:space-between;align-items:baseline;
-    font-size:15px;margin-bottom:8px;color:#c3cfe2;
+    display:flex;justify-content:space-between;align-items:baseline;gap:10px;
+    margin-bottom:4px;color:#d2dcea;font-size:clamp(14px, 1.02vw, 18px);line-height:1.4;font-weight:500;
   }
-  .ctrl-head b{color:var(--amber);font-variant-numeric:tabular-nums;font-size:16px;}
+  .ctrl-head b{color:var(--amber);font-variant-numeric:tabular-nums;font-size:clamp(15px, 1.08vw, 19px);font-weight:700;white-space:nowrap;}
   input[type=range]{
-    width:100%;height:24px;accent-color:var(--amber);cursor:pointer;
-    background:transparent;
+    display:block;width:100%;height:28px;margin:0;accent-color:var(--amber);cursor:pointer;background:transparent;
   }
   .kv{
-    display:flex;justify-content:space-between;align-items:baseline;
-    padding:8px 0;font-size:15px;color:#c3cfe2;
+    display:flex;justify-content:space-between;align-items:baseline;gap:10px;
+    padding:6px 0;color:#d2dcea;font-size:clamp(14px, 1.02vw, 18px);line-height:1.45;font-weight:500;
   }
+  .kv span{min-width:0;}
   .kv b{
     font-variant-numeric:tabular-nums;font-family:ui-monospace,"Consolas",monospace;
-    color:#e2e8f0;font-size:16px;
+    color:#f1f5f9;font-size:clamp(15px, 1.08vw, 19px);font-weight:700;white-space:nowrap;
   }
-  .kv b.hi{color:var(--amber);font-size:18px;}
+  .kv b.hi{color:var(--amber);font-size:clamp(17px, 1.25vw, 22px);}
   .kv b.sky{color:var(--sky);}
-  hr{border:0;border-top:1px dashed #2c3a58;margin:10px 0;}
+  hr{border:0;border-top:1px dashed #2c3a58;margin:8px 0;}
+
+  /* 橫式：電阻面板收在右側，主電路獨占左側，兩者不重疊。 */
+  @media (orientation: landscape){
+    .wrap{grid-template-columns:minmax(0, 1fr) var(--panel-w);grid-template-rows:minmax(0, 1fr);}
+    .stage{height:100%;}
+  }
+
+  /* 直式：主電路在上、控制與量測面板移到下方，絕不遮住主要動畫。 */
+  @media (orientation: portrait){
+    #app{
+      padding:calc(8px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));
+    }
+    .topbar{min-height:46px;margin-bottom:6px;}
+    h1{font-size:clamp(23px, 3.8vw, 34px);gap:10px;}
+    .icon-btn{width:46px;height:46px;border-radius:13px;}
+    .icon-btn svg{width:24px;height:24px;}
+    .wrap{display:flex;flex-direction:column;gap:10px;}
+    .stage{
+      flex:0 1 auto;width:100%;height:auto;aspect-ratio:1400 / 850;max-height:56dvh;
+      padding:10px;border-radius:16px;
+    }
+    .side{flex:1 1 0;min-height:0;gap:10px;padding-right:3px;}
+  }
 </style>
 </head>
 <body>
 
-<h1>串並聯電路演示</h1>
+<div id="app">
+<header class="topbar">
+  <h1>串並聯電路演示</h1>
+  <button id="fullscreenBtn" class="icon-btn" type="button" aria-label="全螢幕" aria-pressed="false">
+    <svg class="icon-enter" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M4 9V5a1 1 0 0 1 1-1h4M20 9V5a1 1 0 0 0-1-1h-4M4 15v4a1 1 0 0 0 1 1h4M20 15v4a1 1 0 0 1-1 1h-4"
+            fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <svg class="icon-exit" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M9 4v4a1 1 0 0 1-1 1H4M15 4v4a1 1 0 0 0 1 1h4M9 20v-4a1 1 0 0 0-1-1H4M15 20v-4a1 1 0 0 1 1-1h4"
+            fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+</header>
 
 <div class="wrap">
   <div class="stage">
-    <canvas id="circuit"></canvas>
+    <canvas id="circuit" role="img" aria-label="串並聯電路圖，顯示電源、電阻、電壓與電流的即時數值"></canvas>
   </div>
 
-  <aside class="side">
+  <aside class="side" aria-label="電路控制與量測結果">
 
     <div class="card">
       <h2>電路模式</h2>
@@ -164,6 +237,7 @@
 
   </aside>
 </div>
+</div>
 
 <script>
 (function(){
@@ -172,7 +246,9 @@
   // ================= 基本設定 =================
   const cv  = document.getElementById('circuit');
   const ctx = cv.getContext('2d');
+  const stage = cv.parentElement;
   const W = 1400, H = 850;
+  const FONT_FAMILY = 'system-ui,-apple-system,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif';
 
   const COL = {
     bg:      '#0f172a',
@@ -194,13 +270,27 @@
   let phases = {};
 
   function setupCanvas(){
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    cv.width  = W * dpr;
-    cv.height = H * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const stageStyle = getComputedStyle(stage);
+    const availW = Math.max(0, stage.clientWidth - parseFloat(stageStyle.paddingLeft) - parseFloat(stageStyle.paddingRight));
+    const availH = Math.max(0, stage.clientHeight - parseFloat(stageStyle.paddingTop) - parseFloat(stageStyle.paddingBottom));
+    if (availW < 1 || availH < 1) return;
+
+    // 依可用空間等比例縮放，維持 1400:850，不裁切也不變形。
+    const fit = Math.min(availW / W, availH / H);
+    cv.style.width  = (W * fit) + 'px';
+    cv.style.height = (H * fit) + 'px';
+
+    // 依顯示尺寸與螢幕密度提高畫布解析度，讓放大後的文字保持清晰。
+    const dpr = window.devicePixelRatio || 1;
+    const renderScale = Math.max(1, Math.min(3, fit * dpr));
+    cv.width  = Math.round(W * renderScale);
+    cv.height = Math.round(H * renderScale);
+    ctx.setTransform(renderScale, 0, 0, renderScale, 0, 0);
   }
   setupCanvas();
   window.addEventListener('resize', setupCanvas);
+  window.addEventListener('orientationchange', setupCanvas);
+  if (window.ResizeObserver) new ResizeObserver(setupCanvas).observe(stage);
 
   // ================= 計算 =================
   function compute(){
@@ -287,12 +377,12 @@
       battery = { x:700, y:650, vertical:false };
       paths = [
         { key:'inner', pts:[[635,650],[300,650],[300,450],[1100,450],[1100,650],[765,650]], I:c.I1, color: COL.dot_blue, offset: 0 },
-        { key:'outer', pts:[[635,650],[300,650],[300,250],[1100,250],[1100,650],[765,650]], I:c.I2, color: COL.dot_orange, offset: 50 }
+        { key:'outer', pts:[[635,650],[300,650],[300,260],[1100,260],[1100,650],[765,650]], I:c.I2, color: COL.dot_orange, offset: 50 }
       ];
       resistors = [
-        { x:500, y:250, vertical:false, name:'₂', R:state.R2, I:c.I2, V:c.V2, side:'top' },
-        { x:900, y:250, vertical:false, name:'₃', R:state.R3, I:c.I3, V:c.V3, side:'top' },
-        { x:700, y:450, vertical:false, name:'₁', R:state.R1, I:c.I1, V:c.V1, side:'bottom' }
+        { x:500, y:260, vertical:false, name:'₂', R:state.R2, I:c.I2, V:c.V2, side:'top' },
+        { x:900, y:260, vertical:false, name:'₃', R:state.R3, I:c.I3, V:c.V3, side:'top' },
+        { x:700, y:450, vertical:false, name:'₁', R:state.R1, I:c.I1, V:c.V1, side:'right' }
       ];
     }
     else if (state.mode === 'mix2'){
@@ -315,7 +405,7 @@
   function drawText(text, x, y, opt){
     opt = opt || {};
     ctx.save();
-    ctx.font = (opt.bold ? '600 ' : '') + (opt.size || 20) + 'px system-ui,-apple-system,"Noto Sans TC",sans-serif';
+    ctx.font = (opt.bold ? '700 ' : '600 ') + (opt.size || 20) + 'px ' + FONT_FAMILY;
     ctx.fillStyle = opt.color || COL.text;
     ctx.textAlign = opt.align || 'center';
     ctx.textBaseline = 'middle';
@@ -378,24 +468,25 @@
       ctx.beginPath(); ctx.moveTo(x-25, y+25); ctx.lineTo(x+25, y+25); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(x, y+25); ctx.lineTo(x, y+65); ctx.stroke();
       
-      drawText('+', x+65, y-25, { color:'#fdba74', size:28, bold:true });
-      drawText('−', x+65, y+25, { color:'#fdba74', size:30, bold:true });
+      // 教室大字版：正負極墊高對比，電源數值改以右對齊靠左排列。
+      drawText('+', x+68, y-25, { color:'#fdba74', size:40, bold:true });
+      drawText('−', x+68, y+25, { color:'#fdba74', size:40, bold:true });
       
-      drawText('電源', x-120, y-25, { color:COL.sub, size:18 });
-      drawText(state.V.toFixed(1)+' V', x-120, y+5, { color:'#fdba74', size:20, bold:true });
-      drawText('I = ' + c.Itotal.toFixed(2) + ' A', x-120, y+35, { color:COL.amber, size:18, bold:true });
+      drawText('電源', x-55, y-50, { color:COL.text, size:30, bold:true, align:'right' });
+      drawText(state.V.toFixed(1)+' V', x-55, y-3, { color:'#fdba74', size:38, bold:true, align:'right' });
+      drawText('I = ' + c.Itotal.toFixed(2) + ' A', x-55, y+51, { color:COL.amber, size:34, bold:true, align:'right' });
     } else {
       ctx.beginPath(); ctx.moveTo(x-65, y); ctx.lineTo(x-25, y); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(x-25, y-45); ctx.lineTo(x-25, y+45); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(x+25, y-25); ctx.lineTo(x+25, y+25); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(x+25, y); ctx.lineTo(x+65, y); ctx.stroke();
       
-      drawText('+', x-25, y+65, { color:'#fdba74', size:28, bold:true });
-      drawText('−', x+25, y+65, { color:'#fdba74', size:30, bold:true });
+      drawText('+', x-25, y+68, { color:'#fdba74', size:40, bold:true });
+      drawText('−', x+25, y+68, { color:'#fdba74', size:40, bold:true });
       
-      drawText('電源', x, y+95, { color:COL.sub, size:18 });
-      drawText(state.V.toFixed(1)+' V', x, y+125, { color:'#fdba74', size:20, bold:true });
-      drawText('I = ' + c.Itotal.toFixed(2) + ' A', x, y+155, { color:COL.amber, size:18, bold:true });
+      // 下方空間有限，將「電源」與電壓合併為一行，維持大字且不超出畫布。
+      drawText('電源 ' + state.V.toFixed(1)+' V', x, y+116, { color:'#fdba74', size:35, bold:true });
+      drawText('I = ' + c.Itotal.toFixed(2) + ' A', x, y+160, { color:COL.amber, size:34, bold:true });
     }
     ctx.restore();
   }
@@ -429,22 +520,29 @@
     ctx.stroke();
     ctx.restore();
 
-    // 文字標籤維持原本固定偏移量，確保數值變化時文字不會上下跳動
-    let lx, ly1, ly2, ly3;
+    // 教室大字版標籤：固定間距，數值變化時不會跳動。
+    // 水平電阻置中對齊；垂直電阻改為靠右對齊（貼齊電阻左側），大字才不會壓到電阻。
+    let lx, ly1, ly2, ly3, align = 'center';
     if (r.side === 'bottom'){
       lx = r.x;
-      ly1 = r.y + 75; ly2 = r.y + 105; ly3 = r.y + 135;
+      ly1 = r.y + 68; ly2 = r.y + 116; ly3 = r.y + 160;
     } else if (r.side === 'top'){
       lx = r.x;
-      ly1 = r.y - 135; ly2 = r.y - 105; ly3 = r.y - 75;
+      ly1 = r.y - 162; ly2 = r.y - 113; ly3 = r.y - 65;
+    } else if (r.side === 'right'){
+      // 綜合 1 的 R₁ 正下方是電源，三行大字改排在電阻右側的空白區，避開電池符號。
+      lx = r.x + 88;
+      align = 'left';
+      ly1 = r.y + 64; ly2 = r.y + 111; ly3 = r.y + 154;
     } else {
-      lx = r.x - 130;
-      ly1 = r.y - 30; ly2 = r.y; ly3 = r.y + 30;
+      lx = r.x - 55;
+      align = 'right';
+      ly1 = r.y - 52; ly2 = r.y; ly3 = r.y + 50;
     }
 
-    drawText('V' + r.name + ' = ' + r.V.toFixed(2) + ' V', lx, ly1, { color:COL.green, size:20, bold:true });
-    drawText('I' + r.name + ' = ' + r.I.toFixed(2) + ' A', lx, ly2, { color:COL.amber, size:20, bold:true });
-    drawText('R' + r.name + ' = ' + r.R + ' Ω', lx, ly3, { color:COL.sky, size:20 });
+    drawText('V' + r.name + ' = ' + r.V.toFixed(2) + ' V', lx, ly1, { color:COL.green, size:38, bold:true, align });
+    drawText('I' + r.name + ' = ' + r.I.toFixed(2) + ' A', lx, ly2, { color:COL.amber, size:40, bold:true, align });
+    drawText('R' + r.name + ' = ' + r.R + ' Ω', lx, ly3, { color:COL.sky, size:34, bold:true, align });
   }
 
   function draw(scene){
@@ -456,7 +554,7 @@
     else if (state.mode === 'mix1') title = '綜合電路 1 (先串後並)';
     else if (state.mode === 'mix2') title = '綜合電路 2 (先並後串)';
 
-    drawText(title, W/2, 70, { color:'#e2e8f0', size:32, bold:true });
+    drawText(title, W/2, 44, { color:'#f1f5f9', size:48, bold:true });
 
     drawWires(scene.paths);
     drawCurrentDots(scene.paths);
@@ -551,10 +649,34 @@
   sR2.addEventListener('input', e => { state.R2 = parseFloat(e.target.value); updatePanel(); });
   sR3.addEventListener('input', e => { state.R3 = parseFloat(e.target.value); updatePanel(); });
 
+  // ================= 全螢幕切換 =================
+  const fullscreenBtn = document.getElementById('fullscreenBtn');
+
+  function syncFullscreenButton(){
+    const on = Boolean(document.fullscreenElement);
+    fullscreenBtn.classList.toggle('is-fullscreen', on);
+    fullscreenBtn.setAttribute('aria-pressed', String(on));
+    fullscreenBtn.setAttribute('aria-label', on ? '離開全螢幕' : '全螢幕');
+  }
+
+  fullscreenBtn.addEventListener('click', () => {
+    if (document.fullscreenElement) {
+      document.exitFullscreen().catch(() => {});
+    } else {
+      const request = document.documentElement.requestFullscreen();
+      if (request && request.catch) request.catch(() => {});
+    }
+  });
+  document.addEventListener('fullscreenchange', syncFullscreenButton);
+  syncFullscreenButton();
+
   updatePanel();
   requestAnimationFrame(loop);
 
 })();
 </script>
+
+<!-- 作者浮水印（請勿移除） -->
+<div id="yc-author-credit" role="note" aria-label="作者：昱成自然，版權所有，請勿盜用" style="position:fixed!important;left:auto!important;top:auto!important;right:10px!important;bottom:10px!important;z-index:2147483647!important;display:block!important;visibility:visible!important;opacity:.88!important;pointer-events:none!important;user-select:none!important;-webkit-user-select:none!important;margin:0!important;padding:4px 11px!important;border:1px solid rgba(255,255,255,.35)!important;border-radius:999px!important;background:rgba(15,23,42,.68)!important;color:#fff!important;font-family:'Noto Sans TC','Microsoft JhengHei','PingFang TC',sans-serif!important;font-size:12px!important;font-weight:600!important;line-height:1.5!important;letter-spacing:.5px!important;text-align:left!important;text-decoration:none!important;text-transform:none!important;white-space:nowrap!important;width:auto!important;height:auto!important;max-width:none!important;min-width:0!important;min-height:0!important;overflow:visible!important;float:none!important;transform:none!important;box-shadow:0 2px 10px rgba(0,0,0,.28)!important;box-sizing:content-box!important;text-indent:0!important;direction:ltr!important;">作者：昱成自然</div>
 </body>
 </html>

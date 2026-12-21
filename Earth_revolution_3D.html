@@ -41,7 +41,7 @@
     backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
     transition:.18s;
   }
-  #mobileTools #fsBtn{width:40px;height:36px;padding:0;display:grid;place-items:center;flex:0 0 auto;}
+  #mobileTools #fsBtn{width:44px;height:44px;padding:0;display:grid;place-items:center;flex:0 0 auto;border-radius:12px;}
   #fsBtn .fs-icon{display:block;width:20px;height:20px;pointer-events:none;}
   #fsBtn .fs-collapse{display:none;}
   #fsBtn.is-fullscreen .fs-expand{display:none;}
@@ -51,7 +51,7 @@
 
   #chiayiPauseBtn {
     position: fixed;
-    top: 56px;
+    top: 120px;
     right: 14px;
     width: 38px;
     height: 32px;
@@ -83,7 +83,7 @@
   }
 
   #infoBox{
-    position:fixed;top:108px;right:14px;width:268px;max-width:calc(100vw - 28px);
+    position:fixed;top:160px;right:14px;width:268px;max-width:calc(100vw - 28px);
     background:rgba(8,18,34,.95);
     border:1px solid rgba(110,170,240,.45);
     border-radius:12px;padding:14px 16px;
@@ -307,7 +307,7 @@
     }
     #mobileTools { top:calc(10px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right)); }
     #chiayiPauseBtn {
-      top:calc(50px + env(safe-area-inset-top));
+      top:calc(116px + env(safe-area-inset-top));
       right:calc(10px + env(safe-area-inset-right));
       width:36px;height:32px;
     }
@@ -336,7 +336,8 @@
       padding:13px 15px 12px;gap:9px;
     }
     #mobileTools { top:calc(12px + env(safe-area-inset-top));right:calc(14px + env(safe-area-inset-right)); }
-    #chiayiPauseBtn { top:calc(56px + env(safe-area-inset-top));right:calc(14px + env(safe-area-inset-right)); }
+    #chiayiPauseBtn { top:calc(120px + env(safe-area-inset-top));right:calc(14px + env(safe-area-inset-right)); }
+    #infoBox { top:calc(168px + env(safe-area-inset-top)); }
   }
 
   /* 小螢幕小幅橫式：壓縮左側控制列，避免遮住天球 */
@@ -352,10 +353,9 @@
     #orbitRow { display:none; }
     .btns.seasons button, .btns.four-btns button { font-size:11px;padding:6px 1px; }
     #mobileTools button { padding:7px 10px;font-size:15px;line-height:1; }
-    #mobileTools #fsBtn { width:36px;height:30px;padding:0; }
     #chiayiPauseBtn {
-      top:calc(46px + env(safe-area-inset-top));
-      right:calc(10px + env(safe-area-inset-right));
+      top:calc(116px + env(safe-area-inset-top));
+      right:calc(14px + env(safe-area-inset-right));
       width:34px;height:28px;font-size:13px;
     }
     #infoBox { display:none !important; }
@@ -373,10 +373,232 @@
 
   /* 手機直式：保留最大動畫空間 */
   @media (max-width: 768px) and (orientation: portrait) {
-    #mobileTools #fsBtn { width:38px;height:34px; }
     .btns.seasons button, .btns.four-btns button { font-size:11px;padding:7px 1px; }
     .track-toggle { font-size:11.5px;padding:8px 8px; }
   }
+</style>
+<style id="ycd-lesson-donate-style">
+/* 昱成自然｜教學 HTML 小額贊助圖示按鈕、是／否詢問與既定贊助彈窗
+   彈窗沿用 D:\DHS_workspace\shared\donate-button 的紙質配色、標題與五個綠界連結。 */
+.ycd-lesson-donate-dock {
+  position: fixed;
+  top: calc(64px + env(safe-area-inset-top));
+  right: calc(10px + env(safe-area-inset-right));
+  z-index: 2147483000;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  pointer-events: none;
+}
+.ycd-lesson-donate-dock > * { pointer-events: auto; }
+
+.ycd-donate-button.ycd-donate-icon {
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  border: 1.5px solid var(--line, #1d2832);
+  border-radius: 12px;
+  background: var(--paper, #fffaf0);
+  color: var(--ink, #19232d);
+  box-shadow: 3px 3px 0 var(--shadow, rgba(11, 22, 32, 0.18));
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+.ycd-donate-button.ycd-donate-icon:hover { background: var(--paper-2, #f4ead8); }
+.ycd-donate-button.ycd-donate-icon:active {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 var(--shadow, rgba(11, 22, 32, 0.18));
+}
+.ycd-donate-button.ycd-donate-icon svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ycd-donate-button.ycd-donate-icon:focus-visible,
+.ycd-donate-dialog button:focus-visible,
+.ycd-donate-dialog a:focus-visible,
+.ycd-donate-confirm button:focus-visible {
+  outline: 3px solid #1b7fd6;
+  outline-offset: 3px;
+}
+
+.ycd-donate-dialog,
+.ycd-donate-confirm {
+  box-sizing: border-box;
+  margin: auto;
+  border: 1.5px solid var(--line, #1d2832);
+  border-radius: 18px;
+  background: var(--paper, #fffaf0);
+  color: var(--ink, #19232d);
+  box-shadow: 8px 8px 0 rgba(11, 22, 32, 0.28);
+  overflow: auto;
+  font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", "Heiti TC", sans-serif;
+  color-scheme: light;
+}
+.ycd-donate-dialog *,
+.ycd-donate-confirm * { box-sizing: border-box; }
+.ycd-donate-dialog::backdrop,
+.ycd-donate-confirm::backdrop { background: rgba(7, 14, 22, 0.58); }
+
+.ycd-donate-dialog {
+  width: min(470px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 22px 24px 20px;
+}
+.ycd-donate-dialog-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+.ycd-donate-kicker {
+  margin: 0;
+  color: var(--ink-muted, #69737a);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+.ycd-donate-close {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1.5px solid var(--line, #1d2832);
+  border-radius: 10px;
+  background: var(--paper, #fffaf0);
+  color: var(--ink, #19232d);
+  box-shadow: 2px 2px 0 var(--shadow, rgba(11, 22, 32, 0.18));
+  cursor: pointer;
+}
+.ycd-donate-close:hover { background: var(--paper-2, #f4ead8); }
+.ycd-donate-close svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ycd-donate-dialog h2 {
+  margin: 0 0 14px;
+  padding: 0;
+  color: var(--ink, #19232d);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+}
+.ycd-donate-amounts {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin: 4px 0 14px;
+}
+.ycd-donate-amount {
+  min-height: 44px;
+  padding: 6px 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--line, #1d2832);
+  border-radius: 11px;
+  background: #fffdf8;
+  color: var(--ink, #19232d);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 var(--shadow, rgba(11, 22, 32, 0.18));
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+.ycd-donate-amount:hover { background: var(--paper-2, #f4ead8); }
+.ycd-donate-amount:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--shadow, rgba(11, 22, 32, 0.18));
+}
+
+.ycd-donate-confirm {
+  width: min(320px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 22px 24px 20px;
+  text-align: center;
+}
+.ycd-donate-confirm-title {
+  margin: 0 0 18px;
+  padding: 0;
+  color: var(--ink, #19232d);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+.ycd-donate-confirm-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.ycd-donate-confirm-actions button {
+  min-width: 92px;
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 1.5px solid var(--line, #1d2832);
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 2px 2px 0 var(--shadow, rgba(11, 22, 32, 0.18));
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+.ycd-donate-no {
+  background: #fffdf8;
+  color: var(--ink, #19232d);
+}
+.ycd-donate-no:hover { background: var(--paper-2, #f4ead8); }
+.ycd-donate-yes {
+  background: var(--ink, #19232d);
+  color: var(--paper, #fffaf0);
+}
+.ycd-donate-yes:hover { background: #2b3947; }
+.ycd-donate-confirm-actions button:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--shadow, rgba(11, 22, 32, 0.18));
+}
+
+@media (max-width: 520px) {
+  .ycd-donate-dialog {
+    width: min(470px, calc(100vw - 24px));
+    padding: 18px 18px 16px;
+  }
+  .ycd-donate-dialog h2 { font-size: 20px; }
+  .ycd-donate-amounts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ycd-donate-confirm {
+    width: min(300px, calc(100vw - 24px));
+    padding: 18px 18px 16px;
+  }
+  .ycd-donate-confirm-title { font-size: 18px; }
+}
 </style>
 </head>
 <body>
@@ -3018,5 +3240,140 @@ animate();
 
 <!-- 作者浮水印（請勿移除） -->
 <div id="yc-author-credit" role="note" aria-label="作者：昱成自然" style="position:fixed!important;left:auto!important;top:auto!important;right:max(10px, env(safe-area-inset-right))!important;bottom:max(10px, env(safe-area-inset-bottom))!important;z-index:2147483647!important;display:block!important;visibility:visible!important;opacity:.9!important;pointer-events:none!important;user-select:none!important;-webkit-user-select:none!important;margin:0!important;padding:4px 11px!important;border:1px solid rgba(255,255,255,.35)!important;border-radius:999px!important;background:rgba(15,23,42,.72)!important;color:#fff!important;font-family:'Noto Sans TC','Microsoft JhengHei','PingFang TC',sans-serif!important;font-size:12px!important;font-weight:600!important;line-height:1.5!important;letter-spacing:.5px!important;text-align:left!important;text-decoration:none!important;text-transform:none!important;white-space:nowrap!important;width:auto!important;height:auto!important;max-width:none!important;min-width:0!important;min-height:0!important;overflow:visible!important;float:none!important;transform:none!important;box-shadow:0 2px 10px rgba(0,0,0,.28)!important;box-sizing:border-box!important;text-indent:0!important;direction:ltr!important;">作者：昱成自然</div>
+<div id="ycd-lesson-donate-dock" class="ycd-lesson-donate-dock" data-ycd-dock>
+  <button type="button" id="ycdDonateBtn" class="ycd-donate-button ycd-donate-icon" data-ycd-donate="confirm" data-ycd-icon="thumbs-up" aria-label="小額贊助" aria-haspopup="dialog" aria-controls="ycdDonateConfirm">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" data-ycd-icon="thumbs-up">
+        <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/>
+      </svg>
+  </button>
+</div>
+
+<dialog id="ycdDonateConfirm" class="ycd-donate-confirm" role="alertdialog" aria-modal="true" aria-labelledby="ycdDonateConfirmTitle">
+  <p id="ycdDonateConfirmTitle" class="ycd-donate-confirm-title">是否要小額贊助？</p>
+  <div class="ycd-donate-confirm-actions">
+    <button type="button" class="ycd-donate-no" data-ycd-confirm-no>否</button>
+    <button type="button" class="ycd-donate-yes" data-ycd-confirm-yes>是</button>
+  </div>
+</dialog>
+
+<dialog id="ycdDonateDialog" class="ycd-donate-dialog" aria-labelledby="ycdDonateTitle">
+  <div class="ycd-donate-dialog-top">
+    <p class="ycd-donate-kicker">小額贊助</p>
+    <button type="button" class="ycd-donate-close" data-ycd-close aria-label="關閉小額贊助">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M6 6l12 12M18 6L6 18"/>
+      </svg>
+    </button>
+  </div>
+  <h2 id="ycdDonateTitle">支持科學教材繼續更新</h2>
+  <div class="ycd-donate-amounts" role="group" aria-label="贊助金額">
+    <a class="ycd-donate-amount" data-amount="100" href="https://p.ecpay.com.tw/668834C" target="_blank" rel="noopener noreferrer">NT$100</a>
+    <a class="ycd-donate-amount" data-amount="200" href="https://p.ecpay.com.tw/05E77E0" target="_blank" rel="noopener noreferrer">NT$200</a>
+    <a class="ycd-donate-amount" data-amount="500" href="https://p.ecpay.com.tw/6D768D0" target="_blank" rel="noopener noreferrer">NT$500</a>
+    <a class="ycd-donate-amount" data-amount="1000" href="https://p.ecpay.com.tw/62AE495" target="_blank" rel="noopener noreferrer">NT$1,000</a>
+    <a class="ycd-donate-amount" data-amount="2000" href="https://p.ecpay.com.tw/84588E0" target="_blank" rel="noopener noreferrer">NT$2,000</a>
+  </div>
+</dialog>
+
+<script id="ycd-lesson-donate-script">
+(function () {
+  'use strict';
+
+  var trigger = document.getElementById('ycdDonateBtn');
+  var confirmDialog = document.getElementById('ycdDonateConfirm');
+  var donateDialog = document.getElementById('ycdDonateDialog');
+  var dock = document.getElementById('ycd-lesson-donate-dock');
+  if (!trigger || !confirmDialog || !donateDialog) return;
+
+  function openDialog(dialog) {
+    if (typeof dialog.showModal === 'function') {
+      if (!dialog.open) dialog.showModal();
+    } else {
+      dialog.setAttribute('open', '');
+    }
+  }
+
+  function closeDialog(dialog) {
+    if (typeof dialog.close === 'function') {
+      if (dialog.open) dialog.close();
+    } else {
+      dialog.removeAttribute('open');
+    }
+  }
+
+  // 讚手勢按鈕：先開啟「是否要小額贊助？」詢問視窗。
+  trigger.addEventListener('click', function () {
+    openDialog(confirmDialog);
+  });
+
+  var yesButton = confirmDialog.querySelector('[data-ycd-confirm-yes]');
+  var noButton = confirmDialog.querySelector('[data-ycd-confirm-no]');
+
+  if (noButton) {
+    noButton.addEventListener('click', function () {
+      closeDialog(confirmDialog);
+    });
+  }
+
+  if (yesButton) {
+    yesButton.addEventListener('click', function () {
+      closeDialog(confirmDialog);
+      openDialog(donateDialog);
+    });
+  }
+
+  [confirmDialog, donateDialog].forEach(function (dialog) {
+    dialog.addEventListener('click', function (event) {
+      if (event.target === dialog) closeDialog(dialog);
+    });
+    Array.prototype.forEach.call(dialog.querySelectorAll('[data-ycd-close]'), function (button) {
+      button.addEventListener('click', function () {
+        closeDialog(dialog);
+      });
+    });
+  });
+
+  // 將圖示按鈕對齊在右上角全螢幕鍵的正下方；找不到時沿用 CSS 的 64px／右 10px。
+  function findFullscreenButton() {
+    var buttons = document.querySelectorAll('button, a, [role="button"]');
+    for (var i = 0; i < buttons.length; i += 1) {
+      var el = buttons[i];
+      if (el === trigger || (dock && dock.contains(el))) continue;
+      var id = el.id || '';
+      var cls = typeof el.className === 'string' ? el.className : '';
+      var label = (el.getAttribute('aria-label') || '') + ' ' + (el.getAttribute('title') || '');
+      if (el.hasAttribute('data-fullscreen') ||
+          /^(fs|fullscreen|full-screen|fullscreen-btn|fs-btn)$/i.test(id) ||
+          /fullscreen|full-screen/i.test(cls) ||
+          /全螢幕|全屏|fullscreen/i.test(label)) {
+        return el;
+      }
+    }
+    return null;
+  }
+
+  function placeBelowFullscreen() {
+    if (!dock) return;
+    var fullscreenButton = findFullscreenButton();
+    if (!fullscreenButton) return;
+    var rect = fullscreenButton.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return;
+    // 只跟隨位於右上角的全螢幕鍵，其餘版面維持固定在右上角。
+    if (rect.top >= window.innerHeight / 2 || rect.right <= window.innerWidth / 2) return;
+    dock.style.top = Math.round(rect.bottom + 10) + 'px';
+    dock.style.right = Math.max(0, Math.round(window.innerWidth - rect.right)) + 'px';
+  }
+
+  function schedulePlacement() {
+    if (typeof window.requestAnimationFrame === 'function') window.requestAnimationFrame(placeBelowFullscreen);
+    else placeBelowFullscreen();
+  }
+
+  placeBelowFullscreen();
+  window.addEventListener('resize', schedulePlacement);
+  window.addEventListener('orientationchange', schedulePlacement);
+  document.addEventListener('fullscreenchange', schedulePlacement);
+})();
+</script>
 </body>
 </html>

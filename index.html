@@ -757,7 +757,6 @@ body[data-time="night"][data-weather="snow"] { --fb-1: #0c1623; --fb-2: #1b2b3b;
 }
 .contact-mail:hover { color: #1b6f9c; }
 .dialog-note { margin: 13px 0 0; color: var(--ink-soft); font-size: 12.5px; line-height: 1.65; }
-.dialog-status { margin: 10px 0 0; min-height: 1.5em; color: var(--ink-muted); font-size: 12.5px; line-height: 1.5; }
 .dialog-actions { display: flex; justify-content: flex-end; margin-top: 16px; }
 .dialog-button {
   min-height: 36px;
@@ -781,6 +780,9 @@ body[data-time="night"][data-weather="snow"] { --fb-1: #0c1623; --fb-2: #1b2b3b;
 .donate-amount {
   min-height: 44px;
   padding: 6px 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   border: 1.5px solid var(--line);
   border-radius: 11px;
   background: #fffdf8;
@@ -789,6 +791,7 @@ body[data-time="night"][data-weather="snow"] { --fb-1: #0c1623; --fb-2: #1b2b3b;
   font-weight: 700;
   line-height: 1.2;
   white-space: nowrap;
+  text-decoration: none;
   cursor: pointer;
   box-shadow: 2px 2px 0 var(--shadow);
   transition: transform 0.1s ease, background 0.15s ease;
@@ -1012,21 +1015,19 @@ body[data-time="night"][data-weather="snow"] { --fb-1: #0c1623; --fb-2: #1b2b3b;
     </div>
   </dialog>
 
-  <dialog id="donateDialog" class="info-dialog donate-dialog" aria-labelledby="donateTitle" aria-describedby="donateNote">
+  <dialog id="donateDialog" class="info-dialog donate-dialog" aria-labelledby="donateTitle">
     <div class="dialog-top">
       <p class="dialog-kicker">小額贊助</p>
       <button type="button" class="dialog-close" data-close-dialog aria-label="關閉小額贊助"><svg aria-hidden="true"><use href="#icon-close"></use></svg></button>
     </div>
     <h2 id="donateTitle">支持科學教材繼續更新</h2>
     <div class="donate-amounts" role="group" aria-label="贊助金額">
-      <button type="button" class="donate-amount" data-amount="100">NT$100</button>
-      <button type="button" class="donate-amount" data-amount="200">NT$200</button>
-      <button type="button" class="donate-amount" data-amount="500">NT$500</button>
-      <button type="button" class="donate-amount" data-amount="1000">NT$1,000</button>
-      <button type="button" class="donate-amount" data-amount="2000">NT$2,000</button>
+      <a class="donate-amount" data-amount="100" href="https://p.ecpay.com.tw/668834C" target="_blank" rel="noopener noreferrer">NT$100</a>
+      <a class="donate-amount" data-amount="200" href="https://p.ecpay.com.tw/05E77E0" target="_blank" rel="noopener noreferrer">NT$200</a>
+      <a class="donate-amount" data-amount="500" href="https://p.ecpay.com.tw/6D768D0" target="_blank" rel="noopener noreferrer">NT$500</a>
+      <a class="donate-amount" data-amount="1000" href="https://p.ecpay.com.tw/62AE495" target="_blank" rel="noopener noreferrer">NT$1,000</a>
+      <a class="donate-amount" data-amount="2000" href="https://p.ecpay.com.tw/84588E0" target="_blank" rel="noopener noreferrer">NT$2,000</a>
     </div>
-    <p id="donateNote" class="dialog-note">此為贊助作者，非公益勸募，不開立可抵稅捐贈收據。</p>
-    <p id="donateStatus" class="dialog-status" role="status" aria-live="polite">贊助連結申請中，敬請稍候。</p>
   </dialog>
 
   <section id="fallback" class="fallback" hidden aria-label="文字版演示目錄">
@@ -8350,26 +8351,15 @@ THREE.GLTFLoader = GLTFLoader;
 </script>
 
 <!-- 作者浮水印（請勿移除） -->
-<div id="yc-author-credit" role="note" aria-label="作者：昱成自然，版權所有，請勿盜用" style="position:fixed!important;left:auto!important;top:auto!important;right:10px!important;bottom:10px!important;z-index:2147483647!important;display:block!important;visibility:visible!important;opacity:.88!important;pointer-events:none!important;user-select:none!important;-webkit-user-select:none!important;margin:0!important;padding:4px 11px!important;border:1px solid rgba(255,255,255,.35)!important;border-radius:999px!important;background:rgba(15,23,42,.68)!important;color:#fff!important;font-family:'Noto Sans TC','Microsoft JhengHei','PingFang TC',sans-serif!important;font-size:12px!important;font-weight:600!important;line-height:1.5!important;letter-spacing:.5px!important;text-align:left!important;text-decoration:none!important;text-transform:none!important;white-space:nowrap!important;width:auto!important;height:auto!important;max-width:none!important;min-width:0!important;min-height:0!important;overflow:visible!important;float:none!important;transform:none!important;box-shadow:0 2px 10px rgba(0,0,0,.28)!important;box-sizing:content-box!important;text-indent:0!important;direction:ltr!important;">作者：昱成自然</div>
+<div id="yc-author-credit" role="note" aria-label="作者：昱成自然，版權所有，請勿盜用" style="position:fixed!important;left:auto!important;top:auto!important;right:max(10px, env(safe-area-inset-right))!important;bottom:max(10px, env(safe-area-inset-bottom))!important;z-index:2147483647!important;display:block!important;visibility:visible!important;opacity:.88!important;pointer-events:none!important;user-select:none!important;-webkit-user-select:none!important;margin:0!important;padding:4px 11px!important;border:1px solid rgba(255,255,255,.35)!important;border-radius:999px!important;background:rgba(15,23,42,.68)!important;color:#fff!important;font-family:'Noto Sans TC','Microsoft JhengHei','PingFang TC',sans-serif!important;font-size:12px!important;font-weight:600!important;line-height:1.5!important;letter-spacing:.5px!important;text-align:left!important;text-decoration:none!important;text-transform:none!important;white-space:nowrap!important;width:auto!important;height:auto!important;max-width:none!important;min-width:0!important;min-height:0!important;overflow:visible!important;float:none!important;transform:none!important;box-shadow:0 2px 10px rgba(0,0,0,.28)!important;box-sizing:content-box!important;text-indent:0!important;direction:ltr!important;">作者：昱成自然</div>
 <script>
 (function () {
   'use strict';
-
-  // 小額贊助：綠界收款連結申請完成後，把五個金額的網址填入這裡即可。
-  // 例：100: 'https://p.ecpay.com.tw/xxxxxxx'
-  var donateLinks = {
-    100: '',
-    200: '',
-    500: '',
-    1000: '',
-    2000: ''
-  };
 
   var contactBtn = document.getElementById('contactBtn');
   var donateBtn = document.getElementById('donateBtn');
   var contactDialog = document.getElementById('contactDialog');
   var donateDialog = document.getElementById('donateDialog');
-  var donateStatus = document.getElementById('donateStatus');
 
   function openDialog(dialog) {
     if (!dialog) return;
@@ -8403,23 +8393,6 @@ THREE.GLTFLoader = GLTFLoader;
     if (!dialog) return;
     dialog.addEventListener('click', function (event) {
       if (event.target === dialog) closeDialog(dialog);
-    });
-  });
-
-  Array.prototype.forEach.call(document.querySelectorAll('.donate-amount'), function (button) {
-    button.addEventListener('click', function () {
-      var amount = button.getAttribute('data-amount');
-      var url = donateLinks[amount] || '';
-      if (!url) {
-        if (donateStatus) donateStatus.textContent = '贊助連結申請中，敬請稍候。';
-        return;
-      }
-      if (!/^https:\/\//i.test(url)) {
-        if (donateStatus) donateStatus.textContent = '贊助連結格式不正確，請聯絡網站管理者。';
-        return;
-      }
-      window.open(url, '_blank', 'noopener,noreferrer');
-      if (donateStatus) donateStatus.textContent = '已開啟付款頁，請在新分頁完成贊助。';
     });
   });
 })();

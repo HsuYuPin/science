@@ -459,7 +459,7 @@
         <span><i class="tl-line" style="--c:#7bdcff"></i>冬至</span>
         <span><i class="tl-line now"></i>目前日期 <b id="tlDate">—</b></span>
       </div>
-      <p class="tl-note">金色光點是<b>此刻的太陽</b>；細線是二分二至的參考軌跡。進場由當地上午開始，右上角 ⏸ 可暫停。</p>
+      <p class="tl-note">金色光點是<b>此刻的太陽</b>；細線是二分二至的參考軌跡。進場沿用目前太陽角度，右上角 ⏸ 可暫停。</p>
     </div>
 
     <div id="orbitInfoBox">—</div>
@@ -1845,19 +1845,6 @@ function updateTrackSun() {
   trackSun.position.z = Math.max(trackSun.position.z, 0.10);
 }
 
-/* ---- 找到當地正午的自轉相位，並在夜間抬升時帶到上午 ---- */
-function findMorningSpin(orbitRad) {
-  const d = new THREE.Vector3();
-  let bestSpin = 0, bestZ = -Infinity;
-  for (let i = 0; i < 360; i++) {
-    const spin = i / 360 * Math.PI * 2;
-    localSunDirForSpin(orbitRad, spin, d);
-    if (d.z > bestZ) { bestZ = d.z; bestSpin = spin; }
-  }
-  return ((bestSpin - THREE.MathUtils.degToRad(60)) % (Math.PI * 2) + Math.PI * 2)
-    % (Math.PI * 2);
-}
-
 /* 進入天球模式時，地球本體、軌道線等世界尺度物件先讓位給這座 3D 天球 */
 function setWorldVisualsForTrack(hidden) {
   trackStage.visible = hidden;
@@ -2436,7 +2423,6 @@ orbitSlider.addEventListener('input', () => {
   updateSunSide();
   if (viewMode === 'chiayi') {
     resetChiayiAutoPause();
-    if (chiayiElevated) earth.rotation.y = findMorningSpin(orbitAngle);
     trackRebuildQueued = true;
   }
   updateOrbitInfo();
@@ -2495,17 +2481,8 @@ function setChiayiElevated(nextElevated) {
     trackZoom = 1;
     trackPan.set(0, 0, 0);
 
-    // 若此刻是夜晚或已過正午，先回到當地上午，讓太陽光點由東側沿今日軌跡上升。
-    localSunDirForSpin(orbitAngle, earth.rotation.y, _trackLiveDir);
-    const zNow = _trackLiveDir.z;
-    const zLater = localSunDirForSpin(
-      orbitAngle, earth.rotation.y + 0.03, _trackLiveDir
-    ).z;
-    if (zNow < 0.04 || zLater <= zNow + 0.0005) {
-      earth.rotation.y = findMorningSpin(orbitAngle);
-    }
-    resetChiayiAutoPause();
-
+    // 不重設地球自轉相位：沿用進入前此刻的太陽角度；
+    // 鏡頭抬升期間先凍結自轉，抵達天球後再由同一個角度繼續。
     chiayiElevated = true;
     setWorldVisualsForTrack(true);
     trackStage.visible = true;
@@ -2555,7 +2532,6 @@ document.querySelectorAll('.seasons button').forEach(btn => {
     // 已經抬升到天球視角時，直接留在原地比較不同節氣的日行軌跡。
     if (wasChiayi && chiayiElevated) {
       resetChiayiAutoPause();
-      earth.rotation.y = findMorningSpin(orbitAngle);
       trackRebuildQueued = true;
       updateTrackSun();
       return;
@@ -2831,9 +2807,11 @@ function animate() {
 
   earthSystem.position.set(ORBIT_R * cx, 0, -ORBIT_R * sz);
 
-  /* 地球自轉（嘉義模式下慢速，且可暫停） */
+  /* 地球自轉（嘉義模式下慢速，且可暫停；抬升鏡頭期間凍結在進場角度） */
+  const holdSpinForTrackRise =
+    viewMode === 'chiayi' && transitioning && chiayiElevated && trackStage.visible;
   const earthSpinDt =
-    (viewMode === 'chiayi' && chiayiPaused)
+    (viewMode === 'chiayi' && chiayiPaused) || holdSpinForTrackRise
       ? 0
       : SPIN_ANGLE_PER_SEC * simDt * chiayiSpinFactor;
   earth.rotation.y += earthSpinDt;

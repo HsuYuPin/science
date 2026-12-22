@@ -89,16 +89,29 @@
     border-radius:12px;padding:14px 16px;
     font-size:12.5px;line-height:1.75;color:#cfe0f5;
     z-index:25;opacity:0;transform:translateY(-10px);
-    pointer-events:none;
-    transition:opacity .28s ease, transform .28s ease;
+    pointer-events:none;visibility:hidden;
+    transition:opacity .28s ease, transform .28s ease, bottom .28s ease;
     box-shadow:0 8px 30px rgba(0,0,0,.6);
     backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
   }
-  #infoBox.show{opacity:1;transform:translateY(0);pointer-events:auto;}
+  #infoBox.show{opacity:1;transform:translateY(0);pointer-events:auto;visibility:visible;}
   .ib-title{
     font-size:14px;font-weight:600;color:#9fd0ff;margin-bottom:7px;
     letter-spacing:1px;
   }
+  .ib-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:7px;}
+  .ib-head .ib-title{margin-bottom:0;min-width:0;}
+  .ib-toggle{
+    display:none;flex:0 0 auto;align-items:center;justify-content:center;
+    width:30px;height:30px;padding:0;border-radius:8px;
+    background:rgba(70,130,200,.18);border:1px solid rgba(110,170,240,.42);
+    color:#cfe3ff;cursor:pointer;
+  }
+  .ib-toggle:hover{background:rgba(80,150,240,.34);}
+  .ib-toggle svg{display:block;width:16px;height:16px;transition:transform .18s ease;}
+  #infoBox.expanded .ib-toggle svg{transform:rotate(180deg);}
+  .ib-details{display:block;}
+  .ib-actions{display:block;margin-top:8px;}
   .ib-line{display:flex;justify-content:space-between;gap:10px;align-items:center;}
   .ib-k{color:#7f9cc0;flex:0 0 auto;}
   .ib-v{color:#d8ecff;font-weight:600;text-align:right;}
@@ -272,6 +285,31 @@
   .tl-note{margin:6px 0 0;color:#8eb0cf;font-size:10.5px;line-height:1.55;}
   .tl-note b{color:#ffe3a1;font-weight:600;}
 
+  /* ==== 退出嘉義模式（手機由底部右側提供明確出口） ==== */
+  #chiayiExitBtn {
+    display:none;
+    position:fixed;
+    right:calc(8px + env(safe-area-inset-right));
+    bottom:calc(8px + env(safe-area-inset-bottom));
+    z-index:27;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    height:47px;
+    padding:0 15px;
+    border:1px solid rgba(255,190,110,.68);
+    border-radius:12px;
+    background:rgba(8,20,36,.95);
+    color:#ffe7b0;
+    font-size:12.5px;font-weight:600;letter-spacing:.3px;
+    box-shadow:0 4px 16px rgba(0,0,0,.42);
+    cursor:pointer;
+  }
+  #chiayiExitBtn svg { width:16px;height:16px;flex:0 0 auto;display:block; }
+  #chiayiExitBtn:hover { background:rgba(28,58,86,.98);border-color:rgba(255,224,158,.92);color:#fff7df; }
+  #chiayiExitBtn:active { transform:scale(.97); }
+  #chiayiExitBtn:disabled { opacity:.55;cursor:wait;transform:none; }
+
   /* ==== 公轉位置訊息 ==== */
   #orbitInfoBox {
     display: none;
@@ -294,36 +332,79 @@
     font-weight: 600;
   }
 
-  /* ===== 直式：控制列靠上，動畫主體留在下方 ===== */
+  /* ===== 直式：精簡工具列；上方控制、下方摘要，中央留給動畫 ===== */
   @media (orientation: portrait) {
-    #title { display:none; }
-    #panel {
-      top:calc(10px + env(safe-area-inset-top));
-      left:calc(10px + env(safe-area-inset-left));
-      right:calc(60px + env(safe-area-inset-right));
-      width:auto;max-width:380px;
-      max-height:min(52dvh, 460px);
-      padding:10px 11px;gap:7px;border-radius:13px;
+    body #ycdg-root { top:calc(6px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right));gap:4px; }
+    body #ycdg-root .ycdg-btn {
+      width:34px;height:34px;border-radius:10px;
+      box-shadow:2px 2px 0 rgba(11,22,32,.18);
     }
-    #mobileTools { top:calc(10px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right)); }
+    body #ycdg-root .ycdg-btn svg { width:18px;height:18px; }
+    body #ycdg-root .ycdg-btn:active { transform:translate(1px,1px);box-shadow:1px 1px 0 rgba(11,22,32,.18); }
+    #title { display:none; }
+    body.info-visible, body.chiayi-mode { --yc-credit-bottom: calc(61px + env(safe-area-inset-bottom)); }
+    #panel {
+      top:calc(6px + env(safe-area-inset-top));
+      left:calc(6px + env(safe-area-inset-left));
+      right:auto;
+      width:min(calc(100vw - 142px - env(safe-area-inset-left) - env(safe-area-inset-right)), 330px);
+      max-height:min(58dvh, 440px);
+      padding:7px 8px;gap:4px;border-radius:13px;
+    }
+    #mobileTools { top:calc(6px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right)); }
     #chiayiPauseBtn {
-      top:calc(116px + env(safe-area-inset-top));
+      top:calc(44px + env(safe-area-inset-top));
       right:calc(10px + env(safe-area-inset-right));
-      width:36px;height:32px;
+      width:34px;height:34px;border-radius:10px;font-size:14px;
     }
     #infoBox {
-      top:auto;left:calc(12px + env(safe-area-inset-left));right:auto;
-      bottom:calc(54px + env(safe-area-inset-bottom));
-      width:min(250px, calc(100vw - 24px));
-      max-height:40dvh;overflow:auto;
-      transform:translateY(10px);
+      top:auto;left:calc(8px + env(safe-area-inset-left));right:auto;
+      bottom:calc(8px + env(safe-area-inset-bottom));
+      width:calc(100vw - 16px - env(safe-area-inset-left) - env(safe-area-inset-right));
+      max-width:560px;max-height:min(68dvh, 500px);
+      padding:8px 10px;font-size:12px;line-height:1.6;border-radius:12px;
+      overflow-y:auto;transform:translateY(8px);
     }
     #infoBox.show { transform:translateY(0); }
+    body.chiayi-mode #infoBox, body.track-mode #infoBox { display:none !important; }
+    #infoBox:not(.expanded) { display:flex;align-items:center;gap:6px; }
+    #infoBox:not(.expanded) .ib-head { flex:1 1 auto;min-width:0;margin:0;gap:4px; }
+    #infoBox:not(.expanded) .ib-title {
+      font-size:12.5px;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    }
+    #infoBox:not(.expanded) .ib-details { display:none; }
+    #infoBox:not(.expanded) .ib-actions { flex:0 0 auto;margin-top:0; }
+    #infoBox:not(.expanded) .ib-btn {
+      width:auto;padding:6px 7px;font-size:11px;letter-spacing:0;white-space:nowrap;
+    }
+    .ib-toggle { display:inline-flex; }
+    #infoBox.expanded .ib-head { margin-bottom:5px; }
+    #infoBox.expanded .ib-details { padding-top:5px;border-top:1px solid rgba(110,170,240,.2); }
+    #infoBox.expanded .ib-actions { margin-top:4px; }
+    #infoBox.expanded { bottom:calc(92px + env(safe-area-inset-bottom)); }
+    body.chiayi-mode #chiayiExitBtn {
+      display:inline-flex;
+      bottom:calc(8px + env(safe-area-inset-bottom));
+      right:calc(8px + env(safe-area-inset-right));
+    }
     #orbitRow { display:none; }
-    .btns.seasons button, .btns.four-btns button { font-size:12px;padding:7px 2px; }
-    body.track-mode #infoBox { display:none !important; }
-    #elevationDisplay { font-size:11.5px; }
-    #orbitInfoBox { font-size:11px; }
+    .btns { gap:clamp(3px, 1vw, 5px); }
+    .btns.seasons button, .btns.four-btns button {
+      font-size:clamp(9.5px, 2.9vw, 11.5px);
+      padding:clamp(4px, 1.3vw, 6px) 0;
+      line-height:1.2;
+    }
+    #elevationDisplay { gap:4px;padding-top:5px;margin-top:0;font-size:10.5px; }
+    .track-toggle { padding:6px 8px;font-size:11.5px;line-height:1.25; }
+    .track-toggle svg { width:16px;height:16px; }
+    .track-legend { padding:6px 8px;font-size:10.5px;line-height:1.45; }
+    .track-legend .tl-title { margin-bottom:3px; }
+    .track-legend .tl-note { display:none; }
+    .tl-title b { font-size:11.5px; }
+    .tl-title span { font-size:9.5px; }
+    .tl-keys { gap:2px 8px; }
+    .tl-line { width:14px; }
+    #orbitInfoBox { display:none !important; }
   }
 
   /* ===== 橫式：控制列收在左側，動畫主體留在右側 ===== */
@@ -342,6 +423,13 @@
 
   /* 小螢幕小幅橫式：壓縮左側控制列，避免遮住天球 */
   @media (orientation: landscape) and (max-height: 560px) {
+    body #ycdg-root { top:calc(6px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right));gap:4px; }
+    body #ycdg-root .ycdg-btn {
+      width:34px;height:34px;border-radius:10px;
+      box-shadow:2px 2px 0 rgba(11,22,32,.18);
+    }
+    body #ycdg-root .ycdg-btn svg { width:18px;height:18px; }
+    body #ycdg-root .ycdg-btn:active { transform:translate(1px,1px);box-shadow:1px 1px 0 rgba(11,22,32,.18); }
     #title { display:none; }
     #panel {
       top:calc(10px + env(safe-area-inset-top));
@@ -354,11 +442,42 @@
     .btns.seasons button, .btns.four-btns button { font-size:11px;padding:6px 1px; }
     #mobileTools button { padding:7px 10px;font-size:15px;line-height:1; }
     #chiayiPauseBtn {
-      top:calc(116px + env(safe-area-inset-top));
-      right:calc(14px + env(safe-area-inset-right));
-      width:34px;height:28px;font-size:13px;
+      top:calc(44px + env(safe-area-inset-top));
+      right:calc(10px + env(safe-area-inset-right));
+      width:34px;height:34px;font-size:13px;border-radius:10px;
     }
-    #infoBox { display:none !important; }
+    body.chiayi-mode #infoBox, body.track-mode #infoBox { display:none !important; }
+    body.chiayi-mode #chiayiExitBtn {
+      display:inline-flex;
+      right:calc(10px + env(safe-area-inset-right));
+      bottom:calc(44px + env(safe-area-inset-bottom));
+      height:40px;padding:0 13px;font-size:11.5px;gap:5px;
+    }
+    #infoBox {
+      top:auto;left:calc(10px + env(safe-area-inset-left));right:auto;
+      bottom:calc(8px + env(safe-area-inset-bottom));
+      width:min(340px, 43vw);max-width:none;
+      max-height:calc(100dvh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+      padding:6px 8px;font-size:11px;line-height:1.45;border-radius:10px;
+      overflow-y:auto;transform:translateY(8px);
+    }
+    #infoBox.show { transform:translateY(0); }
+    #infoBox:not(.expanded) { display:flex;align-items:center;gap:5px; }
+    #infoBox:not(.expanded) .ib-head { flex:1 1 auto;min-width:0;margin:0;gap:3px; }
+    #infoBox:not(.expanded) .ib-title {
+      font-size:11px;letter-spacing:0;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    }
+    #infoBox:not(.expanded) .ib-details { display:none; }
+    #infoBox:not(.expanded) .ib-actions { flex:0 0 auto;margin-top:0; }
+    #infoBox:not(.expanded) .ib-btn {
+      width:auto;padding:5px 6px;font-size:10px;letter-spacing:0;white-space:nowrap;
+    }
+    .ib-toggle { display:inline-flex;width:26px;height:26px; }
+    .ib-toggle svg { width:14px;height:14px; }
+    #infoBox.expanded .ib-head { margin-bottom:4px; }
+    #infoBox.expanded .ib-details { padding-top:4px;border-top:1px solid rgba(110,170,240,.2); }
+    #infoBox.expanded .ib-actions { margin-top:4px; }
+    #infoBox.expanded .ib-btn { padding:6px 8px;font-size:11px; }
     #elevationDisplay { font-size:11px;gap:5px;padding-top:5px;margin-top:1px; }
     .track-toggle { font-size:11px;padding:6px 8px; }
     .track-legend { font-size:10.5px;padding:7px 8px; }
@@ -371,11 +490,6 @@
     .track-legend .tl-note { display:none; }
   }
 
-  /* 手機直式：保留最大動畫空間 */
-  @media (max-width: 768px) and (orientation: portrait) {
-    .btns.seasons button, .btns.four-btns button { font-size:11px;padding:7px 1px; }
-    .track-toggle { font-size:11.5px;padding:8px 8px; }
-  }
 </style></head>
 <body>
 <div id="hud">
@@ -400,21 +514,31 @@
   <button id="chiayiPauseBtn" type="button" title="暫停/繼續自轉" aria-label="暫停自轉">⏸</button>
 
   <div id="infoBox">
-    <div class="ib-title" id="ibTitle">—</div>
-    <div class="ib-line"><span class="ib-k">陽光直射</span><span class="ib-v" id="ibSun">—</span></div>
-    <div class="ib-line"><span class="ib-k">台灣白天</span><span class="ib-v" id="ibDay">—</span></div>
-    <div class="ib-line"><span class="ib-k">台灣夜晚</span><span class="ib-v" id="ibNight">—</span></div>
-    <div class="ib-sep"></div>
-    <div class="ib-line"><span class="ib-k">嘉義正午天頂角</span><span class="ib-v" id="ibZenith">—</span></div>
-    <div class="ib-line"><span class="ib-k">嘉義正午仰角</span><span class="ib-v" id="ibAlt">—</span></div>
-    <div class="ib-sep"></div>
-    <div class="ib-line ib-slider-line">
-      <span class="ib-k">黃道面</span>
-      <input id="eclipticSlider" type="range" min="1" max="100" step="1" value="6" />
-      <span class="ib-v" id="eclipticVal">6%</span>
+    <div class="ib-head">
+      <div class="ib-title" id="ibTitle">—</div>
+      <button id="infoToggleBtn" class="ib-toggle" type="button" aria-expanded="false" aria-controls="infoDetails" aria-label="展開節氣資料">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
     </div>
-    <div class="ib-sep"></div>
-    <button id="chiayiBtn" class="ib-btn">🌅 嘉義日出日落</button>
+    <div class="ib-details" id="infoDetails">
+      <div class="ib-line"><span class="ib-k">陽光直射</span><span class="ib-v" id="ibSun">—</span></div>
+      <div class="ib-line"><span class="ib-k">台灣白天</span><span class="ib-v" id="ibDay">—</span></div>
+      <div class="ib-line"><span class="ib-k">台灣夜晚</span><span class="ib-v" id="ibNight">—</span></div>
+      <div class="ib-sep"></div>
+      <div class="ib-line"><span class="ib-k">嘉義正午天頂角</span><span class="ib-v" id="ibZenith">—</span></div>
+      <div class="ib-line"><span class="ib-k">嘉義正午仰角</span><span class="ib-v" id="ibAlt">—</span></div>
+      <div class="ib-sep"></div>
+      <div class="ib-line ib-slider-line">
+        <span class="ib-k">黃道面</span>
+        <input id="eclipticSlider" type="range" min="1" max="100" step="1" value="6" />
+        <span class="ib-v" id="eclipticVal">6%</span>
+      </div>
+    </div>
+    <div class="ib-actions">
+      <button id="chiayiBtn" class="ib-btn">🌅 嘉義日出日落</button>
+    </div>
   </div>
 
   <div id="panel">
@@ -462,6 +586,13 @@
 
     <div id="orbitInfoBox">—</div>
   </div>
+
+  <button id="chiayiExitBtn" type="button" aria-label="退出嘉義模式">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M10 17l-5-5 5-5M5 12h11a4 4 0 0 1 4 4v1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span>退出嘉義模式</span>
+  </button>
 </div>
 
   <div id="stage"><canvas id="stageCanvas" aria-label="地球公轉與四季 3D 互動動畫"></canvas></div>
@@ -2017,7 +2148,8 @@ function getTrackViewFrame() {
     bottom = h - 58;
   } else if (h <= 560) {
     left = pr.right + 14;
-    right = w - 14;
+    // 右下保留「退出嘉義模式」按鈕的位置，天球改置於其左上方。
+    right = w - 154;
     top = 12;
     bottom = h - 50;
   } else {
@@ -2236,9 +2368,11 @@ const ibDay          = document.getElementById('ibDay');
 const ibNight        = document.getElementById('ibNight');
 const ibZenith       = document.getElementById('ibZenith');
 const ibAlt          = document.getElementById('ibAlt');
+const infoToggleBtn  = document.getElementById('infoToggleBtn');
 const eclipticSlider = document.getElementById('eclipticSlider');
 const eclipticVal    = document.getElementById('eclipticVal');
 const chiayiBtn      = document.getElementById('chiayiBtn');
+const chiayiExitBtn  = document.getElementById('chiayiExitBtn');
 const chiayiPauseBtn = document.getElementById('chiayiPauseBtn');
 
 const elevationDisplay = document.getElementById('elevationDisplay');
@@ -2303,6 +2437,16 @@ function onEarthJumped() {
   if (viewMode === 'earth') startTransitionTo('earth');
 }
 
+function setInfoExpanded(open) {
+  infoBox.classList.toggle('expanded', open);
+  infoToggleBtn.setAttribute('aria-expanded', String(open));
+  infoToggleBtn.setAttribute('aria-label', open ? '收合節氣資料' : '展開節氣資料');
+}
+
+infoToggleBtn.addEventListener('click', () => {
+  setInfoExpanded(!infoBox.classList.contains('expanded'));
+});
+
 function showSeasonInfo(key) {
   const d = SEASON_INFO[key];
   if (!d) return;
@@ -2312,10 +2456,14 @@ function showSeasonInfo(key) {
   ibNight.textContent  = d.nightLength;
   ibZenith.textContent = d.zenith;
   ibAlt.textContent    = d.altitude;
+  setInfoExpanded(false);
+  document.body.classList.add('info-visible');
   infoBox.classList.add('show');
 }
 
 function hideSeasonInfo() {
+  setInfoExpanded(false);
+  document.body.classList.remove('info-visible');
   infoBox.classList.remove('show');
   eclipticSlider.value = ECLIPTIC_BASE_PERCENT;
   eclipticVal.textContent = ECLIPTIC_BASE_PERCENT + '%';
@@ -2447,15 +2595,22 @@ earthViewBtn.addEventListener('click', () => {
 });
 
 /* 嘉義按鈕：切換進入 / 退出嘉義視角 */
+function exitChiayiMode() {
+  if (transitioning || viewMode !== 'chiayi') return;
+  const targetMode = (prevModeBeforeChiayi === 'global') ? 'global' : 'earth';
+  startTransitionTo(targetMode);
+}
+
 chiayiBtn.addEventListener('click', () => {
   if (transitioning) return;
   if (viewMode === 'chiayi') {
-    const targetMode = (prevModeBeforeChiayi === 'global') ? 'global' : 'earth';
-    startTransitionTo(targetMode);
+    exitChiayiMode();
   } else {
     startTransitionTo('chiayi');
   }
 });
+
+chiayiExitBtn.addEventListener('click', exitChiayiMode);
 
 /* 嘉義模式暫停按鈕（手動點擊：取消自動暫停狀態） */
 chiayiPauseBtn.addEventListener('click', () => {
@@ -3015,9 +3170,9 @@ animate();
 </script>
 
 <!-- 作者浮水印（請勿移除） -->
-<div id="yc-author-credit" role="note" aria-label="作者：昱成自然" style="position:fixed!important;left:auto!important;top:auto!important;right:max(10px, env(safe-area-inset-right))!important;bottom:max(10px, env(safe-area-inset-bottom))!important;z-index:2147483647!important;display:block!important;visibility:visible!important;opacity:.9!important;pointer-events:none!important;user-select:none!important;-webkit-user-select:none!important;margin:0!important;padding:4px 11px!important;border:1px solid rgba(255,255,255,.35)!important;border-radius:999px!important;background:rgba(15,23,42,.72)!important;color:#fff!important;font-family:'Noto Sans TC','Microsoft JhengHei','PingFang TC',sans-serif!important;font-size:12px!important;font-weight:600!important;line-height:1.5!important;letter-spacing:.5px!important;text-align:left!important;text-decoration:none!important;text-transform:none!important;white-space:nowrap!important;width:auto!important;height:auto!important;max-width:none!important;min-width:0!important;min-height:0!important;overflow:visible!important;float:none!important;transform:none!important;box-shadow:0 2px 10px rgba(0,0,0,.28)!important;box-sizing:border-box!important;text-indent:0!important;direction:ltr!important;">作者：昱成自然</div>
+<div id="yc-author-credit" role="note" aria-label="作者：昱成自然" style="position:fixed!important;left:auto!important;top:auto!important;right:max(10px, env(safe-area-inset-right))!important;bottom:var(--yc-credit-bottom, max(10px, env(safe-area-inset-bottom)))!important;z-index:2147483647!important;display:block!important;visibility:visible!important;opacity:.9!important;pointer-events:none!important;user-select:none!important;-webkit-user-select:none!important;margin:0!important;padding:4px 11px!important;border:1px solid rgba(255,255,255,.35)!important;border-radius:999px!important;background:rgba(15,23,42,.72)!important;color:#fff!important;font-family:'Noto Sans TC','Microsoft JhengHei','PingFang TC',sans-serif!important;font-size:12px!important;font-weight:600!important;line-height:1.5!important;letter-spacing:.5px!important;text-align:left!important;text-decoration:none!important;text-transform:none!important;white-space:nowrap!important;width:auto!important;height:auto!important;max-width:none!important;min-width:0!important;min-height:0!important;overflow:visible!important;float:none!important;transform:none!important;box-shadow:0 2px 10px rgba(0,0,0,.28)!important;box-sizing:border-box!important;text-indent:0!important;direction:ltr!important;">作者：昱成自然</div>
 <style id="ycdg-layout-fix" data-ycdg-fix="earth-revolution-v2-panel-below-toolbar">
-@media (orientation:portrait){#panel{top:calc(66px + env(safe-area-inset-top))}}
+/* 本頁已改成手機優先的整合版面：工具列縮小、控制列上移、節氣摘要可收合，規則見 <head> 的響應式樣式。 */
 </style>
 <!-- 昱成自然｜全站教學頁共用工具列（合作信箱＋小額贊助） -->
 <style id="ycdg-style">

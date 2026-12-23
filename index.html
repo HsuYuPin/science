@@ -24,6 +24,7 @@
   --fb-2: #90577b;
   --fb-3: #ffb16c;
   --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --yc-credit-bottom: max(10px, env(safe-area-inset-bottom, 0px));
 }
 
 * { box-sizing: border-box; }
@@ -703,10 +704,10 @@ body[data-time="night"][data-weather="snow"] { --fb-1: #0c1623; --fb-2: #1b2b3b;
 .action-button:active { transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--shadow); }
 .action-button[aria-expanded="true"] { background: var(--ink); color: var(--paper); }
 
-/* 全螢幕與合作信箱的圖示鈕；與讚手勢小額贊助入口同為 44px。 */
+/* 全螢幕維持圖示鈕；合作信箱與小額贊助則使用文字按鈕。 */
 .icon-button { width: 44px; height: 44px; }
 
-/* 三個工具圖示（合作信箱、小額贊助、全螢幕）在頂端左側同一橫列。
+/* 合作信箱、小額贊助（文字）與全螢幕（圖示）在右上角同一橫列。
    這個容器同時是 canonical 捐贈元件的 dock；用較高 specificity 覆蓋它原本的右上固定定位。 */
 #topbar .view-actions.ycd-lesson-donate-dock {
   position: relative;
@@ -851,6 +852,8 @@ body[data-time="night"][data-weather="snow"] { --fb-1: #0c1623; --fb-2: #1b2b3b;
 }
 
 @media (orientation: portrait) {
+  /* 直式版面：天候面板置底，作者標註移到天候面板上方（面板高 104px、間距 8px）。 */
+  :root { --yc-credit-bottom: calc(112px + max(8px, var(--safe-bottom))); }
   #topbar {
     display: flex;
     flex-direction: row;
@@ -869,7 +872,7 @@ body[data-time="night"][data-weather="snow"] { --fb-1: #0c1623; --fb-2: #1b2b3b;
     left: 8px;
     right: 8px;
     top: auto;
-    bottom: calc(44px + var(--safe-bottom));
+    bottom: max(8px, var(--safe-bottom));
     width: auto;
     padding: 5px 7px 6px;
     border-radius: 12px;
@@ -930,7 +933,7 @@ body[data-time="night"][data-weather="snow"] { --fb-1: #0c1623; --fb-2: #1b2b3b;
 
 </style>
 <style id="ycd-lesson-donate-style">
-/* 昱成自然｜教學 HTML 小額贊助圖示按鈕、是／否詢問與既定贊助彈窗
+/* 昱成自然｜教學 HTML 小額贊助按鈕（本頁使用文字入口）、是／否詢問與既定贊助彈窗
    彈窗沿用 D:\DHS_workspace\shared\donate-button 的紙質配色、標題與五個綠界連結。 */
 .ycd-lesson-donate-dock {
   position: fixed;
@@ -1213,14 +1216,8 @@ body[data-time="night"][data-weather="snow"] { --fb-1: #0c1623; --fb-2: #1b2b3b;
     </section>
 
     <section id="ycd-lesson-donate-dock" class="view-actions ycd-lesson-donate-dock" data-ycd-dock aria-label="資訊與視角控制">
-      <button type="button" id="contactBtn" class="icon-button" aria-label="合作信箱" aria-haspopup="dialog" aria-controls="contactDialog">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3.5 7.5 12 13.5l8.5-6"></path></svg>
-      </button>
-      <button type="button" id="ycdDonateBtn" class="ycd-donate-button ycd-donate-icon" data-ycd-donate="confirm" data-ycd-icon="thumbs-up" aria-label="小額贊助" aria-haspopup="dialog" aria-controls="ycdDonateConfirm">
-        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" data-ycd-icon="thumbs-up">
-          <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/>
-        </svg>
-      </button>
+      <button type="button" id="contactBtn" class="action-button" aria-label="合作信箱" aria-haspopup="dialog" aria-controls="contactDialog"><span>合作信箱</span></button>
+      <button type="button" id="ycdDonateBtn" class="action-button ycd-donate-button" data-ycd-donate="confirm" aria-label="小額贊助" aria-haspopup="dialog" aria-controls="ycdDonateConfirm"><span>小額贊助</span></button>
       <button type="button" id="fullscreenBtn" class="icon-button" aria-label="全螢幕" title="全螢幕" aria-pressed="false">
         <svg aria-hidden="true"><use href="#icon-expand"></use></svg>
       </button>
@@ -8586,7 +8583,7 @@ THREE.GLTFLoader = GLTFLoader;
 </script>
 
 <!-- 作者浮水印（請勿移除） -->
-<div id="yc-author-credit" role="note" aria-label="作者：昱成自然，版權所有，請勿盜用" style="position:fixed!important;left:auto!important;top:auto!important;right:max(10px, env(safe-area-inset-right))!important;bottom:max(10px, env(safe-area-inset-bottom))!important;z-index:2147483647!important;display:block!important;visibility:visible!important;opacity:.88!important;pointer-events:none!important;user-select:none!important;-webkit-user-select:none!important;margin:0!important;padding:4px 11px!important;border:1px solid rgba(255,255,255,.35)!important;border-radius:999px!important;background:rgba(15,23,42,.68)!important;color:#fff!important;font-family:'Noto Sans TC','Microsoft JhengHei','PingFang TC',sans-serif!important;font-size:12px!important;font-weight:600!important;line-height:1.5!important;letter-spacing:.5px!important;text-align:left!important;text-decoration:none!important;text-transform:none!important;white-space:nowrap!important;width:auto!important;height:auto!important;max-width:none!important;min-width:0!important;min-height:0!important;overflow:visible!important;float:none!important;transform:none!important;box-shadow:0 2px 10px rgba(0,0,0,.28)!important;box-sizing:content-box!important;text-indent:0!important;direction:ltr!important;">作者：昱成自然</div>
+<div id="yc-author-credit" role="note" aria-label="作者：昱成自然，版權所有，請勿盜用" style="position:fixed!important;left:auto!important;top:auto!important;right:max(10px, env(safe-area-inset-right))!important;bottom:var(--yc-credit-bottom)!important;z-index:2147483647!important;display:block!important;visibility:visible!important;opacity:.88!important;pointer-events:none!important;user-select:none!important;-webkit-user-select:none!important;margin:0!important;padding:4px 11px!important;border:1px solid rgba(255,255,255,.35)!important;border-radius:999px!important;background:rgba(15,23,42,.68)!important;color:#fff!important;font-family:'Noto Sans TC','Microsoft JhengHei','PingFang TC',sans-serif!important;font-size:12px!important;font-weight:600!important;line-height:1.5!important;letter-spacing:.5px!important;text-align:left!important;text-decoration:none!important;text-transform:none!important;white-space:nowrap!important;width:auto!important;height:auto!important;max-width:none!important;min-width:0!important;min-height:0!important;overflow:visible!important;float:none!important;transform:none!important;box-shadow:0 2px 10px rgba(0,0,0,.28)!important;box-sizing:content-box!important;text-indent:0!important;direction:ltr!important;">作者：昱成自然</div>
 <script>
 (function () {
   'use strict';
@@ -8678,7 +8675,7 @@ THREE.GLTFLoader = GLTFLoader;
     }
   }
 
-  // 讚手勢按鈕：先開啟「是否要小額贊助？」詢問視窗。
+  // 小額贊助按鈕：先開啟「是否要小額贊助？」詢問視窗。
   trigger.addEventListener('click', function () {
     openDialog(confirmDialog);
   });

@@ -1,0 +1,3215 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>食物鏈、食物網與能量金字塔｜昱成自然</title>
+<style>
+:root {
+  --page: #f1eee2;
+  --card: #fffdf7;
+  --ink: #183229;
+  --ink-2: #40544b;
+  --ink-3: #687a72;
+  --line: rgba(24, 50, 41, .12);
+  --forest: #163f32;
+  --forest-2: #1f5744;
+  --cream: #fff7e2;
+  --gold: #f2b544;
+  --soft-green: #e8f1e7;
+  --shadow: 0 18px 40px rgba(31, 58, 46, .10), 0 3px 0 rgba(31, 58, 46, .05);
+  --fs-body: clamp(17px, 1.82vh, 21px);
+  --h-header: clamp(54px, 6.4vh, 68px);
+  --h-legend: clamp(36px, 3.9vh, 44px);
+  --h-footer: clamp(56px, 6.6vh, 72px);
+  --orb: clamp(84px, 11.2vh, 130px);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; min-height: 100%; }
+body {
+  height: 100vh;
+  overflow: hidden;
+  color: var(--ink);
+  font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", "微軟正黑體", system-ui, sans-serif;
+  background:
+    radial-gradient(circle at 8% 4%, rgba(255, 255, 255, .9), transparent 28%),
+    radial-gradient(circle at 92% 96%, rgba(196, 222, 174, .48), transparent 32%),
+    radial-gradient(rgba(24, 50, 41, .055) 1.2px, transparent 1.2px) 0 0 / 24px 24px,
+    var(--page);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button { font-family: inherit; }
+button:focus-visible, [tabindex]:focus-visible {
+  outline: 3px solid #2b72a8;
+  outline-offset: 3px;
+}
+
+.svg-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* 角色色碼：生產者綠、初級消費者黃、次級消費者橘、三級消費者紅、分解者棕 */
+.role-producer   { --c: #2a9a5c; --c-strong: #1d7747; --c-soft: #e1f3e8; --chip: #1c7143; --chip-fg: #ffffff; --c-ink: #14552f; }
+.role-primary    { --c: #e6ac22; --c-strong: #bb8306; --c-soft: #fcf0c9; --chip: #f0bf45; --chip-fg: #3b2a00; --c-ink: #6a4700; }
+.role-secondary  { --c: #ec7f2f; --c-strong: #bd5610; --c-soft: #fce3d0; --chip: #b95412; --chip-fg: #ffffff; --c-ink: #7e3507; }
+.role-tertiary   { --c: #d84c4c; --c-strong: #b93232; --c-soft: #f9dddd; --chip: #b42f2f; --chip-fg: #ffffff; --c-ink: #7e1717; }
+.role-decomposer { --c: #8f5f3c; --c-strong: #754a2b; --c-soft: #efe2d5; --chip: #704526; --chip-fg: #ffffff; --c-ink: #4e2f1a; }
+
+.app {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 1.1vh, 12px);
+  padding: clamp(10px, 1.3vh, 17px) clamp(18px, 1.6vw, 30px) clamp(8px, 1.1vh, 13px);
+  max-width: 2240px;
+  margin: 0 auto;
+}
+
+/* 頂部標題與三個視角分頁 */
+.topbar {
+  min-height: var(--h-header);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+}
+.brand { display: flex; align-items: center; gap: clamp(9px, .9vw, 14px); min-width: 0; }
+.brand-mark {
+  flex: none;
+  width: clamp(42px, 4.8vh, 54px);
+  aspect-ratio: 1;
+  border-radius: 15px;
+  background: var(--forest);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 0 rgba(13, 42, 32, .2);
+}
+.brand-mark svg { width: 64%; height: 64%; color: #f6e4a8; }
+.brand-text { min-width: 0; }
+.kicker {
+  font-size: clamp(12px, 1.35vh, 15px);
+  line-height: 1.3;
+  letter-spacing: .13em;
+  font-weight: 800;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+h1 {
+  margin: 1px 0 0;
+  font-size: clamp(23px, 2.75vh, 35px);
+  line-height: 1.16;
+  letter-spacing: .01em;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.view-tabs {
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  gap: clamp(3px, .4vw, 7px);
+  padding: 5px;
+  border-radius: 999px;
+  background: rgba(255, 253, 247, .78);
+  border: 1.5px solid var(--line);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9);
+}
+.view-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: clamp(42px, 4.8vh, 52px);
+  padding: 6px clamp(10px, 1vw, 18px);
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-2);
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .18s, color .18s, box-shadow .18s, transform .15s;
+  touch-action: manipulation;
+}
+.view-tab:hover { background: rgba(24, 50, 41, .07); color: var(--ink); }
+.view-tab:active { transform: translateY(1px); }
+.tab-no {
+  flex: none;
+  width: clamp(24px, 2.7vh, 29px);
+  height: clamp(24px, 2.7vh, 29px);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(24, 50, 41, .09);
+  font-size: clamp(13px, 1.5vh, 16px);
+  font-weight: 800;
+  line-height: 1;
+}
+.tab-name { font-size: clamp(16.5px, 1.95vh, 21px); font-weight: 800; line-height: 1.1; }
+.tab-sub { font-size: clamp(11.5px, 1.25vh, 14px); font-weight: 700; opacity: .58; line-height: 1.1; }
+.view-tab.is-active { background: var(--forest); color: var(--cream); box-shadow: 0 4px 0 rgba(12, 40, 30, .22); }
+.view-tab.is-active:hover { background: var(--forest); color: var(--cream); }
+.view-tab.is-active .tab-no { background: var(--gold); color: #3a2900; }
+.view-tab.is-active .tab-sub { opacity: .78; }
+
+.icon-btn {
+  justify-self: end;
+  flex: none;
+  width: clamp(46px, 5.2vh, 56px);
+  height: clamp(46px, 5.2vh, 56px);
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: 0 4px 0 rgba(24, 50, 41, .08);
+  transition: transform .15s, background .15s, box-shadow .15s;
+  touch-action: manipulation;
+}
+.icon-btn:hover { background: #ffffff; transform: translateY(-1px); }
+.icon-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(24, 50, 41, .08); }
+.icon-btn svg { width: 56%; height: 56%; }
+.icon-btn .ico-exit { display: none; }
+.icon-btn[aria-pressed="true"] .ico-enter { display: none; }
+.icon-btn[aria-pressed="true"] .ico-exit { display: block; }
+
+/* 角色顏色圖例 */
+.legend {
+  min-height: var(--h-legend);
+  display: flex;
+  align-items: center;
+  gap: clamp(9px, 1.1vw, 18px);
+  padding: 4px clamp(12px, 1.1vw, 18px);
+  border-radius: 16px;
+  background: rgba(255, 253, 247, .72);
+  border: 1.5px solid var(--line);
+}
+.legend-label {
+  flex: none;
+  font-size: clamp(12.5px, 1.42vh, 15.5px);
+  font-weight: 800;
+  letter-spacing: .09em;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+.legend-items { display: flex; align-items: center; gap: clamp(8px, 1vw, 17px); min-width: 0; }
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: clamp(13.5px, 1.56vh, 17px);
+  font-weight: 800;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.legend-item i {
+  flex: none;
+  width: clamp(12px, 1.35vh, 15px);
+  height: clamp(12px, 1.35vh, 15px);
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .55);
+}
+.legend-note {
+  margin-left: auto;
+  font-size: clamp(12.5px, 1.38vh, 15px);
+  font-weight: 700;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+/* 主舞台 */
+.stage-card {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: flex;
+  padding: clamp(12px, 1.45vh, 18px);
+  border-radius: clamp(22px, 2vw, 28px);
+  border: 1.5px solid rgba(24, 50, 41, .10);
+  background: var(--card);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.view-panel {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: none;
+  gap: clamp(12px, 1.25vw, 20px);
+}
+.view-panel.is-active { display: flex; }
+.visual {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(7px, .95vh, 11px);
+}
+.visual-head {
+  min-height: clamp(36px, 4.2vh, 46px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.view-chip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 13px 4px 5px;
+  border-radius: 999px;
+  background: var(--soft-green);
+  color: var(--forest);
+  font-size: clamp(16px, 1.86vh, 21px);
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.view-chip b {
+  display: inline-grid;
+  place-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--forest);
+  color: var(--cream);
+  font-size: .8em;
+  font-weight: 800;
+}
+.tip-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: #fff3cf;
+  border: 1.5px solid rgba(187, 131, 6, .34);
+  color: #5c4200;
+  font-size: clamp(14.5px, 1.62vh, 18px);
+  font-weight: 800;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.tip-chip svg { flex: none; width: 1.15em; height: 1.15em; color: #a56e00; }
+.head-actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; min-width: 0; }
+.lab-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: clamp(36px, 4vh, 42px);
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(124, 43, 43, .3);
+  background: #fff7f2;
+  color: #7c2b2b;
+  font-weight: 800;
+  font-size: clamp(14.5px, 1.6vh, 17.5px);
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 3px 0 rgba(124, 43, 43, .10);
+  transition: transform .15s, background .15s, box-shadow .15s, color .15s;
+  touch-action: manipulation;
+}
+.lab-btn:hover { background: #ffffff; transform: translateY(-1px); }
+.lab-btn:active { transform: translateY(2px); box-shadow: none; }
+.lab-btn svg { width: 1.15em; height: 1.15em; }
+.lab-btn.is-active { background: #7c2b2b; border-color: #7c2b2b; color: #fff8ef; box-shadow: 0 3px 0 rgba(60, 15, 15, .22); }
+
+.visual-body {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  border-radius: clamp(16px, 1.6vw, 22px);
+  border: 1.5px solid rgba(24, 50, 41, .10);
+  background: #e6f0df;
+  overflow: hidden;
+  isolation: isolate;
+}
+.backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 0;
+  pointer-events: none;
+}
+.visual-body::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(253, 251, 243, .22) 0%, rgba(253, 251, 243, 0) 28%, rgba(253, 251, 243, .08) 100%);
+}
+
+/* 食物鏈舞台 */
+.chain-scene {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(10px, 1.4vw, 20px) clamp(12px, 2vw, 28px) clamp(56px, 8vh, 74px);
+}
+.chain-row {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1140px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: clamp(1px, .45vw, 10px);
+  margin-top: 1.5%;
+}
+.chain-node {
+  flex: none;
+  width: clamp(96px, 8.8vw, 158px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.chain-node .orb {
+  width: var(--orb);
+  height: var(--orb);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--c-soft);
+  border: clamp(5px, .6vh, 7px) solid var(--c);
+  box-shadow: 0 6px 0 rgba(24, 50, 41, .10), 0 12px 22px rgba(24, 50, 41, .13);
+  transition: transform .28s cubic-bezier(.2, .9, .3, 1.2), box-shadow .28s;
+}
+.chain-node .orb svg { width: 73%; height: 73%; display: block; }
+.chain-node.reached .orb {
+  transform: translateY(-3px) scale(1.035);
+  box-shadow: 0 8px 0 rgba(24, 50, 41, .12), 0 16px 26px rgba(24, 50, 41, .17), 0 0 0 6px rgba(255, 255, 255, .46);
+}
+.chain-name {
+  margin-top: clamp(7px, .95vh, 11px);
+  font-size: clamp(20px, 2.45vh, 29px);
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--ink);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, .8);
+}
+.role-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 5px;
+  padding: 3px clamp(9px, .8vw, 13px);
+  border-radius: 999px;
+  background: var(--chip);
+  color: var(--chip-fg);
+  font-size: clamp(13px, 1.5vh, 17.5px);
+  font-weight: 800;
+  line-height: 1.25;
+  white-space: nowrap;
+  box-shadow: 0 2px 0 rgba(24, 50, 41, .12);
+}
+.chain-arrow {
+  flex: 0 1 auto;
+  align-self: flex-start;
+  width: clamp(58px, 7.2vw, 112px);
+  height: var(--orb);
+  padding: 4px 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  cursor: pointer;
+  transition: background .18s, transform .18s;
+  touch-action: manipulation;
+}
+.chain-arrow svg { width: 100%; height: auto; overflow: visible; display: block; }
+.chain-arrow:hover { background: rgba(255, 255, 255, .4); }
+.chain-arrow:active { transform: scale(.97); }
+.chain-arrow .arrow-halo { fill: none; stroke: #fffdf4; stroke-width: 13; stroke-linecap: round; opacity: .86; }
+.chain-arrow .arrow-track { fill: none; stroke: #73867b; stroke-width: 5; stroke-linecap: round; stroke-dasharray: 2 11; opacity: .55; transition: opacity .25s; }
+.chain-arrow .arrow-head-track { fill: #73867b; opacity: .42; transition: opacity .25s; }
+.chain-arrow .arrow-fill {
+  fill: none;
+  stroke: var(--c-strong);
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-dasharray: 82;
+  stroke-dashoffset: 82;
+  transition: stroke-dashoffset .62s cubic-bezier(.3, .7, .2, 1);
+}
+.chain-arrow .arrow-head-fill {
+  fill: var(--c-strong);
+  stroke: #fffdf4;
+  stroke-width: 3;
+  stroke-linejoin: round;
+  paint-order: stroke fill;
+  opacity: 0;
+  transform: scale(.35);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity .26s ease, transform .36s cubic-bezier(.2, 1.4, .4, 1);
+}
+.chain-arrow.lit .arrow-fill { stroke-dashoffset: 0; }
+.chain-arrow.lit .arrow-head-fill { opacity: 1; transform: scale(1); }
+.chain-arrow.lit .arrow-track, .chain-arrow.lit .arrow-head-track { opacity: .12; }
+.chain-arrow:not(.lit):hover .arrow-track { opacity: .9; }
+.chain-arrow:not(.lit):hover .arrow-head-track { opacity: .75; }
+
+.decomp-mini {
+  position: absolute;
+  right: clamp(10px, 1.4vw, 20px);
+  bottom: clamp(10px, 1.4vw, 18px);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  max-width: 300px;
+  padding: 7px 13px 7px 8px;
+  border-radius: 16px;
+  background: rgba(255, 252, 244, .94);
+  border: 1.5px solid rgba(112, 69, 38, .34);
+  box-shadow: 0 6px 14px rgba(24, 50, 41, .10);
+}
+.mini-orb {
+  flex: none;
+  width: clamp(38px, 4.3vh, 48px);
+  height: clamp(38px, 4.3vh, 48px);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--c-soft);
+  border: 3px solid var(--c);
+}
+.mini-orb svg { width: 76%; height: 76%; display: block; }
+.decomp-mini strong { display: block; font-size: clamp(14px, 1.55vh, 17.5px); font-weight: 800; line-height: 1.25; color: var(--c-ink); white-space: nowrap; }
+.decomp-mini span { display: block; margin-top: 1px; font-size: clamp(12px, 1.34vh, 15px); font-weight: 700; line-height: 1.3; color: var(--ink-2); white-space: nowrap; }
+.scene-caption {
+  position: absolute;
+  left: clamp(10px, 1.4vw, 20px);
+  bottom: clamp(12px, 1.4vw, 18px);
+  z-index: 3;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(255, 253, 247, .72);
+  color: rgba(24, 50, 41, .72);
+  font-size: clamp(12.5px, 1.36vh, 15px);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* 食物網舞台 */
+.web-arena { position: absolute; inset: 0; z-index: 2; }
+.web-svg { width: 100%; height: 100%; display: block; user-select: none; -webkit-user-select: none; }
+.web-hit { fill: transparent; pointer-events: all; cursor: default; }
+.web-edges, .web-footnote { pointer-events: none; }
+.edge { transition: opacity .36s ease; }
+.edge .edge-halo { fill: none; stroke: #fffdf5; stroke-width: 15; stroke-linecap: round; opacity: .82; }
+.edge .edge-line { fill: none; stroke: var(--c-strong); stroke-width: 8; stroke-linecap: round; transition: stroke-width .24s ease, opacity .24s ease; }
+.edge .edge-head { fill: var(--c-strong); stroke: #fffdf5; stroke-width: 4; stroke-linejoin: round; paint-order: stroke fill; transition: opacity .24s ease; }
+.edge.dim { opacity: .12; }
+.edge.focus .edge-line { stroke-width: 10.5; }
+.edge.focus .edge-head { stroke-width: 5; }
+.edge-cut { opacity: 0; transition: opacity .25s ease; }
+.edge-cut circle { fill: #fff7f2; stroke: #b93232; stroke-width: 3; }
+.edge.broken { opacity: 1; }
+.edge.broken .edge-halo { opacity: .46; }
+.edge.broken .edge-line { stroke: #9b756c; stroke-width: 7; stroke-dasharray: 10 9; }
+.edge.broken .edge-head { fill: #9b756c; opacity: .5; }
+.edge.broken .edge-cut { opacity: 1; }
+.web-node { cursor: pointer; outline: none; transition: opacity .35s ease; }
+.web-node .hit { fill: transparent; pointer-events: all; }
+.web-node .node-scale { transform-box: fill-box; transform-origin: center; transition: transform .22s ease; }
+.web-node:hover .node-scale { transform: scale(1.055); }
+.web-node .orb { transition: stroke-width .2s ease, opacity .25s ease, filter .22s ease; filter: drop-shadow(0 5px 5px rgba(24, 50, 41, .15)); }
+.web-node .node-name {
+  font-size: 28px;
+  font-weight: 800;
+  fill: var(--ink);
+  paint-order: stroke;
+  stroke: rgba(255, 253, 247, .9);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+  letter-spacing: .02em;
+}
+.web-node .node-chip { fill: var(--chip); stroke: rgba(255, 253, 247, .9); stroke-width: 2; }
+.web-node .node-chip-text { fill: var(--chip-fg); font-size: 19px; font-weight: 800; letter-spacing: .02em; }
+.web-node .sel-ring { fill: none; stroke: var(--c-strong); stroke-width: 4.5; stroke-dasharray: 9 8; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.web-node.selected .sel-ring { opacity: 1; animation: ringSpin 9s linear infinite; }
+.web-node.selected .orb { stroke-width: 10; filter: drop-shadow(0 6px 10px rgba(24, 50, 41, .26)); }
+.web-node.related .orb { stroke-width: 9.5; }
+.web-node.muted { opacity: .26; }
+.web-node.muted:hover { opacity: .52; }
+.web-node.active .orb { filter: drop-shadow(0 0 9px var(--c)) drop-shadow(0 5px 5px rgba(24, 50, 41, .15)); }
+.web-node:focus-visible .sel-ring { opacity: 1; stroke: #1f5f9e; stroke-width: 4; stroke-dasharray: 5 6; }
+.web-node .decomp-dash { fill: none; stroke: var(--c-strong); stroke-width: 3; stroke-dasharray: 7 7; opacity: .75; }
+.web-node .node-flag { opacity: 0; transition: opacity .25s ease; pointer-events: none; }
+.web-node .node-flag rect { fill: #fff3cf; stroke: #bb8306; stroke-width: 2; }
+.web-node .node-flag text { fill: #6a4700; font-size: 18px; font-weight: 800; text-anchor: middle; }
+.web-node.affected .node-flag, .web-node.ripple .node-flag, .web-node.removed .node-flag { opacity: 1; }
+.web-node.ripple .node-flag rect { fill: #eef2ea; stroke: #8aa095; }
+.web-node.ripple .node-flag text { fill: #40544b; }
+.web-node.removed .node-flag rect { fill: #7c2b2b; stroke: #7c2b2b; }
+.web-node.removed .node-flag text { fill: #fff8ef; }
+.web-node .affect-ring { fill: none; stroke: #c28608; stroke-width: 4; stroke-dasharray: 8 7; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.web-node.affected .affect-ring { opacity: 1; animation: affectPulse 1.7s ease-in-out infinite; }
+.web-node.ripple .affect-ring { opacity: .85; stroke: #7e9588; stroke-width: 3; stroke-dasharray: 3 8; }
+.web-node.affected .orb { stroke-width: 8.5; }
+.web-node.ripple .orb { stroke-width: 6; }
+.web-node .removed-x { opacity: 0; transition: opacity .25s ease; pointer-events: none; }
+.web-node .removed-x circle { fill: #fff7f2; stroke: #b93232; stroke-width: 3.5; }
+.web-node .removed-x path { fill: none; stroke: #b93232; stroke-width: 4.5; stroke-linecap: round; }
+.web-node.removed .removed-x { opacity: 1; }
+.web-node.removed { opacity: .78; }
+.web-node.removed .orb { opacity: .32; stroke-dasharray: 8 7; filter: none; }
+.web-node.removed .node-icons { opacity: .3; filter: grayscale(.85); }
+.web-node.removed .node-name { opacity: .68; stroke-width: 3px; }
+.web-node.removed .node-chip { opacity: .45; }
+.web-node.removed .sel-ring { opacity: 0; animation: none; }
+.web-node.removed:hover .node-scale { transform: none; }
+.web-node.excluded { cursor: not-allowed; }
+.web-node.excluded .orb { opacity: .8; }
+.web-node.removable { cursor: pointer; }
+.web-node.removable:hover .orb { stroke-width: 10; }
+.web-footnote text { font-size: 21px; font-weight: 800; fill: var(--ink-2); paint-order: stroke; stroke: rgba(255, 253, 247, .8); stroke-width: 5px; stroke-linejoin: round; }
+.web-footnote circle { fill: var(--c-strong); stroke: #fffdf5; stroke-width: 3; }
+
+@keyframes ringSpin { to { transform: rotate(360deg); } }
+@keyframes affectPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .45; transform: scale(1.045); }
+}
+
+/* 能量金字塔舞台 */
+.pyramid-content {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(11px, 1.55vh, 18px);
+  padding: clamp(12px, 1.8vh, 24px) clamp(14px, 1.6vw, 26px) clamp(11px, 1.5vh, 20px);
+}
+.pyramid-stage {
+  width: 100%;
+  max-width: 1060px;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: clamp(11px, 1.2vw, 20px);
+}
+.pyramid {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 900px;
+  margin-top: clamp(22px, 2.7vh, 32px);
+  display: flex;
+  flex-direction: column-reverse;
+  gap: clamp(7px, .95vh, 11px);
+}
+.pyr-layer {
+  position: relative;
+  margin: 0 auto;
+  height: clamp(60px, 9.2vh, 96px);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(8px, .9vw, 14px);
+  clip-path: polygon(4.5% 0, 95.5% 0, 100% 100%, 0 100%);
+  transition: filter .3s ease, transform .3s ease;
+}
+.pyr-layer[data-role="producer"]  { width: 100%; padding: 0 clamp(16px, 2.2vw, 30px); background: linear-gradient(135deg, #2d9e60, #1e7c4c); color: #ffffff; }
+.pyr-layer[data-role="primary"]   { width: 84%;  padding: 0 clamp(18px, 2.5vw, 34px); background: linear-gradient(135deg, #f5c64f, #e6ab24); color: #3a2900; }
+.pyr-layer[data-role="secondary"] { width: 68%;  padding: 0 clamp(20px, 2.8vw, 38px); background: linear-gradient(135deg, #ee8536, #d8691a); color: #ffffff; }
+.pyr-layer[data-role="tertiary"]  { width: 52%;  padding: 0 clamp(22px, 3vw, 42px); background: linear-gradient(135deg, #dd5555, #c63a3a); color: #ffffff; }
+.pyr-icons { display: flex; align-items: center; flex: none; }
+.pyr-icon {
+  flex: none;
+  width: clamp(38px, 4.7vh, 54px);
+  height: clamp(38px, 4.7vh, 54px);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .92);
+  border: 2px solid rgba(255, 255, 255, .62);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 3px 8px rgba(24, 50, 41, .17);
+}
+.pyr-icon + .pyr-icon { margin-left: clamp(-12px, -1vh, -8px); }
+.pyr-icon svg { width: 75%; height: 75%; display: block; }
+.pyr-text { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 1px; }
+.pyr-role { font-size: clamp(13px, 1.5vh, 17.5px); font-weight: 800; line-height: 1.2; letter-spacing: .03em; white-space: nowrap; opacity: .93; }
+.pyr-names { font-size: clamp(18px, 2.2vh, 26px); font-weight: 800; line-height: 1.2; letter-spacing: .02em; white-space: nowrap; }
+.pyr-energy { flex: none; display: flex; flex-direction: column; align-items: flex-end; line-height: 1.05; }
+.pyr-num { font-size: clamp(23px, 3vh, 36px); font-weight: 900; letter-spacing: .01em; font-variant-numeric: tabular-nums; }
+.pyr-unit { margin-top: 2px; font-size: clamp(11px, 1.24vh, 14px); font-weight: 700; opacity: .82; white-space: nowrap; }
+
+.rail-col { flex: 0 0 clamp(62px, 5.4vw, 92px); display: flex; flex-direction: column; align-items: stretch; }
+.rail-label {
+  height: clamp(22px, 2.7vh, 32px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  color: var(--ink-2);
+  font-size: clamp(12px, 1.3vh, 14.5px);
+  font-weight: 800;
+  letter-spacing: .02em;
+  white-space: nowrap;
+}
+.rail-label svg { width: 1.15em; height: 1.15em; color: #a56e00; flex: none; }
+.energy-rail {
+  position: relative;
+  flex: 1;
+  min-height: 180px;
+  border-radius: 999px;
+  background: rgba(255, 252, 242, .82);
+  border: 2px dashed rgba(24, 50, 41, .22);
+  box-shadow: inset 0 2px 8px rgba(24, 50, 41, .05);
+  transition: background .3s, border-color .3s, box-shadow .3s;
+}
+.energy-rail.flow-active {
+  background: linear-gradient(180deg, rgba(255, 247, 218, .96), rgba(255, 252, 242, .86));
+  border-color: rgba(187, 131, 6, .52);
+  box-shadow: inset 0 2px 10px rgba(187, 131, 6, .10), 0 0 0 4px rgba(242, 181, 68, .10);
+}
+.rail-marker {
+  position: absolute;
+  left: 50%;
+  width: clamp(16px, 1.85vh, 22px);
+  height: clamp(16px, 1.85vh, 22px);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--c);
+  border: 3px solid #fffdf7;
+  box-shadow: 0 0 0 2px var(--c), 0 3px 8px rgba(24, 50, 41, .18);
+  z-index: 2;
+  transition: transform .2s;
+}
+.energy-rail.flow-active .rail-marker { animation: markerPulse 2.4s ease-in-out infinite; animation-delay: var(--delay, 0s); }
+.spark {
+  position: absolute;
+  left: 50%;
+  width: clamp(8px, .95vh, 12px);
+  height: clamp(8px, .95vh, 12px);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff9db 0 18%, #ffd166 42%, #f0a01a 100%);
+  box-shadow: 0 0 10px 3px rgba(255, 196, 70, .68);
+  z-index: 3;
+  opacity: 0;
+  pointer-events: none;
+}
+.energy-rail.flow-active .spark { animation: sparkRise 1.9s linear infinite; }
+.energy-rail.flow-paused .spark, .energy-rail.flow-paused .rail-marker { animation-play-state: paused; }
+.energy-on .pyr-layer { animation: layerBreath 2.8s ease-in-out infinite; animation-delay: var(--delay, 0s); }
+.pyramid-content.flow-paused .pyr-layer { animation-play-state: paused; }
+
+@keyframes sparkRise {
+  0% { transform: translate(-50%, var(--dy, 0px)) scale(.55); opacity: 0; }
+  12% { opacity: 1; }
+  78% { opacity: 1; }
+  100% { transform: translate(-50%, 0px) scale(1); opacity: 0; }
+}
+@keyframes markerPulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); box-shadow: 0 0 0 2px var(--c), 0 3px 8px rgba(24, 50, 41, .18); }
+  35% { transform: translate(-50%, -50%) scale(1.28); box-shadow: 0 0 0 4px rgba(255, 209, 102, .55), 0 0 18px rgba(255, 190, 70, .85); }
+}
+@keyframes layerBreath {
+  0%, 100% { filter: brightness(1); }
+  32% { filter: brightness(1.075) saturate(1.05); }
+}
+
+.why-strip {
+  flex: none;
+  width: 100%;
+  max-width: 1060px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: clamp(7px, 1vh, 12px) clamp(11px, 1.1vw, 18px);
+  border-radius: 16px;
+  background: rgba(255, 252, 243, .95);
+  border: 1.5px solid rgba(24, 50, 41, .12);
+  box-shadow: 0 4px 12px rgba(24, 50, 41, .06);
+  transition: border-color .3s, box-shadow .3s, background .3s;
+}
+.why-icon {
+  flex: none;
+  width: clamp(30px, 3.6vh, 40px);
+  height: clamp(30px, 3.6vh, 40px);
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #fff0cc;
+  color: #8a5a00;
+}
+.why-icon svg { width: 62%; height: 62%; }
+.why-text { margin: 0; font-size: clamp(14.5px, 1.64vh, 18.5px); line-height: 1.48; font-weight: 600; color: var(--ink-2); }
+.why-text b { color: var(--ink); font-weight: 800; margin-right: 3px; }
+.why-strip.is-focus { background: #fff8e6; border-color: rgba(187, 131, 6, .62); box-shadow: 0 0 0 4px rgba(242, 181, 68, .18); }
+
+/* 右側說明欄 */
+.side-panel {
+  flex: none;
+  width: clamp(320px, 27vw, 450px);
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 1.1vh, 13px);
+  padding: clamp(2px, .4vh, 6px) clamp(2px, .4vw, 6px) clamp(2px, .4vh, 6px) clamp(4px, .6vw, 10px);
+}
+.side-head { flex: none; padding-bottom: clamp(7px, .95vh, 12px); border-bottom: 2px dashed rgba(24, 50, 41, .14); }
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: clamp(12px, 1.35vh, 15px);
+  letter-spacing: .13em;
+  font-weight: 800;
+  color: var(--ink-3);
+}
+.side-head h2 { margin: 2px 0 3px; font-size: clamp(28px, 3.35vh, 40px); line-height: 1.12; font-weight: 800; letter-spacing: .01em; }
+.side-head p { margin: 0; font-size: clamp(15px, 1.7vh, 19px); line-height: 1.4; font-weight: 600; color: var(--ink-2); }
+
+.step-card {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(12px, 1.75vh, 22px) clamp(13px, 1.35vw, 22px);
+  border-radius: clamp(16px, 1.6vw, 22px);
+  background: #fbf8ee;
+  border: 1.5px solid rgba(24, 50, 41, .10);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(24, 50, 41, .22) transparent;
+}
+.step-card::-webkit-scrollbar { width: 6px; }
+.step-card::-webkit-scrollbar-thumb { background: rgba(24, 50, 41, .2); border-radius: 99px; }
+.step-card-inner {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(7px, .95vh, 12px);
+  animation: cardIn .3s ease both;
+}
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.step-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: clamp(12.5px, 1.42vh, 15.5px);
+  font-weight: 800;
+  letter-spacing: .07em;
+  color: var(--ink-3);
+}
+.step-kicker .num {
+  flex: none;
+  width: clamp(23px, 2.6vh, 28px);
+  height: clamp(23px, 2.6vh, 28px);
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--forest);
+  color: var(--cream);
+  font-size: .88em;
+  letter-spacing: 0;
+}
+.step-title { margin: 0; font-size: clamp(20px, 2.3vh, 28px); line-height: 1.28; font-weight: 800; color: var(--ink); }
+.step-body { margin: 0; font-size: var(--fs-body); line-height: 1.6; font-weight: 500; color: var(--ink-2); }
+.step-body strong { color: var(--ink); font-weight: 800; }
+.hint {
+  margin-top: auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  padding-top: clamp(6px, .85vh, 10px);
+  border-top: 1.5px dotted rgba(24, 50, 41, .16);
+  font-size: clamp(14px, 1.5vh, 17px);
+  line-height: 1.48;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.hint svg { flex: none; width: 1.1em; height: 1.1em; margin-top: .2em; color: #a56e00; }
+
+.flow-line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.flow-item {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 10px;
+  background: var(--c-soft);
+  border: 1.5px solid var(--c);
+  color: var(--c-ink);
+  font-size: clamp(15px, 1.65vh, 19px);
+  font-weight: 800;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+.flow-arrow { color: var(--ink-3); font-size: 1.12em; font-weight: 800; line-height: 1; }
+
+.stat-row { display: flex; flex-wrap: wrap; gap: 5px 6px; }
+.stat-pill {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+  padding: 3px 9px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1.5px solid var(--line);
+  color: var(--ink-2);
+  font-size: clamp(13px, 1.42vh, 16px);
+  font-weight: 700;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+.stat-pill b { color: var(--forest); font-size: 1.16em; font-weight: 900; }
+
+/* 點選生物的小檔案 */
+.sel-head { display: flex; align-items: center; gap: 11px; }
+.sel-orb {
+  flex: none;
+  width: clamp(54px, 6.3vh, 74px);
+  height: clamp(54px, 6.3vh, 74px);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--c-soft);
+  border: 4px solid var(--c);
+  box-shadow: 0 4px 0 rgba(24, 50, 41, .08);
+}
+.sel-orb svg { width: 74%; height: 74%; display: block; }
+.sel-name-wrap { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 5px; }
+.sel-name { font-size: clamp(24px, 2.8vh, 34px); font-weight: 800; line-height: 1.08; color: var(--ink); }
+.rel-block {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-top: clamp(6px, .85vh, 10px);
+  border-top: 1.5px dotted rgba(24, 50, 41, .16);
+}
+.rel-title { display: flex; align-items: baseline; gap: 6px; font-size: clamp(14px, 1.54vh, 17.5px); font-weight: 800; color: var(--ink); }
+.rel-title small { font-size: .88em; font-weight: 700; color: var(--ink-3); }
+.rel-list { display: flex; flex-wrap: wrap; gap: 5px 6px; }
+.rel-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 10px;
+  background: var(--c-soft);
+  border: 1.5px solid var(--c);
+  color: var(--c-ink);
+  font-size: clamp(15px, 1.62vh, 18.5px);
+  font-weight: 800;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+.rel-chip small { font-size: .76em; font-weight: 700; opacity: .82; }
+.rel-empty { margin: 0; font-size: clamp(15px, 1.58vh, 18px); line-height: 1.52; font-weight: 600; color: var(--ink-2); }
+.back-link {
+  align-self: flex-start;
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 2px 2px;
+  border: 0;
+  background: transparent;
+  color: var(--forest-2);
+  font-weight: 800;
+  font-size: clamp(14px, 1.5vh, 17px);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.action-btn {
+  flex: none;
+  width: 100%;
+  min-height: clamp(46px, 5.3vh, 56px);
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--forest);
+  color: var(--cream);
+  font-weight: 800;
+  font-size: clamp(17px, 1.9vh, 21px);
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 4px 0 rgba(12, 40, 30, .25);
+  transition: transform .15s, box-shadow .15s, background .15s;
+  touch-action: manipulation;
+}
+.action-btn:hover { background: var(--forest-2); transform: translateY(-1px); }
+.action-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(12, 40, 30, .25); }
+.action-btn svg { flex: none; width: 1.15em; height: 1.15em; }
+.action-btn[hidden] { display: none; }
+
+.decomp-note {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: clamp(7px, .95vh, 11px) 11px;
+  border-radius: 16px;
+  background: #f7efe5;
+  border: 1.5px solid rgba(112, 69, 38, .28);
+}
+.decomp-note strong { display: block; font-size: clamp(14.5px, 1.58vh, 17.5px); font-weight: 800; line-height: 1.25; color: var(--c-ink); }
+.decomp-note p { margin: 2px 0 0; font-size: clamp(12.5px, 1.38vh, 15.5px); line-height: 1.45; font-weight: 600; color: var(--ink-2); }
+
+/* 移除實驗 */
+.remove-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.restore-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 34px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(24, 50, 41, .18);
+  background: #ffffff;
+  color: var(--forest);
+  font-weight: 800;
+  font-size: clamp(13.5px, 1.45vh, 16px);
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 2px 0 rgba(24, 50, 41, .07);
+  transition: background .15s, transform .15s;
+}
+.restore-btn:hover { background: #f2f7ef; transform: translateY(-1px); }
+.restore-btn svg { width: 1em; height: 1em; }
+.role-text { color: var(--c-ink); }
+.pick-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.pick-btn {
+  min-height: clamp(38px, 4.4vh, 46px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 4px 6px;
+  border-radius: 12px;
+  border: 1.5px solid var(--c);
+  background: var(--c-soft);
+  color: var(--c-ink);
+  font-weight: 800;
+  font-size: clamp(15px, 1.65vh, 19px);
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 2px 0 rgba(24, 50, 41, .08);
+  transition: transform .15s, background .15s;
+  touch-action: manipulation;
+}
+.pick-btn:hover { background: #ffffff; transform: translateY(-1px); }
+.pick-btn:active { transform: translateY(1px); }
+.pick-btn i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--c-strong); }
+.notice-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 6px 9px;
+  border-radius: 10px;
+  background: #fff1ec;
+  border: 1.5px solid rgba(185, 50, 50, .26);
+  color: #7c2b2b;
+  font-size: clamp(13.5px, 1.45vh, 16px);
+  line-height: 1.45;
+  font-weight: 700;
+}
+.broken-list { display: flex; flex-wrap: wrap; gap: 5px 6px; }
+.broken-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 10px;
+  background: #fff7f2;
+  border: 1.5px dashed rgba(185, 50, 50, .4);
+  font-size: clamp(14.5px, 1.55vh, 18px);
+  font-weight: 800;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+.broken-link .bl-name { color: var(--c-ink); }
+.broken-link .bl-arrow { color: #b93232; font-weight: 900; margin: 0 1px; }
+.impact-list { display: flex; flex-direction: column; gap: 4px; }
+.impact-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  color: var(--ink-2);
+  font-size: clamp(14.5px, 1.5vh, 17.5px);
+  line-height: 1.42;
+  font-weight: 600;
+}
+.impact-name {
+  flex: none;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 1px 7px;
+  border-radius: 8px;
+  background: var(--c-soft);
+  color: var(--c-ink);
+  font-size: .96em;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.impact-name small { font-size: .72em; font-weight: 700; opacity: .74; }
+
+/* 底部播放控制 */
+.footer {
+  min-height: var(--h-footer);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: clamp(8px, .9vw, 18px);
+  padding: 0 clamp(4px, .5vw, 8px);
+}
+.credit {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-2);
+  font-size: clamp(15px, 1.66vh, 19.5px);
+  font-weight: 700;
+  letter-spacing: .02em;
+  white-space: nowrap;
+}
+.credit::before {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 3px rgba(242, 181, 68, .26);
+}
+.controls { justify-self: center; display: flex; align-items: center; gap: clamp(5px, .65vw, 11px); }
+.ctrl-btn {
+  min-height: clamp(46px, 5.4vh, 58px);
+  padding: 0 clamp(12px, 1.25vw, 22px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 16px;
+  border: 1.5px solid rgba(24, 50, 41, .16);
+  background: var(--card);
+  color: var(--ink);
+  font-weight: 800;
+  font-size: clamp(16px, 1.8vh, 20.5px);
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 4px 0 rgba(24, 50, 41, .09);
+  transition: transform .15s, box-shadow .15s, background .15s, opacity .15s;
+  touch-action: manipulation;
+}
+.ctrl-btn:hover:not(:disabled) { background: #ffffff; transform: translateY(-1px); }
+.ctrl-btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 rgba(24, 50, 41, .09); }
+.ctrl-btn:disabled { opacity: .36; cursor: not-allowed; box-shadow: none; }
+.ctrl-btn svg { flex: none; width: 1.1em; height: 1.1em; }
+.ctrl-btn.primary {
+  min-width: clamp(108px, 8vw, 140px);
+  background: var(--forest);
+  border-color: var(--forest);
+  color: var(--cream);
+  box-shadow: 0 4px 0 rgba(12, 40, 30, .28);
+}
+.ctrl-btn.primary:hover:not(:disabled) { background: var(--forest-2); }
+.ctrl-btn.primary.is-playing { background: #a64b0f; border-color: #a64b0f; box-shadow: 0 4px 0 rgba(95, 38, 5, .25); }
+.ctrl-btn.primary.is-playing:hover:not(:disabled) { background: #b55412; }
+.progress { justify-self: end; display: flex; align-items: center; gap: 9px; }
+.step-label {
+  color: var(--ink-2);
+  font-size: clamp(14px, 1.58vh, 18px);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.dots { display: flex; align-items: center; gap: 5px; }
+.dot-step { width: 9px; height: 9px; border-radius: 999px; background: rgba(24, 50, 41, .16); transition: width .25s, background .25s; }
+.dot-step.is-done { background: rgba(29, 119, 71, .52); }
+.dot-step.is-current { width: 24px; background: var(--forest); }
+
+@media (max-width: 1220px) {
+  .view-tab .tab-sub { display: none; }
+  .legend-note { display: none; }
+  h1 { font-size: clamp(21px, 2.5vh, 28px); }
+}
+@media (max-width: 1040px) {
+  body { overflow: auto; }
+  .app { height: auto; min-height: 100vh; }
+  .topbar { grid-template-columns: 1fr auto; }
+  .view-tabs { grid-column: 1 / -1; grid-row: 2; justify-self: stretch; justify-content: center; flex-wrap: wrap; }
+  .stage-card { min-height: 720px; }
+  .view-panel.is-active { flex-direction: column; }
+  .visual { min-height: 460px; }
+  .side-panel { width: 100%; }
+  .legend-items { flex-wrap: wrap; }
+  .footer { grid-template-columns: 1fr; justify-items: center; gap: 8px; padding: 8px 0; }
+  .credit, .progress { justify-self: center; }
+  .controls { flex-wrap: wrap; justify-content: center; }
+}
+@media (max-height: 700px) {
+  body { overflow: auto; }
+  .app { height: auto; min-height: 700px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+}
+
+/* ================= 手機版：食物鏈、食物網與能量金字塔（≤900px） ================= */
+@media (max-width:900px){
+  html,body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto}
+  body{height:auto;min-height:100dvh}
+  .app{height:auto;min-height:100dvh;max-width:640px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px calc(16px + env(safe-area-inset-bottom,0px));gap:10px}
+
+  /* ---------- 標題、頁籤、圖例 ---------- */
+  .topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:6px 8px;min-height:0;padding-right:58px;position:relative}
+  .brand{gap:8px;min-width:0;align-items:center}
+  .brand-mark{width:36px;height:36px;border-radius:11px;box-shadow:0 3px 0 rgba(13,42,32,.18)}
+  .kicker{font-size:10.5px;letter-spacing:.08em;white-space:normal}
+  h1{font-size:clamp(17px,4.6vw,21px);white-space:normal;line-height:1.25;letter-spacing:0}
+  .view-tabs{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border-radius:15px;justify-self:stretch}
+  .view-tab{min-height:36px;height:36px;padding:4px 2px;font-size:11px;gap:3px;justify-content:center;white-space:nowrap;line-height:1.2;border-radius:11px;text-align:center}
+  .tab-no{width:20px;height:20px;font-size:10px}
+  .tab-sub{display:none!important}
+  .icon-btn{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:calc(10px + env(safe-area-inset-right,0px));width:44px;height:44px;border-radius:13px;margin:0;box-shadow:0 3px 0 rgba(24,50,41,.08);z-index:200}
+  #ycd-lesson-donate-dock{position:absolute!important;top:calc(64px + env(safe-area-inset-top,0px))!important;right:calc(10px + env(safe-area-inset-right,0px))!important}
+  .legend{min-height:0;padding:6px 10px;gap:5px 10px;flex-wrap:wrap;border-radius:13px}
+  .legend-label{font-size:11.5px}
+  .legend-items{flex-wrap:wrap;gap:5px 10px;width:100%}
+  .legend-item{font-size:12px;gap:4px}
+  .legend-item i{width:10px;height:10px}
+  .legend-note{display:none}
+
+  /* ---------- 主卡片與視覺區標題 ---------- */
+  .stage-card{min-height:0;padding:10px;border-radius:20px;overflow:hidden;flex:none;display:block}
+  .view-panel.is-active{display:flex;flex-direction:column;gap:10px}
+  .visual{flex:none;min-height:0;gap:7px}
+  .visual-head{min-height:0;flex-wrap:wrap;justify-content:flex-start;gap:6px;align-items:center}
+  .view-chip{font-size:12.5px;padding:3px 9px 3px 4px;gap:5px}
+  .view-chip b{font-size:10px;padding:2px 7px}
+  .tip-chip{font-size:11.5px;padding:3px 8px;gap:5px;white-space:normal;line-height:1.35}
+  .head-actions{flex-wrap:wrap;gap:6px;justify-content:flex-start;width:100%}
+  .lab-btn{min-height:32px;padding:0 9px;font-size:11.5px;gap:4px}
+  .visual-body{flex:none;min-height:0}
+
+  /* ---------- 視角 1：食物鏈（縮成一行，圖與名稱、角色都不重疊） ---------- */
+  .chain-scene{height:310px;min-height:0;padding:10px 4px 70px;display:flex;align-items:center;justify-content:center}
+  .chain-row{gap:0;justify-content:center;margin-top:0;width:100%;max-width:none}
+  .chain-node{width:60px}
+  .chain-node .orb{width:54px;height:54px;border-width:4px;box-shadow:0 4px 0 rgba(24,50,41,.10),0 8px 14px rgba(24,50,41,.13)}
+  .chain-node.reached .orb{transform:translateY(-2px) scale(1.03)}
+  .chain-name{margin-top:5px;font-size:17px}
+  .role-chip{margin-top:3px;padding:2px 4px;font-size:9.5px;letter-spacing:-.02em;box-shadow:0 1px 0 rgba(24,50,41,.10)}
+  .chain-arrow{flex:0 0 22px;width:22px;height:54px;padding:0;border-radius:10px}
+  .chain-arrow svg{width:32px;max-width:none}
+  .decomp-mini{right:8px;bottom:36px;max-width:calc(100% - 16px);padding:5px 8px 5px 5px;gap:6px;border-radius:12px}
+  .decomp-mini .mini-orb{width:30px;height:30px;border-width:2.5px}
+  .decomp-mini strong{font-size:11.5px;white-space:normal;line-height:1.25}
+  .decomp-mini span{font-size:10px;white-space:normal;line-height:1.3}
+  .scene-caption{left:8px;bottom:8px;font-size:10.5px;padding:3px 8px}
+
+  /* ---------- 視角 2：食物網（可水平滑動的放大圖，文字不縮成螞蟻字） ---------- */
+  #webArena{height:404px;min-height:0;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
+  #webArena > .backdrop{width:720px;min-width:720px;height:404px;position:absolute;left:0;top:0}
+  #webStage{position:relative;inset:auto;width:720px;height:404px}
+  #webSvg{width:720px;height:404px}
+  #webSvg .web-node .node-name{transform:translateY(12px)}
+  #webSvg .web-node .node-chip{transform:translateY(12px)}
+  #webSvg .web-node .node-chip-text{transform:translateY(12px)}
+
+  /* ---------- 視角 3：能量金字塔（每層改為足夠寬的橫向卡片） ---------- */
+  .visual-body.pyr-scene{position:relative;overflow:hidden;height:auto;min-height:0}
+  .pyr-scene .backdrop{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+  .pyramid-content{position:relative;inset:auto;z-index:2;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:10px;padding:12px 10px}
+  .pyramid-stage{flex-direction:column;max-width:none;gap:8px;align-items:stretch}
+  .rail-col{display:none}
+  .pyramid{width:100%;max-width:none;margin-top:0;gap:6px}
+  .pyr-layer{height:auto;min-height:56px;width:100%!important;max-width:none;margin:0;padding:8px 10px!important;gap:6px;border-radius:14px;clip-path:none;grid-template-columns:auto minmax(0,1fr) auto}
+  .pyr-icon{width:32px;height:32px;border-width:1.5px;box-shadow:0 2px 5px rgba(24,50,41,.15)}
+  .pyr-icon + .pyr-icon{margin-left:-5px}
+  .pyr-role{font-size:10.5px;white-space:normal;line-height:1.3}
+  .pyr-names{font-size:13.5px;white-space:normal;line-height:1.3}
+  .pyr-num{font-size:19px}
+  .pyr-unit{font-size:9.5px}
+  .why-strip{padding:9px 10px;gap:8px;border-radius:14px;align-items:flex-start}
+  .why-icon{width:30px;height:30px;border-radius:10px;flex:0 0 30px}
+  .why-text{font-size:12px;line-height:1.65}
+
+  /* ---------- 說明欄 ---------- */
+  .side-panel{width:100%;padding:0;gap:8px}
+  .side-head{padding-bottom:8px}
+  .eyebrow{font-size:11px}
+  .side-head h2{font-size:23px;margin:2px 0}
+  .side-head p{font-size:13px}
+  .step-card{flex:none;min-height:0;overflow:visible;padding:12px;border-radius:16px}
+  .step-card-inner{gap:8px}
+  .step-kicker{font-size:11px;gap:6px}
+  .step-kicker .num{width:22px;height:22px}
+  .step-title{font-size:18px}
+  .step-body{font-size:13.5px;line-height:1.68}
+  .hint{font-size:12px;line-height:1.6;gap:5px;padding-top:8px}
+  .flow-item{font-size:12.5px;padding:2px 8px;border-radius:8px}
+  .stat-pill{font-size:11.5px;padding:2px 7px}
+  .sel-orb{width:50px;height:50px;border-width:3px}
+  .sel-name{font-size:22px}
+  .rel-title{font-size:12.5px}
+  .rel-chip{font-size:12px;padding:2px 7px}
+  .rel-empty{font-size:12.5px;line-height:1.6}
+  .back-link{font-size:12.5px}
+  .action-btn{min-height:42px;font-size:13.5px;border-radius:13px;gap:6px}
+  .decomp-note{padding:8px 10px;gap:8px;border-radius:13px}
+  .decomp-note .mini-orb{width:34px;height:34px}
+  .decomp-note strong{font-size:12.5px;line-height:1.3}
+  .decomp-note p{font-size:11.5px;line-height:1.6}
+
+  /* ---------- 底部播放列 ---------- */
+  .footer{grid-template-columns:1fr;justify-items:stretch;gap:8px;padding:6px 0 2px}
+  .controls{order:1;display:flex;flex-wrap:nowrap;justify-content:center;gap:6px;width:100%}
+  .ctrl-btn{min-height:40px;height:40px;padding:0 9px;font-size:12px;border-radius:12px;gap:4px;box-shadow:0 3px 0 rgba(24,50,41,.08);flex:0 1 auto}
+  .ctrl-btn.primary{min-width:84px}
+  .progress{order:2;justify-self:center;gap:7px}
+  .step-label{font-size:12px}
+  .dot-step{width:7px;height:7px}
+  .dot-step.is-current{width:18px}
+  .credit{order:3;justify-self:center;font-size:12px;gap:6px}
+}
+
+</style>
+<style id="ycd-lesson-donate-style">
+/* 昱成自然｜教學 HTML 小額贊助圖示按鈕、是／否詢問與既定贊助彈窗
+   彈窗沿用 D:\DHS_workspace\shared\donate-button 的紙質配色、標題與五個綠界連結。 */
+.ycd-lesson-donate-dock {
+  position: fixed;
+  top: calc(64px + env(safe-area-inset-top));
+  right: calc(10px + env(safe-area-inset-right));
+  z-index: 2147483000;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  pointer-events: none;
+}
+.ycd-lesson-donate-dock > * { pointer-events: auto; }
+
+.ycd-donate-button.ycd-donate-icon {
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  border: 1.5px solid var(--line, #1d2832);
+  border-radius: 12px;
+  background: var(--paper, #fffaf0);
+  color: var(--ink, #19232d);
+  box-shadow: 3px 3px 0 var(--shadow, rgba(11, 22, 32, 0.18));
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+.ycd-donate-button.ycd-donate-icon:hover { background: var(--paper-2, #f4ead8); }
+.ycd-donate-button.ycd-donate-icon:active {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 var(--shadow, rgba(11, 22, 32, 0.18));
+}
+.ycd-donate-button.ycd-donate-icon svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ycd-donate-button.ycd-donate-icon:focus-visible,
+.ycd-donate-dialog button:focus-visible,
+.ycd-donate-dialog a:focus-visible,
+.ycd-donate-confirm button:focus-visible {
+  outline: 3px solid #1b7fd6;
+  outline-offset: 3px;
+}
+
+.ycd-donate-dialog,
+.ycd-donate-confirm {
+  box-sizing: border-box;
+  margin: auto;
+  border: 1.5px solid var(--line, #1d2832);
+  border-radius: 18px;
+  background: var(--paper, #fffaf0);
+  color: var(--ink, #19232d);
+  box-shadow: 8px 8px 0 rgba(11, 22, 32, 0.28);
+  overflow: auto;
+  font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", "Heiti TC", sans-serif;
+  color-scheme: light;
+}
+.ycd-donate-dialog *,
+.ycd-donate-confirm * { box-sizing: border-box; }
+.ycd-donate-dialog::backdrop,
+.ycd-donate-confirm::backdrop { background: rgba(7, 14, 22, 0.58); }
+
+.ycd-donate-dialog {
+  width: min(470px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 22px 24px 20px;
+}
+.ycd-donate-dialog-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+.ycd-donate-kicker {
+  margin: 0;
+  color: var(--ink-muted, #69737a);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+.ycd-donate-close {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1.5px solid var(--line, #1d2832);
+  border-radius: 10px;
+  background: var(--paper, #fffaf0);
+  color: var(--ink, #19232d);
+  box-shadow: 2px 2px 0 var(--shadow, rgba(11, 22, 32, 0.18));
+  cursor: pointer;
+}
+.ycd-donate-close:hover { background: var(--paper-2, #f4ead8); }
+.ycd-donate-close svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ycd-donate-dialog h2 {
+  margin: 0 0 14px;
+  padding: 0;
+  color: var(--ink, #19232d);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+}
+.ycd-donate-amounts {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin: 4px 0 14px;
+}
+.ycd-donate-amount {
+  min-height: 44px;
+  padding: 6px 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--line, #1d2832);
+  border-radius: 11px;
+  background: #fffdf8;
+  color: var(--ink, #19232d);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 var(--shadow, rgba(11, 22, 32, 0.18));
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+.ycd-donate-amount:hover { background: var(--paper-2, #f4ead8); }
+.ycd-donate-amount:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--shadow, rgba(11, 22, 32, 0.18));
+}
+
+.ycd-donate-confirm {
+  width: min(320px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 22px 24px 20px;
+  text-align: center;
+}
+.ycd-donate-confirm-title {
+  margin: 0 0 18px;
+  padding: 0;
+  color: var(--ink, #19232d);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+.ycd-donate-confirm-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.ycd-donate-confirm-actions button {
+  min-width: 92px;
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 1.5px solid var(--line, #1d2832);
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 2px 2px 0 var(--shadow, rgba(11, 22, 32, 0.18));
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+.ycd-donate-no {
+  background: #fffdf8;
+  color: var(--ink, #19232d);
+}
+.ycd-donate-no:hover { background: var(--paper-2, #f4ead8); }
+.ycd-donate-yes {
+  background: var(--ink, #19232d);
+  color: var(--paper, #fffaf0);
+}
+.ycd-donate-yes:hover { background: #2b3947; }
+.ycd-donate-confirm-actions button:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--shadow, rgba(11, 22, 32, 0.18));
+}
+
+@media (max-width: 520px) {
+  .ycd-donate-dialog {
+    width: min(470px, calc(100vw - 24px));
+    padding: 18px 18px 16px;
+  }
+  .ycd-donate-dialog h2 { font-size: 20px; }
+  .ycd-donate-amounts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ycd-donate-confirm {
+    width: min(300px, calc(100vw - 24px));
+    padding: 18px 18px 16px;
+  }
+  .ycd-donate-confirm-title { font-size: 18px; }
+}
+
+/* 元件固定使用 canonical 紙張色票，不受各頁 --ink / --paper 變數影響 */
+.ycd-lesson-donate-dock,.ycd-donate-dialog,.ycd-donate-confirm{--ink:#19232d;--paper:#fffaf0;--paper-2:#f4ead8;--line:#1d2832;--ink-muted:#69737a;--shadow:rgba(11,22,32,.18);}
+
+</style>
+</head>
+<body>
+
+<!-- 全部圖形皆為內嵌 SVG，離線可開，不依賴外部圖片或網路資源 -->
+<svg class="svg-defs" aria-hidden="true" focusable="false" width="0" height="0">
+  <defs>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cfeae6"/>
+      <stop offset=".55" stop-color="#e8f0db"/>
+      <stop offset="1" stop-color="#dfeccd"/>
+    </linearGradient>
+    <radialGradient id="sunGlow">
+      <stop offset="0" stop-color="#ffeaab" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#ffeaab" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="meadowGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d4e7bc"/>
+      <stop offset="1" stop-color="#b7d69b"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 共用場景：森林裡的草地 -->
+  <symbol id="scene-bg" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice">
+    <rect width="1200" height="600" fill="url(#skyGrad)"/>
+    <circle cx="990" cy="96" r="96" fill="url(#sunGlow)"/>
+    <circle cx="990" cy="96" r="42" fill="#ffe38f"/>
+    <g fill="#fffdf4" opacity=".72">
+      <ellipse cx="240" cy="108" rx="68" ry="22"/>
+      <ellipse cx="292" cy="94" rx="46" ry="24"/>
+      <ellipse cx="190" cy="96" rx="44" ry="18"/>
+      <ellipse cx="724" cy="82" rx="56" ry="18"/>
+      <ellipse cx="766" cy="70" rx="38" ry="20"/>
+      <ellipse cx="686" cy="72" rx="34" ry="14"/>
+    </g>
+    <path d="M0 355 C130 300 250 300 385 345 C500 292 640 286 770 338 C900 300 1050 296 1200 340 L1200 600 L0 600 Z" fill="#c2dcc0"/>
+    <path d="M0 392 C150 342 290 354 430 386 C580 332 740 340 880 382 C1000 352 1110 356 1200 386 L1200 600 L0 600 Z" fill="#add2a8"/>
+    <g fill="#8fbd96" opacity=".78">
+      <circle cx="70" cy="342" r="38"/><circle cx="122" cy="330" r="46"/><circle cx="172" cy="348" r="32"/>
+      <circle cx="1058" cy="338" r="40"/><circle cx="1110" cy="326" r="48"/><circle cx="1162" cy="346" r="34"/>
+    </g>
+    <g fill="#6f563a" opacity=".7">
+      <rect x="66" y="370" width="10" height="42" rx="4"/><rect x="118" y="366" width="11" height="48" rx="4"/>
+      <rect x="1106" y="366" width="11" height="48" rx="4"/><rect x="1158" y="372" width="10" height="42" rx="4"/>
+    </g>
+    <path d="M0 420 C180 392 330 410 510 428 C700 446 910 406 1200 420 L1200 600 L0 600 Z" fill="url(#meadowGrad)"/>
+    <path d="M0 470 C200 444 350 468 560 474 C790 482 980 448 1200 462 L1200 600 L0 600 Z" fill="#c4dfa8" opacity=".55"/>
+    <path d="M470 600 C520 540 600 500 690 470 C730 456 760 446 790 438" fill="none" stroke="#f5ecd0" stroke-width="34" stroke-linecap="round" opacity=".36"/>
+    <g opacity=".9">
+      <rect x="42" y="330" width="18" height="150" rx="8" fill="#7c6248"/>
+      <circle cx="48" cy="322" r="58" fill="#84b78c"/><circle cx="88" cy="292" r="52" fill="#9ac59c"/>
+      <circle cx="12" cy="286" r="48" fill="#75a981"/><circle cx="62" cy="258" r="48" fill="#8fbe96"/>
+      <circle cx="28" cy="310" r="16" fill="#b6d6ae" opacity=".6"/><circle cx="82" cy="272" r="12" fill="#b6d6ae" opacity=".6"/>
+    </g>
+    <g opacity=".88">
+      <rect x="1128" y="322" width="18" height="160" rx="8" fill="#7c6248"/>
+      <circle cx="1134" cy="312" r="60" fill="#7eb086"/><circle cx="1172" cy="276" r="48" fill="#96c298"/>
+      <circle cx="1094" cy="282" r="46" fill="#73a67e"/><circle cx="1138" cy="246" r="44" fill="#8cbb93"/>
+    </g>
+    <g fill="#8fbe8f" opacity=".55">
+      <circle cx="10" cy="585" r="62"/><circle cx="80" cy="605" r="52"/><circle cx="1190" cy="590" r="56"/>
+    </g>
+    <g fill="none" stroke="#5f9a6f" stroke-width="3" stroke-linecap="round" opacity=".65">
+      <path d="M118 520 q4 -18 8 0 M130 524 q3 -14 7 0 M143 520 q5 -20 8 0"/>
+      <path d="M1070 540 q4 -18 8 0 M1082 544 q3 -14 7 0 M1095 539 q5 -20 8 0"/>
+      <path d="M642 570 q4 -16 8 0 M654 573 q3 -13 7 0"/>
+    </g>
+    <g opacity=".78">
+      <circle cx="252" cy="538" r="4.5" fill="#fff6cf"/><circle cx="264" cy="548" r="3.5" fill="#ffd9d0"/>
+      <circle cx="1014" cy="512" r="4.5" fill="#fff6cf"/><circle cx="1026" cy="524" r="3.5" fill="#ffd9d0"/>
+      <circle cx="608" cy="536" r="4" fill="#fff6cf"/><circle cx="960" cy="560" r="4" fill="#ffd9d0"/>
+    </g>
+  </symbol>
+
+  <!-- 七種生物圖示 -->
+  <symbol id="ic-grass" viewBox="0 0 120 120">
+    <ellipse cx="60" cy="104" rx="38" ry="8" fill="#173d2a" opacity=".12"/>
+    <path d="M60 102 C58 78 48 58 34 42 C48 50 58 66 64 86 C64 62 68 42 80 24 C78 48 74 70 70 102 Z" fill="#2f9e5f" stroke="#175c34" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M44 102 C42 84 30 70 16 62 C32 64 46 76 52 96 Z" fill="#52b878" stroke="#175c34" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M76 102 C80 86 92 72 106 66 C94 72 84 84 82 102 Z" fill="#1f7a4a" stroke="#175c34" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M58 90 C58 68 57 48 55 30" stroke="#175c34" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="55" cy="30" rx="8" ry="12" fill="#f6d365" stroke="#175c34" stroke-width="3.5"/>
+    <ellipse cx="51" cy="26" rx="2" ry="4" fill="#fff3c4" opacity=".8"/>
+  </symbol>
+
+  <symbol id="ic-locust" viewBox="0 0 120 120">
+    <ellipse cx="60" cy="102" rx="34" ry="6" fill="#3a2a08" opacity=".12"/>
+    <path d="M52 72 L32 56 L44 94" fill="none" stroke="#7a5200" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M52 73 L37 59 L46 92" fill="none" stroke="#e3a31f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M40 64 C50 48 78 46 92 58 C100 65 98 78 86 82 C70 88 48 82 40 72 Z" fill="#f2bc3f" stroke="#6b4700" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M46 62 C60 50 82 52 94 62 C82 70 62 72 46 68 Z" fill="#fbe39a" stroke="#6b4700" stroke-width="3.5" stroke-linejoin="round"/>
+    <circle cx="94" cy="64" r="14" fill="#f6c94f" stroke="#6b4700" stroke-width="4"/>
+    <circle cx="99" cy="61" r="3.2" fill="#2c210b"/>
+    <circle cx="99.8" cy="60" r="1" fill="#fff"/>
+    <path d="M102 56 C110 46 112 38 108 30" fill="none" stroke="#6b4700" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M96 51 C98 42 104 36 112 34" fill="none" stroke="#6b4700" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M62 82 L66 98 M78 81 L86 96" fill="none" stroke="#6b4700" stroke-width="4" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="ic-rabbit" viewBox="0 0 120 120">
+    <ellipse cx="60" cy="106" rx="34" ry="6" fill="#3a2a08" opacity=".12"/>
+    <ellipse cx="46" cy="32" rx="9" ry="24" fill="#fff7e3" stroke="#6b5320" stroke-width="4" transform="rotate(-8 46 32)"/>
+    <ellipse cx="70" cy="28" rx="9" ry="25" fill="#fff7e3" stroke="#6b5320" stroke-width="4" transform="rotate(6 70 28)"/>
+    <ellipse cx="46" cy="34" rx="4" ry="14" fill="#f5c7b8" transform="rotate(-8 46 34)"/>
+    <ellipse cx="70" cy="30" rx="4" ry="15" fill="#f5c7b8" transform="rotate(6 70 30)"/>
+    <path d="M44 90 C28 86 26 66 40 60 C50 56 62 58 70 64 C84 60 98 70 96 86 C94 100 76 104 62 102 C54 101 48 96 44 90 Z" fill="#fff7e3" stroke="#6b5320" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="32" cy="78" r="9" fill="#fffdf5" stroke="#6b5320" stroke-width="4"/>
+    <circle cx="76" cy="62" r="24" fill="#fff7e3" stroke="#6b5320" stroke-width="4"/>
+    <circle cx="86" cy="58" r="3.5" fill="#3b2c10"/>
+    <circle cx="86.8" cy="57" r="1" fill="#fff"/>
+    <circle cx="88" cy="72" r="7" fill="#f7c9bd" opacity=".75"/>
+    <path d="M96 66 L104 69 L96 73 Z" fill="#e88a8a" stroke="#6b5320" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M84 79 C88 76 92 77 94 80" fill="none" stroke="#6b5320" stroke-width="3" stroke-linecap="round"/>
+    <path d="M46 100 C52 108 66 108 72 102" fill="#fff7e3" stroke="#6b5320" stroke-width="4" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="ic-frog" viewBox="0 0 120 120">
+    <ellipse cx="60" cy="105" rx="40" ry="7" fill="#3a1f06" opacity=".12"/>
+    <path d="M30 90 C14 88 12 72 24 68 C32 66 38 72 40 78 Z" fill="#78c06a" stroke="#28502c" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M90 90 C106 88 108 72 96 68 C88 66 82 72 80 78 Z" fill="#78c06a" stroke="#28502c" stroke-width="4" stroke-linejoin="round"/>
+    <ellipse cx="60" cy="82" rx="36" ry="24" fill="#86cd73" stroke="#28502c" stroke-width="4"/>
+    <ellipse cx="60" cy="91" rx="22" ry="11" fill="#e6f3bd" opacity=".9"/>
+    <circle cx="43" cy="56" r="14" fill="#86cd73" stroke="#28502c" stroke-width="4"/>
+    <circle cx="77" cy="56" r="14" fill="#86cd73" stroke="#28502c" stroke-width="4"/>
+    <circle cx="43" cy="56" r="9" fill="#fffdf2"/>
+    <circle cx="77" cy="56" r="9" fill="#fffdf2"/>
+    <circle cx="44" cy="57" r="4.5" fill="#283018"/>
+    <circle cx="78" cy="57" r="4.5" fill="#283018"/>
+    <circle cx="45.5" cy="55.3" r="1.4" fill="#fff"/>
+    <circle cx="79.5" cy="55.3" r="1.4" fill="#fff"/>
+    <path d="M42 82 C52 90 68 90 78 82" fill="none" stroke="#28502c" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="40" cy="75" r="5" fill="#f3a58f" opacity=".7"/>
+    <circle cx="80" cy="75" r="5" fill="#f3a58f" opacity=".7"/>
+  </symbol>
+
+  <symbol id="ic-eagle" viewBox="0 0 120 120">
+    <ellipse cx="60" cy="108" rx="34" ry="5" fill="#3a1f06" opacity=".12"/>
+    <path d="M56 56 C40 38 22 34 8 42 C20 46 26 52 24 64 C34 58 44 60 50 68 Z" fill="#9a6a3c" stroke="#4d3018" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M64 56 C80 38 98 34 112 42 C100 46 94 52 96 64 C86 58 76 60 70 68 Z" fill="#9a6a3c" stroke="#4d3018" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M60 48 C48 62 46 82 56 98 C60 104 66 104 70 98 C78 82 74 62 60 48 Z" fill="#7f5530" stroke="#4d3018" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M60 62 C54 72 54 84 60 94 C66 84 66 72 60 62 Z" fill="#e9d2ad"/>
+    <circle cx="60" cy="42" r="18" fill="#fffaf0" stroke="#4d3018" stroke-width="4"/>
+    <path d="M74 42 L92 48 L75 53 Z" fill="#f2a521" stroke="#4d3018" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M76 48 L90 48" fill="none" stroke="#4d3018" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="67" cy="39" r="3.2" fill="#2d1c0c"/>
+    <circle cx="68" cy="38" r="1" fill="#fff"/>
+    <path d="M52 96 L48 108 L60 103 L72 108 L68 96 Z" fill="#fff3da" stroke="#4d3018" stroke-width="4" stroke-linejoin="round"/>
+  </symbol>
+
+  <symbol id="ic-snake" viewBox="0 0 120 120">
+    <ellipse cx="60" cy="106" rx="36" ry="6" fill="#3a0f0f" opacity=".12"/>
+    <path d="M28 96 C48 104 58 88 48 76 C38 64 48 52 68 56 C86 60 96 48 88 36" fill="none" stroke="#7c1d1d" stroke-width="20" stroke-linecap="round"/>
+    <path d="M28 96 C48 104 58 88 48 76 C38 64 48 52 68 56 C86 60 96 48 88 36" fill="none" stroke="#e25a52" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="39" cy="90" r="4" fill="#f6c15c"/>
+    <circle cx="50" cy="72" r="4.5" fill="#f6c15c"/>
+    <circle cx="70" cy="57" r="4" fill="#f6c15c"/>
+    <circle cx="86" cy="47" r="3.5" fill="#f6c15c"/>
+    <ellipse cx="88" cy="34" rx="18" ry="14" fill="#e25a52" stroke="#7c1d1d" stroke-width="4" transform="rotate(-12 88 34)"/>
+    <circle cx="93" cy="29" r="3.5" fill="#2a0c0c"/>
+    <circle cx="94" cy="28" r="1.2" fill="#fff"/>
+    <path d="M104 36 L114 38 M114 38 L117 33 M114 38 L118 43" fill="none" stroke="#b32222" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="ic-mushroom" viewBox="0 0 120 120">
+    <ellipse cx="60" cy="106" rx="30" ry="6" fill="#3a2412" opacity=".14"/>
+    <path d="M48 70 L50 100 C52 109 68 109 70 100 L72 70 Z" fill="#f4e7d2" stroke="#5c3820" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M18 72 C20 42 40 24 60 24 C80 24 100 42 102 72 C84 80 36 80 18 72 Z" fill="#9a633a" stroke="#5c3820" stroke-width="4" stroke-linejoin="round"/>
+    <ellipse cx="44" cy="52" rx="8" ry="6" fill="#f4e7d2" transform="rotate(-20 44 52)"/>
+    <ellipse cx="72" cy="44" rx="10" ry="7" fill="#f4e7d2" transform="rotate(10 72 44)"/>
+    <ellipse cx="82" cy="62" rx="6" ry="4.5" fill="#f4e7d2" transform="rotate(15 82 62)"/>
+    <ellipse cx="34" cy="65" rx="5" ry="4" fill="#f4e7d2"/>
+    <path d="M26 73 C44 78 76 78 94 73" fill="none" stroke="#5c3820" stroke-width="3" opacity=".45"/>
+  </symbol>
+</svg>
+
+<div class="app" id="app" data-view="chain" data-playing="false">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 25 C7 14 14 7 25 7 C25 18 18 25 7 25 Z" fill="currentColor" fill-opacity=".2"/>
+          <path d="M7 25 C12 19 17 14 23 10"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <div class="kicker">國中自然 · 互動教材</div>
+        <h1>食物鏈、食物網與能量金字塔</h1>
+      </div>
+    </div>
+
+    <nav class="view-tabs" aria-label="三個教學視角">
+      <button class="view-tab is-active" type="button" data-view="chain" aria-current="page">
+        <span class="tab-no">1</span><span class="tab-name">食物鏈</span><span class="tab-sub">一條線</span>
+      </button>
+      <button class="view-tab" type="button" data-view="web">
+        <span class="tab-no">2</span><span class="tab-name">食物網</span><span class="tab-sub">交錯的線</span>
+      </button>
+      <button class="view-tab" type="button" data-view="pyramid">
+        <span class="tab-no">3</span><span class="tab-name">能量金字塔</span><span class="tab-sub">堆疊的量</span>
+      </button>
+    </nav>
+
+    <button class="icon-btn" id="fullscreenBtn" type="button" aria-label="全螢幕" title="全螢幕" aria-pressed="false">
+      <svg class="ico-enter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>
+      </svg>
+      <svg class="ico-exit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>
+      </svg>
+    </button>
+  </header>
+
+  <div class="legend" aria-label="角色顏色對照">
+    <span class="legend-label">角色顏色</span>
+    <div class="legend-items">
+      <span class="legend-item role-producer"><i></i>生產者</span>
+      <span class="legend-item role-primary"><i></i>初級消費者</span>
+      <span class="legend-item role-secondary"><i></i>次級消費者</span>
+      <span class="legend-item role-tertiary"><i></i>三級消費者</span>
+      <span class="legend-item role-decomposer"><i></i>分解者</span>
+    </div>
+    <span class="legend-note">同一套顏色，貫穿三個視角</span>
+  </div>
+
+  <main class="stage-card">
+
+    <!-- 視角 1：食物鏈 -->
+    <section class="view-panel is-active" id="panel-chain" data-panel="chain" aria-label="食物鏈視角">
+      <div class="visual">
+        <div class="visual-head">
+          <span class="view-chip"><b>視角 1</b>食物鏈</span>
+          <span class="tip-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+            箭頭指向吃它的生物
+          </span>
+        </div>
+        <div class="visual-body chain-scene">
+          <svg class="backdrop" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#scene-bg"/></svg>
+
+          <div class="chain-row" id="chainRow">
+            <div class="chain-node role-producer" data-chain-node="0">
+              <div class="orb"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#ic-grass"/></svg></div>
+              <div class="chain-name">草</div>
+              <span class="role-chip">生產者</span>
+            </div>
+            <button class="chain-arrow role-primary" type="button" data-arrow="0" aria-label="點亮箭頭：草到蝗蟲" aria-pressed="false">
+              <svg viewBox="0 0 104 60" aria-hidden="true">
+                <path class="arrow-halo" d="M8 30 H76"/>
+                <path class="arrow-track" d="M8 30 H76"/>
+                <polygon class="arrow-head-track" points="72,16 98,30 72,44"/>
+                <path class="arrow-fill" d="M8 30 H76"/>
+                <polygon class="arrow-head-fill" points="72,16 98,30 72,44"/>
+              </svg>
+            </button>
+            <div class="chain-node role-primary" data-chain-node="1">
+              <div class="orb"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#ic-locust"/></svg></div>
+              <div class="chain-name">蝗蟲</div>
+              <span class="role-chip">初級消費者</span>
+            </div>
+            <button class="chain-arrow role-secondary" type="button" data-arrow="1" aria-label="點亮箭頭：蝗蟲到青蛙" aria-pressed="false">
+              <svg viewBox="0 0 104 60" aria-hidden="true">
+                <path class="arrow-halo" d="M8 30 H76"/>
+                <path class="arrow-track" d="M8 30 H76"/>
+                <polygon class="arrow-head-track" points="72,16 98,30 72,44"/>
+                <path class="arrow-fill" d="M8 30 H76"/>
+                <polygon class="arrow-head-fill" points="72,16 98,30 72,44"/>
+              </svg>
+            </button>
+            <div class="chain-node role-secondary" data-chain-node="2">
+              <div class="orb"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#ic-frog"/></svg></div>
+              <div class="chain-name">青蛙</div>
+              <span class="role-chip">次級消費者</span>
+            </div>
+            <button class="chain-arrow role-tertiary" type="button" data-arrow="2" aria-label="點亮箭頭：青蛙到蛇" aria-pressed="false">
+              <svg viewBox="0 0 104 60" aria-hidden="true">
+                <path class="arrow-halo" d="M8 30 H76"/>
+                <path class="arrow-track" d="M8 30 H76"/>
+                <polygon class="arrow-head-track" points="72,16 98,30 72,44"/>
+                <path class="arrow-fill" d="M8 30 H76"/>
+                <polygon class="arrow-head-fill" points="72,16 98,30 72,44"/>
+              </svg>
+            </button>
+            <div class="chain-node role-tertiary" data-chain-node="3">
+              <div class="orb"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#ic-snake"/></svg></div>
+              <div class="chain-name">蛇</div>
+              <span class="role-chip">三級消費者</span>
+            </div>
+          </div>
+
+          <div class="decomp-mini role-decomposer">
+            <span class="mini-orb"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#ic-mushroom"/></svg></span>
+            <span>
+              <strong>蕈類｜分解者</strong>
+              <span>不畫進食物鏈的箭頭</span>
+            </span>
+          </div>
+          <div class="scene-caption">場景：森林裡的草地</div>
+        </div>
+      </div>
+      <aside class="side-panel" aria-label="食物鏈說明">
+        <div class="side-head">
+          <span class="eyebrow">視角 1</span>
+          <h2>食物鏈</h2>
+          <p>誰吃誰，排成一條線</p>
+        </div>
+        <div class="step-card" id="chainCard" aria-live="polite"></div>
+        <div class="decomp-note role-decomposer">
+          <span class="mini-orb"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#ic-mushroom"/></svg></span>
+          <div>
+            <strong>分解者：蕈類</strong>
+            <p>把遺體和糞便分解成養分，回到土壤；不畫進食物鏈的箭頭裡。</p>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- 視角 2：食物網 -->
+    <section class="view-panel" id="panel-web" data-panel="web" aria-label="食物網視角">
+      <div class="visual">
+        <div class="visual-head">
+          <span class="view-chip"><b>視角 2</b>食物網</span>
+          <div class="head-actions">
+            <span class="tip-chip" id="webTip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11.5a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM16 5a3 3 0 1 1 0 6 3 3 0 0 1 0-6ZM15.2 15.2 10 20"/></svg>
+              <span id="webTipText">點選生物，看牠吃誰、被誰吃</span>
+            </span>
+            <button class="lab-btn" id="labBtn" type="button" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 8a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-8V3"/><path d="M8.2 15h7.6"/></svg>
+              <span id="labBtnText">移除實驗</span>
+            </button>
+          </div>
+        </div>
+        <div class="visual-body" id="webArena">
+          <svg class="backdrop" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#scene-bg"/></svg>
+          <div class="web-arena" id="webStage">
+            <svg class="web-svg" id="webSvg" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid meet" role="group" aria-label="森林草地的食物網，點選生物可以看牠吃誰、被誰吃">
+              <rect class="web-hit" x="0" y="0" width="1000" height="560"></rect>
+              <g class="web-edges" id="webEdges"></g>
+              <g class="web-nodes" id="webNodes"></g>
+              <g class="web-footnote role-decomposer" aria-hidden="true">
+                <circle cx="36" cy="538" r="8"></circle>
+                <text x="52" y="545">分解者不畫進食物鏈的連線</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <aside class="side-panel" aria-label="食物網說明">
+        <div class="side-head">
+          <span class="eyebrow">視角 2</span>
+          <h2>食物網</h2>
+          <p>把同一群生物吃與被吃的關係連起來</p>
+        </div>
+        <div class="step-card" id="webCard" aria-live="polite"></div>
+        <button class="action-btn" id="webActionBtn" type="button"></button>
+      </aside>
+    </section>
+
+    <!-- 視角 3：能量金字塔 -->
+    <section class="view-panel" id="panel-pyramid" data-panel="pyramid" aria-label="能量金字塔視角">
+      <div class="visual">
+        <div class="visual-head">
+          <span class="view-chip"><b>視角 3</b>能量金字塔</span>
+          <span class="tip-chip" style="background:#eef4e6;border-color:rgba(24,50,41,.16);color:#2c4a3b;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.2"/></svg>
+            數字為示意值，不是實際測量
+          </span>
+        </div>
+        <div class="visual-body pyr-scene">
+          <svg class="backdrop" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#scene-bg"/></svg>
+          <div class="pyramid-content" id="pyramidContent">
+            <div class="pyramid-stage">
+              <div class="pyramid" id="pyramid">
+                <div class="pyr-layer role-producer" data-role="producer" style="--delay:0s">
+                  <div class="pyr-icons"><span class="pyr-icon"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#ic-grass"/></svg></span></div>
+                  <div class="pyr-text"><span class="pyr-role">生產者</span><span class="pyr-names">草</span></div>
+                  <div class="pyr-energy"><span class="pyr-num">10000</span><span class="pyr-unit">示意</span></div>
+                </div>
+                <div class="pyr-layer role-primary" data-role="primary" style="--delay:.45s">
+                  <div class="pyr-icons">
+                    <span class="pyr-icon"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#ic-locust"/></svg></span>
+                    <span class="pyr-icon"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#ic-rabbit"/></svg></span>
+                  </div>
+                  <div class="pyr-text"><span class="pyr-role">初級消費者</span><span class="pyr-names">蝗蟲、兔子</span></div>
+                  <div class="pyr-energy"><span class="pyr-num">1000</span><span class="pyr-unit">示意</span></div>
+                </div>
+                <div class="pyr-layer role-secondary" data-role="secondary" style="--delay:.9s">
+                  <div class="pyr-icons">
+                    <span class="pyr-icon"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#ic-frog"/></svg></span>
+                    <span class="pyr-icon"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#ic-eagle"/></svg></span>
+                  </div>
+                  <div class="pyr-text"><span class="pyr-role">次級消費者</span><span class="pyr-names">青蛙、老鷹</span></div>
+                  <div class="pyr-energy"><span class="pyr-num">100</span><span class="pyr-unit">示意</span></div>
+                </div>
+                <div class="pyr-layer role-tertiary" data-role="tertiary" style="--delay:1.35s">
+                  <div class="pyr-icons"><span class="pyr-icon"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#ic-snake"/></svg></span></div>
+                  <div class="pyr-text"><span class="pyr-role">三級消費者</span><span class="pyr-names">蛇</span></div>
+                  <div class="pyr-energy"><span class="pyr-num">10</span><span class="pyr-unit">示意</span></div>
+                </div>
+              </div>
+
+              <div class="rail-col">
+                <div class="rail-label">
+                  <span>能量往上傳</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V5M6 11l6-6 6 6"/></svg>
+                </div>
+                <div class="energy-rail" id="energyRail" aria-hidden="true">
+                  <span class="rail-marker role-producer" data-marker="0" style="--delay:0s"></span>
+                  <span class="rail-marker role-primary" data-marker="1" style="--delay:.45s"></span>
+                  <span class="rail-marker role-secondary" data-marker="2" style="--delay:.9s"></span>
+                  <span class="rail-marker role-tertiary" data-marker="3" style="--delay:1.35s"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="why-strip" id="whyStrip">
+              <span class="why-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 5 13h6l-1 9 9-12h-6l0-8Z"/></svg>
+              </span>
+              <p class="why-text"><b>為什麼能量會變少？</b>大部分能量被生物自己用掉、散失到環境中，只有一小部分傳到下一層。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <aside class="side-panel" aria-label="能量金字塔說明">
+        <div class="side-head">
+          <span class="eyebrow">視角 3</span>
+          <h2>能量金字塔</h2>
+          <p>把網裡的量，整理成堆疊</p>
+        </div>
+        <div class="step-card" id="pyrCard" aria-live="polite"></div>
+        <button class="action-btn" id="energyBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5-12-7.5Z"/></svg>
+          能量流動
+        </button>
+        <div class="decomp-note role-decomposer">
+          <span class="mini-orb"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#ic-mushroom"/></svg></span>
+          <div>
+            <strong>分解者：蕈類</strong>
+            <p>把遺體和糞便分解成養分，回到土壤；不列入能量金字塔。</p>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="credit">作者：昱成自然</div>
+    <div class="controls" role="group" aria-label="逐步播放控制">
+      <button class="ctrl-btn" id="replayBtn" type="button" title="從頭播放這個視角">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5v5h5"/><path d="M5.5 10A8 8 0 1 1 4 14"/></svg>
+        重播
+      </button>
+      <button class="ctrl-btn" id="prevBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        上一步
+      </button>
+      <button class="ctrl-btn primary" id="playBtn" type="button" aria-pressed="false"></button>
+      <button class="ctrl-btn" id="nextBtn" type="button">
+        下一步
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+    <div class="progress">
+      <span class="step-label" id="stepLabel">步驟 1 / 5</span>
+      <div class="dots" id="stepDots" aria-hidden="true"></div>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- 基本資料 ---------- */
+  var ROLES = {
+    producer:   { label: '生產者' },
+    primary:    { label: '初級消費者' },
+    secondary:  { label: '次級消費者' },
+    tertiary:   { label: '三級消費者' },
+    decomposer: { label: '分解者' }
+  };
+
+  var ORGS = {
+    grass:    { name: '草',   role: 'producer',   icon: 'ic-grass' },
+    locust:   { name: '蝗蟲', role: 'primary',    icon: 'ic-locust' },
+    rabbit:   { name: '兔子', role: 'primary',    icon: 'ic-rabbit' },
+    frog:     { name: '青蛙', role: 'secondary',  icon: 'ic-frog' },
+    eagle:    { name: '老鷹', role: 'secondary',  icon: 'ic-eagle' },
+    snake:    { name: '蛇',   role: 'tertiary',   icon: 'ic-snake' },
+    mushroom: { name: '蕈類', role: 'decomposer', icon: 'ic-mushroom' }
+  };
+
+  /* 連線方向：被吃的生物 → 吃它的生物 */
+  var EDGES = [
+    { id: 'e1', from: 'grass',  to: 'locust', chains: ['A', 'B'] },
+    { id: 'e2', from: 'grass',  to: 'rabbit', chains: ['C'] },
+    { id: 'e3', from: 'locust', to: 'frog',   chains: ['A'] },
+    { id: 'e4', from: 'locust', to: 'eagle',  chains: ['B'] },
+    { id: 'e5', from: 'rabbit', to: 'eagle',  chains: ['C'] },
+    { id: 'e6', from: 'frog',   to: 'snake',  chains: ['A'] }
+  ];
+
+  var CHAINS = {
+    A: { nodes: ['grass', 'locust', 'frog', 'snake'], edges: ['e1', 'e3', 'e6'] },
+    B: { nodes: ['grass', 'locust', 'eagle'], edges: ['e1', 'e4'] },
+    C: { nodes: ['grass', 'rabbit', 'eagle'], edges: ['e2', 'e5'] }
+  };
+
+  var WEB_POS = {
+    grass:    { x: 95,  y: 330 },
+    locust:   { x: 310, y: 180 },
+    rabbit:   { x: 310, y: 392 },
+    frog:     { x: 560, y: 142 },
+    eagle:    { x: 560, y: 365 },
+    snake:    { x: 850, y: 225 },
+    mushroom: { x: 845, y: 430 }
+  };
+
+  /* 移除實驗：可移除六種有連線的生物，分解者不列入 */
+  var REMOVABLE = ['grass', 'locust', 'rabbit', 'frog', 'eagle', 'snake'];
+  var REMOVAL = {
+    grass: {
+      direct: [
+        { id: 'locust', text: '沒有草可吃，數量可能減少' },
+        { id: 'rabbit', text: '沒有草可吃，數量可能減少' }
+      ],
+      ripple: [
+        { id: 'frog', text: '蝗蟲變少，青蛙也缺食物' },
+        { id: 'eagle', text: '蝗蟲和兔子都變少，老鷹缺食物' },
+        { id: 'snake', text: '青蛙變少，蛇也跟著缺食物' }
+      ],
+      insight: '生產者是食物網的起點，移除草，整張網都會受到影響。'
+    },
+    locust: {
+      direct: [
+        { id: 'grass', text: '少了蝗蟲吃，數量可能增加' },
+        { id: 'frog', text: '少了主要食物，數量可能減少' },
+        { id: 'eagle', text: '少了一種食物，還有兔子可吃' }
+      ],
+      ripple: [
+        { id: 'snake', text: '青蛙若變少，蛇也會受影響' }
+      ],
+      insight: '老鷹還有兔子可吃；青蛙只剩蝗蟲這一種食物，受到比較大的影響。'
+    },
+    rabbit: {
+      direct: [
+        { id: 'grass', text: '少了兔子吃，數量可能增加' },
+        { id: 'eagle', text: '少了一種食物，還有蝗蟲可吃' }
+      ],
+      ripple: [],
+      insight: '老鷹還有蝗蟲可吃，整張網仍能維持。'
+    },
+    frog: {
+      direct: [
+        { id: 'locust', text: '天敵變少，數量可能增加' },
+        { id: 'snake', text: '少了食物來源，數量可能減少' }
+      ],
+      ripple: [
+        { id: 'grass', text: '蝗蟲若變多，草可能被吃得更多' }
+      ],
+      insight: '蛇沒有其他食物來源，受到很大的影響；其他生物還有別條路線。'
+    },
+    eagle: {
+      direct: [
+        { id: 'locust', text: '天敵變少，數量可能增加' },
+        { id: 'rabbit', text: '天敵變少，數量可能增加' }
+      ],
+      ripple: [
+        { id: 'grass', text: '蝗蟲、兔子若變多，草可能被吃得更多' }
+      ],
+      insight: '老鷹消失後，蝗蟲和兔子都少了一個天敵，草可能被吃得更多。'
+    },
+    snake: {
+      direct: [
+        { id: 'frog', text: '天敵變少，數量可能增加' }
+      ],
+      ripple: [
+        { id: 'locust', text: '青蛙若變多，蝗蟲可能被吃得更多' }
+      ],
+      insight: '只斷了一條線，其他生物仍能靠原來的方式取得能量。'
+    }
+  };
+
+  var CHAIN_STEPS = [
+    {
+      kicker: '先看全貌',
+      title: '先看這條食物鏈',
+      body: '從<strong>生產者</strong>出發，沿著箭頭往右看。按「下一步」或「播放」，一個一個點亮箭頭。',
+      hint: '也可以直接點舞台上的箭頭，看牠吃什麼。'
+    },
+    {
+      kicker: '第 1 個箭頭',
+      title: '蝗蟲吃草',
+      body: '<strong>草</strong>是生產者；<strong>蝗蟲</strong>直接吃生產者，是初級消費者。',
+      lineup: ['grass', 'locust'],
+      hint: '箭頭由被吃的草，指向吃它的蝗蟲。'
+    },
+    {
+      kicker: '第 2 個箭頭',
+      title: '青蛙吃蝗蟲',
+      body: '<strong>青蛙</strong>吃初級消費者，是次級消費者。',
+      lineup: ['locust', 'frog'],
+      hint: '箭頭由被吃的蝗蟲，指向吃它的青蛙。'
+    },
+    {
+      kicker: '第 3 個箭頭',
+      title: '蛇吃青蛙',
+      body: '<strong>蛇</strong>吃次級消費者，是這條食物鏈裡的三級消費者。',
+      lineup: ['frog', 'snake'],
+      hint: '箭頭由被吃的青蛙，指向吃它的蛇。'
+    },
+    {
+      kicker: '一條食物鏈',
+      title: '食物鏈完成了',
+      body: '<strong>草 → 蝗蟲 → 青蛙 → 蛇</strong>。食物鏈一定從生產者開始，能量沿著箭頭一層一層傳下去。',
+      lineup: ['grass', 'locust', 'frog', 'snake'],
+      hint: '下一站，把鏡頭拉遠，看看同一群生物還連成哪些線。'
+    }
+  ];
+
+  var WEB_STEPS = [
+    {
+      chain: null,
+      kicker: '整張網',
+      title: '先看整張食物網',
+      body: '把同一群生物「吃與被吃」的關係全部連起來，就是食物網。',
+      hint: '點選生物，看牠吃誰、被誰吃；按「下一步」拆解。'
+    },
+    {
+      chain: 'A',
+      kicker: '拆解①',
+      title: '草 → 蝗蟲 → 青蛙 → 蛇',
+      body: '先抽出一條食物鏈：<strong>蝗蟲吃草、青蛙吃蝗蟲、蛇吃青蛙</strong>，其他連線先變淡。',
+      lineup: ['grass', 'locust', 'frog', 'snake'],
+      hint: '按「下一步」拆出下一條食物鏈。'
+    },
+    {
+      chain: 'B',
+      kicker: '拆解②',
+      title: '草 → 蝗蟲 → 老鷹',
+      body: '再看一條：<strong>老鷹吃蝗蟲</strong>。蝗蟲同時連到青蛙和老鷹，是兩條鏈交會的地方。',
+      lineup: ['grass', 'locust', 'eagle'],
+      hint: '按「下一步」拆出第三條食物鏈。'
+    },
+    {
+      chain: 'C',
+      kicker: '拆解③',
+      title: '草 → 兔子 → 老鷹',
+      body: '第三條：<strong>兔子吃草、老鷹吃兔子</strong>。老鷹吃蝗蟲也吃兔子，是次級消費者。',
+      lineup: ['grass', 'rabbit', 'eagle'],
+      hint: '按「下一步」把三條鏈全部點亮。'
+    },
+    {
+      chain: 'all',
+      kicker: '合回食物網',
+      title: '全部連起來，就是食物網',
+      body: '三條食物鏈交錯在一起，就是這片草地裡的食物網。',
+      stats: [['3', '條食物鏈'], ['6', '條連線'], ['7', '種生物']],
+      hint: '按「再看一次拆解」可以重新拆開。'
+    },
+    {
+      chain: 'remove',
+      kicker: '移除實驗',
+      title: '把一種生物移除看看',
+      body: '點選舞台上的生物，或從下面選一種，把牠從食物網裡移除，看看哪些線會斷掉、哪些生物會受影響。',
+      hint: '再點另一種生物可以換人；按「復原」把牠放回去。'
+    }
+  ];
+
+  var PYR_STEPS = [
+    {
+      kicker: '由下往上堆',
+      title: '先看每一層',
+      body: '最底層是<strong>生產者</strong>，往上依序是初級、次級、三級消費者。每一層的生物，都來自同一片森林草地。',
+      hint: '數值是示意值，用來比較多少，不是實際測量。'
+    },
+    {
+      kicker: '能量往上傳',
+      title: '越往上，能量越少',
+      body: '看右邊的「能量往上傳」：能量從<strong>生產者</strong>往上一層一層傳，每傳一層就變少。',
+      hint: '按「能量流動」可以再看一次。'
+    },
+    {
+      kicker: '為什麼會變少',
+      title: '能量為什麼會變少？',
+      body: '大部分能量被生物自己用掉、散失到環境中，只有一小部分傳到下一層。',
+      hint: '所以越往上一層，能維持的生物通常越少。'
+    }
+  ];
+
+  var STEPS = { chain: CHAIN_STEPS, web: WEB_STEPS, pyramid: PYR_STEPS };
+  var VIEWS = ['chain', 'web', 'pyramid'];
+  var STEP_MS = 3200;
+
+  /* ---------- 小圖示 ---------- */
+  var ICON_INFO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.2"/></svg>';
+  var ICON_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5-12-7.5Z"/></svg>';
+  var ICON_PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.3"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.3"/></svg>';
+  var ICON_SPLIT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h5M10 12l4-5h5M10 12l4 5h5"/><path d="M16.5 4.5 19 7l-2.5 2.5M16.5 14.5 19 17l-2.5 2.5"/></svg>';
+  var ICON_MERGE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h4l5 6M4 18h4l5-6M13 12h7"/><path d="M17 9l3 3-3 3"/></svg>';
+  var ICON_REPLAY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5v5h5"/><path d="M5.5 10A8 8 0 1 1 4 14"/></svg>';
+
+  /* ---------- DOM ---------- */
+  var app = document.getElementById('app');
+  var fullscreenBtn = document.getElementById('fullscreenBtn');
+  var chainCard = document.getElementById('chainCard');
+  var webCard = document.getElementById('webCard');
+  var pyrCard = document.getElementById('pyrCard');
+  var chainRow = document.getElementById('chainRow');
+  var chainNodes = Array.prototype.slice.call(document.querySelectorAll('[data-chain-node]'));
+  var chainArrows = Array.prototype.slice.call(document.querySelectorAll('[data-arrow]'));
+  var webArena = document.getElementById('webArena');
+  var webStage = document.getElementById('webStage');
+  var webEdgesG = document.getElementById('webEdges');
+  var webNodesG = document.getElementById('webNodes');
+  var webTipText = document.getElementById('webTipText');
+  var labBtn = document.getElementById('labBtn');
+  var labBtnText = document.getElementById('labBtnText');
+  var webActionBtn = document.getElementById('webActionBtn');
+  var energyBtn = document.getElementById('energyBtn');
+  var energyRail = document.getElementById('energyRail');
+  var pyramid = document.getElementById('pyramid');
+  var pyramidContent = document.getElementById('pyramidContent');
+  var whyStrip = document.getElementById('whyStrip');
+  var replayBtn = document.getElementById('replayBtn');
+  var prevBtn = document.getElementById('prevBtn');
+  var playBtn = document.getElementById('playBtn');
+  var nextBtn = document.getElementById('nextBtn');
+  var stepLabel = document.getElementById('stepLabel');
+  var stepDots = document.getElementById('stepDots');
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.view-tab'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.view-panel'));
+
+  /* ---------- 狀態 ---------- */
+  var state = {
+    view: 'chain',
+    step: { chain: 0, web: 0, pyramid: 0 },
+    playing: false,
+    timer: null,
+    selectedOrg: null,   // 食物網：點選的生物
+    removedOrg: null,    // 移除實驗：被移除的生物
+    removeNotice: false  // 移除實驗：點到分解者的提示
+  };
+
+  var edgeNodes = {};   // id -> SVG g
+  var edgeGeom = {};    // id -> { x1,y1,x2,y2, cutX,cutY }
+  var orgNodes = {};    // id -> SVG g
+
+  /* ---------- 共用小工具 ---------- */
+  function curStep() { return state.step[state.view]; }
+  function maxStep(view) { return STEPS[view].length - 1; }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  }
+  function orgName(id) { return esc(ORGS[id].name); }
+  function roleOf(id) { return ORGS[id].role; }
+
+  function setCard(el, html) {
+    el.innerHTML = '<div class="step-card-inner">' + html + '</div>';
+  }
+
+  function flowLineHTML(ids) {
+    return '<div class="flow-line" aria-label="' + ids.map(function (id) { return ORGS[id].name; }).join(' 到 ') + '">' +
+      ids.map(function (id, i) {
+        return (i ? '<span class="flow-arrow" aria-hidden="true">→</span>' : '') +
+          '<span class="flow-item role-' + roleOf(id) + '">' + orgName(id) + '</span>';
+      }).join('') + '</div>';
+  }
+
+  function cardInnerHTML(data, num) {
+    var html = '<div class="step-kicker"><span class="num">' + num + '</span>' + esc(data.kicker) + '</div>' +
+      '<h3 class="step-title">' + data.title + '</h3>' +
+      (data.body ? '<p class="step-body">' + data.body + '</p>' : '') +
+      (data.lineup ? flowLineHTML(data.lineup) : '') +
+      (data.stats ? '<div class="stat-row">' + data.stats.map(function (s) {
+        return '<span class="stat-pill"><b>' + s[0] + '</b>' + s[1] + '</span>';
+      }).join('') + '</div>' : '') +
+      (data.hint ? '<div class="hint">' + ICON_INFO + '<span>' + data.hint + '</span></div>' : '');
+    return html;
+  }
+
+  /* ---------- 食物鏈 ---------- */
+  function renderChain() {
+    var step = state.step.chain;
+    chainArrows.forEach(function (btn, i) {
+      var lit = i < step;
+      btn.classList.toggle('lit', lit);
+      btn.setAttribute('aria-pressed', lit ? 'true' : 'false');
+    });
+    chainNodes.forEach(function (node, i) {
+      node.classList.toggle('reached', step > 0 && i <= step);
+    });
+    chainRow.classList.toggle('complete', step === 4);
+    setCard(chainCard, cardInnerHTML(CHAIN_STEPS[step], step + 1));
+  }
+
+  /* ---------- 食物網：建立圖形 ---------- */
+  function buildWebGraph() {
+    var edgesHTML = EDGES.map(function (e) {
+      var a = WEB_POS[e.from], b = WEB_POS[e.to];
+      var dx = b.x - a.x, dy = b.y - a.y;
+      var len = Math.sqrt(dx * dx + dy * dy);
+      var ux = dx / len, uy = dy / len;
+      var sx = a.x + ux * 57, sy = a.y + uy * 57;
+      var ex = b.x - ux * 61, ey = b.y - uy * 61;
+      var lx = ex - ux * 14, ly = ey - uy * 14;
+      var bx = ex - ux * 20, by = ey - uy * 20;
+      var px = -uy, py = ux;
+      var pts = ex.toFixed(1) + ',' + ey.toFixed(1) + ' ' +
+        (bx + px * 11.5).toFixed(1) + ',' + (by + py * 11.5).toFixed(1) + ' ' +
+        (bx - px * 11.5).toFixed(1) + ',' + (by - py * 11.5).toFixed(1);
+      var cutX = (sx + ex) / 2, cutY = (sy + ey) / 2;
+      edgeGeom[e.id] = { x1: sx, y1: sy, x2: lx, y2: ly, cutX: cutX, cutY: cutY };
+      return '<g class="edge role-' + roleOf(e.to) + '" data-edge="' + e.id + '">' +
+        '<line class="edge-halo" x1="' + sx.toFixed(1) + '" y1="' + sy.toFixed(1) + '" x2="' + lx.toFixed(1) + '" y2="' + ly.toFixed(1) + '"/>' +
+        '<line class="edge-line" x1="' + sx.toFixed(1) + '" y1="' + sy.toFixed(1) + '" x2="' + lx.toFixed(1) + '" y2="' + ly.toFixed(1) + '"/>' +
+        '<polygon class="edge-head" points="' + pts + '"/>' +
+        '<g class="edge-cut" transform="translate(' + cutX.toFixed(1) + ' ' + cutY.toFixed(1) + ')">' +
+          '<circle r="14"/>' +
+          '<path d="M-6 -6 L6 6 M6 -6 L-6 6" fill="none" stroke="#b93232" stroke-width="4" stroke-linecap="round"/>' +
+        '</g>' +
+      '</g>';
+    }).join('');
+    webEdgesG.innerHTML = edgesHTML;
+
+    var order = ['grass', 'locust', 'rabbit', 'frog', 'eagle', 'snake', 'mushroom'];
+    var nodesHTML = order.map(function (id) {
+      var o = ORGS[id], role = ROLES[o.role];
+      var pos = WEB_POS[id];
+      var chipW = role.label.length * 19 + 24;
+      return '<g class="web-node role-' + o.role + '" data-org="' + id + '" transform="translate(' + pos.x + ' ' + pos.y + ')" tabindex="0" role="button" aria-pressed="false">' +
+        '<title>' + esc(o.name) + '｜' + esc(role.label) + '</title>' +
+        '<circle class="hit" r="60"></circle>' +
+        '<g class="node-scale">' +
+          (id === 'mushroom' ? '<circle class="decomp-dash" r="56"></circle>' : '') +
+          '<circle class="sel-ring" r="57"></circle>' +
+          '<circle class="affect-ring" r="58"></circle>' +
+          '<circle class="orb" r="48" fill="var(--c-soft)" stroke="var(--c)" stroke-width="7"></circle>' +
+          '<g class="node-icons"><use href="#' + o.icon + '" x="-36" y="-36" width="72" height="72"></use></g>' +
+          '<text class="node-name" text-anchor="middle" y="75">' + esc(o.name) + '</text>' +
+          '<rect class="node-chip" x="' + (-chipW / 2) + '" y="85" width="' + chipW + '" height="30" rx="15"></rect>' +
+          '<text class="node-chip-text" text-anchor="middle" y="106">' + esc(role.label) + '</text>' +
+          '<g class="node-flag" aria-hidden="true"><rect x="-35" y="-82" width="70" height="28" rx="14"></rect><text x="0" y="-63"></text></g>' +
+          (id === 'mushroom' ? '' : '<g class="removed-x" aria-hidden="true"><circle r="21"></circle><path d="M-8 -8 L8 8 M8 -8 L-8 8"></path></g>') +
+        '</g>' +
+      '</g>';
+    }).join('');
+    webNodesG.innerHTML = nodesHTML;
+
+    Object.keys(edgeGeom).forEach(function (id) { edgeNodes[id] = webEdgesG.querySelector('[data-edge="' + id + '"]'); });
+    order.forEach(function (id) { orgNodes[id] = webNodesG.querySelector('[data-org="' + id + '"]'); });
+  }
+
+  function setNodeFlag(id, text) {
+    var el = orgNodes[id];
+    var flag = el.querySelector('.node-flag');
+    var rect = flag.querySelector('rect');
+    var label = flag.querySelector('text');
+    if (!text) { label.textContent = ''; return; }
+    var w = String(text).length * 18 + 20;
+    rect.setAttribute('x', (-w / 2).toFixed(1));
+    rect.setAttribute('width', w);
+    label.textContent = text;
+  }
+
+  function resetWebClasses() {
+    EDGES.forEach(function (e) {
+      edgeNodes[e.id].classList.remove('dim', 'lit', 'broken', 'focus');
+    });
+    Object.keys(orgNodes).forEach(function (id) {
+      var el = orgNodes[id];
+      el.classList.remove('selected', 'related', 'muted', 'active', 'removable', 'excluded', 'removed', 'affected', 'ripple');
+      el.setAttribute('aria-pressed', 'false');
+      setNodeFlag(id, '');
+    });
+  }
+
+  function selectableLabel(id) {
+    var o = ORGS[id];
+    return o.name + '，' + ROLES[o.role].label;
+  }
+
+  function renderWebGraph() {
+    resetWebClasses();
+    var step = state.step.web;
+    var selected = state.selectedOrg;
+    var removed = state.removedOrg;
+
+    if (step === 5) {
+      webArena.classList.add('remove-mode');
+      Array.prototype.forEach.call(webStage.querySelectorAll('.web-node'), function (n) { n.classList.remove('excluded'); });
+      /* 所有未被移除的線都亮著；被移除生物的線標成斷線 */
+      EDGES.forEach(function (e) {
+        var el = edgeNodes[e.id];
+        el.classList.add('lit');
+        if (removed && (e.from === removed || e.to === removed)) el.classList.add('broken');
+      });
+      REMOVABLE.forEach(function (id) {
+        var el = orgNodes[id];
+        if (removed === id) {
+          el.classList.remove('removable');
+          el.classList.add('removed');
+          setNodeFlag(id, '已移除');
+          el.setAttribute('aria-pressed', 'true');
+          el.setAttribute('aria-label', orgName(id) + '，' + ROLES[roleOf(id)].label + '，已移除。點一下可以復原。');
+        } else {
+          el.classList.add('removable');
+          el.setAttribute('aria-label', orgName(id) + '，' + ROLES[roleOf(id)].label + '。點一下把牠移除。');
+        }
+      });
+      var mush = orgNodes.mushroom;
+      mush.classList.add('excluded');
+      mush.setAttribute('aria-disabled', 'true');
+      mush.setAttribute('aria-label', '蕈類，分解者。不列入移除實驗。');
+      if (removed && REMOVAL[removed]) {
+        REMOVAL[removed].direct.forEach(function (d) {
+          orgNodes[d.id].classList.add('affected');
+          setNodeFlag(d.id, '受影響');
+        });
+        REMOVAL[removed].ripple.forEach(function (d) {
+          orgNodes[d.id].classList.add('ripple');
+          setNodeFlag(d.id, '間接影響');
+        });
+      }
+      return;
+    }
+
+    webArena.classList.remove('remove-mode');
+    Array.prototype.forEach.call(webStage.querySelectorAll('.web-node'), function (n) { n.classList.remove('excluded'); });
+    Object.keys(orgNodes).forEach(function (id) {
+      orgNodes[id].removeAttribute('aria-disabled');
+    });
+
+    if (selected) {
+      var relNodes = {};
+      relNodes[selected] = true;
+      EDGES.forEach(function (e) {
+        var el = edgeNodes[e.id];
+        var touch = (e.from === selected || e.to === selected);
+        if (touch) {
+          el.classList.add('lit', 'focus');
+          relNodes[e.from] = true;
+          relNodes[e.to] = true;
+        } else {
+          el.classList.add('dim');
+        }
+      });
+      Object.keys(orgNodes).forEach(function (id) {
+        var el = orgNodes[id];
+        if (id === selected) {
+          el.classList.add('selected');
+          el.setAttribute('aria-pressed', 'true');
+          el.setAttribute('aria-label', selectableLabel(id) + '，已選取。點一下取消選取。');
+        } else if (relNodes[id]) {
+          el.classList.add('related');
+          el.setAttribute('aria-label', selectableLabel(id) + '，和選取的生物有關係。點一下看牠的資料。');
+        } else {
+          el.classList.add('muted');
+          el.setAttribute('aria-label', selectableLabel(id) + '。點一下看牠吃誰、被誰吃。');
+        }
+      });
+      return;
+    }
+
+    var chainKey = null;
+    if (step >= 1 && step <= 3) chainKey = ['A', 'B', 'C'][step - 1];
+    EDGES.forEach(function (e) {
+      var el = edgeNodes[e.id];
+      if (chainKey) {
+        if (e.chains.indexOf(chainKey) !== -1) el.classList.add('lit');
+        else el.classList.add('dim');
+      } else {
+        el.classList.add('lit');
+      }
+    });
+    Object.keys(orgNodes).forEach(function (id) {
+      var el = orgNodes[id];
+      if (chainKey) {
+        if (CHAINS[chainKey].nodes.indexOf(id) !== -1) el.classList.add('active');
+        else el.classList.add('muted');
+      }
+      el.setAttribute('aria-label', selectableLabel(id) + '。點一下看牠吃誰、被誰吃。');
+    });
+  }
+
+  function relChipHTML(id) {
+    var o = ORGS[id];
+    return '<span class="rel-chip role-' + o.role + '">' + esc(o.name) + ' <small>' + ROLES[o.role].label + '</small></span>';
+  }
+
+  function selectionHTML(id) {
+    var o = ORGS[id];
+    var eatenByMe = EDGES.filter(function (e) { return e.to === id; }).map(function (e) { return e.from; });
+    var eatMe = EDGES.filter(function (e) { return e.from === id; }).map(function (e) { return e.to; });
+    var preyHTML, predHTML;
+
+    if (o.role === 'decomposer') {
+      preyHTML = '<p class="rel-empty">牠不捕食其他生物，而是把遺體和糞便分解成養分。</p>';
+      predHTML = '<p class="rel-empty">不在這張食物網的箭頭裡；牠的角色是分解者。</p>';
+    } else {
+      if (eatenByMe.length) {
+        preyHTML = '<div class="rel-list">' + eatenByMe.map(relChipHTML).join('') + '</div>';
+      } else if (o.role === 'producer') {
+        preyHTML = '<p class="rel-empty">牠是生產者，會自己製造養分，不需要吃別的東西。</p>';
+      } else {
+        preyHTML = '<p class="rel-empty">在這張食物網裡，牠沒有吃其他生物。</p>';
+      }
+      if (eatMe.length) {
+        predHTML = '<div class="rel-list">' + eatMe.map(relChipHTML).join('') + '</div>';
+      } else {
+        predHTML = '<p class="rel-empty">在這張食物網裡，沒有其他生物吃牠。</p>';
+      }
+    }
+
+    return '<div class="step-kicker"><span class="num">看</span>生物小檔案</div>' +
+      '<div class="sel-head">' +
+        '<span class="sel-orb role-' + o.role + '"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#' + o.icon + '"/></svg></span>' +
+        '<div class="sel-name-wrap"><span class="sel-name">' + esc(o.name) + '</span><span class="role-chip role-' + o.role + '">' + ROLES[o.role].label + '</span></div>' +
+      '</div>' +
+      '<div class="rel-block"><div class="rel-title">牠吃誰 <small>箭頭指向牠</small></div>' + preyHTML + '</div>' +
+      '<div class="rel-block"><div class="rel-title">誰吃牠 <small>箭頭從牠出發</small></div>' + predHTML + '</div>' +
+      '<button class="back-link" id="webBackBtn" type="button">← 回到步驟說明</button>';
+  }
+
+  function brokenLinkHTML(e) {
+    return '<span class="broken-link" aria-label="' + orgName(e.from) + '到' + orgName(e.to) + '的線斷了">' +
+      '<span class="bl-name role-' + roleOf(e.from) + '">' + orgName(e.from) + '</span>' +
+      '<span class="bl-arrow" aria-hidden="true">→</span>' +
+      '<span class="bl-name role-' + roleOf(e.to) + '">' + orgName(e.to) + '</span>' +
+    '</span>';
+  }
+
+  function removePickerHTML() {
+    var html = '<div class="step-kicker"><span class="num">6</span>移除實驗</div>' +
+      '<h3 class="step-title">把一種生物移除看看</h3>' +
+      '<p class="step-body">點選舞台上的生物，或從下面選一種，把牠從食物網裡移除，看看哪些線會斷掉、哪些生物會受影響。</p>' +
+      '<div class="pick-grid" role="group" aria-label="選擇要移除的生物">' +
+        REMOVABLE.map(function (id) {
+          var o = ORGS[id];
+          return '<button class="pick-btn role-' + o.role + '" type="button" data-pick="' + id + '" aria-label="移除' + esc(o.name) + '"><i></i>' + esc(o.name) + '</button>';
+        }).join('') +
+      '</div>' +
+      (state.removeNotice
+        ? '<div class="notice-line" role="status">' + ICON_INFO + '<span>蕈類是分解者，不畫在食物鏈的線裡，這次先不選牠。</span></div>'
+        : '<div class="hint">' + ICON_INFO + '<span>移除後，再點另一種生物可以換人；按「復原」把牠放回去。</span></div>');
+    return html;
+  }
+
+  function removeResultHTML(id) {
+    var o = ORGS[id];
+    var fx = REMOVAL[id];
+    var broken = EDGES.filter(function (e) { return e.from === id || e.to === id; });
+    var html = '<div class="remove-head">' +
+        '<div class="step-kicker"><span class="num">6</span>移除實驗</div>' +
+        '<button class="restore-btn" id="restoreBtn" type="button">' + ICON_REPLAY + '復原</button>' +
+      '</div>' +
+      '<h3 class="step-title">已移除：<span class="role-text role-' + o.role + '">' + esc(o.name) + '</span></h3>' +
+      '<div class="stat-row">' +
+        '<span class="stat-pill"><b>' + broken.length + '</b>條線斷掉</span>' +
+        '<span class="stat-pill"><b>' + fx.direct.length + '</b>種直接受影響</span>' +
+        (fx.ripple.length ? '<span class="stat-pill"><b>' + fx.ripple.length + '</b>種間接影響</span>' : '') +
+      '</div>' +
+      '<div class="rel-block">' +
+        '<div class="rel-title">斷掉的線</div>' +
+        '<div class="broken-list">' + broken.map(brokenLinkHTML).join('') + '</div>' +
+      '</div>' +
+      '<div class="rel-block">' +
+        '<div class="rel-title">受到影響的生物</div>' +
+        '<div class="impact-list">' +
+          fx.direct.map(function (d) {
+            return '<div class="impact-row"><span class="impact-name role-' + roleOf(d.id) + '">' + orgName(d.id) + '</span><span class="impact-text">' + esc(d.text) + '</span></div>';
+          }).join('') +
+          fx.ripple.map(function (d) {
+            return '<div class="impact-row is-indirect"><span class="impact-name role-' + roleOf(d.id) + '">' + orgName(d.id) + '<small>間接</small></span><span class="impact-text">' + esc(d.text) + '</span></div>';
+          }).join('') +
+        '</div>' +
+      '</div>' +
+      '<div class="hint">' + ICON_INFO + '<span>' + esc(fx.insight) + '</span></div>';
+    return html;
+  }
+
+  function syncWebAction() {
+    var step = state.step.web;
+    var hide = (step === 5);
+    webActionBtn.hidden = hide;
+    if (hide) return;
+    if (step === 0) {
+      webActionBtn.innerHTML = ICON_SPLIT + '拆解成食物鏈';
+      webActionBtn.setAttribute('aria-label', '拆解成食物鏈，一次點亮一條');
+    } else if (step >= 1 && step <= 3) {
+      webActionBtn.innerHTML = ICON_MERGE + '合回食物網';
+      webActionBtn.setAttribute('aria-label', '合回食物網，點亮全部連線');
+    } else {
+      webActionBtn.innerHTML = ICON_REPLAY + '再看一次拆解';
+      webActionBtn.setAttribute('aria-label', '再看一次拆解');
+    }
+  }
+
+  function renderWebSide() {
+    var step = state.step.web;
+    syncWebAction();
+    var isRemove = step === 5;
+    labBtn.classList.toggle('is-active', isRemove);
+    labBtn.setAttribute('aria-pressed', isRemove ? 'true' : 'false');
+    labBtnText.textContent = isRemove ? '結束實驗' : '移除實驗';
+    webTipText.textContent = isRemove ? '點選生物，把牠移除' : '點選生物，看牠吃誰、被誰吃';
+
+    if (isRemove) {
+      if (state.removedOrg) {
+        setCard(webCard, removeResultHTML(state.removedOrg));
+      } else {
+        setCard(webCard, removePickerHTML());
+      }
+      return;
+    }
+    if (state.selectedOrg) {
+      setCard(webCard, selectionHTML(state.selectedOrg));
+      return;
+    }
+    setCard(webCard, cardInnerHTML(WEB_STEPS[step], step + 1));
+  }
+
+  function renderWeb() {
+    renderWebGraph();
+    renderWebSide();
+  }
+
+  /* ---------- 能量金字塔 ---------- */
+  function buildSparks() {
+    var spreads = [[-18, -11, -4, 4, 11, 18], [-13, 0, 13], [0]];
+    var delays = [[0, .27, .54, .81, 1.08, 1.35], [.45, .85, 1.25], [.95]];
+    for (var gap = 0; gap < 3; gap++) {
+      for (var i = 0; i < spreads[gap].length; i++) {
+        var sp = document.createElement('span');
+        sp.className = 'spark';
+        sp.setAttribute('data-gap', gap);
+        sp.setAttribute('data-spread', spreads[gap][i]);
+        sp.style.animationDelay = delays[gap][i] + 's';
+        energyRail.appendChild(sp);
+      }
+    }
+  }
+
+  function layoutEnergyRail() {
+    if (state.view !== 'pyramid') return;
+    var railRect = energyRail.getBoundingClientRect();
+    if (railRect.width < 2 || railRect.height < 2) return;
+    var layers = Array.prototype.slice.call(pyramid.querySelectorAll('.pyr-layer'));
+    var centers = layers.map(function (layer) {
+      var r = layer.getBoundingClientRect();
+      return r.top + r.height / 2 - railRect.top;
+    });
+    var markers = Array.prototype.slice.call(energyRail.querySelectorAll('.rail-marker'));
+    markers.forEach(function (m, i) {
+      if (centers[i] !== undefined) m.style.top = centers[i].toFixed(1) + 'px';
+    });
+    var sparks = Array.prototype.slice.call(energyRail.querySelectorAll('.spark'));
+    sparks.forEach(function (sp) {
+      var gap = parseInt(sp.getAttribute('data-gap'), 10);
+      var spread = parseFloat(sp.getAttribute('data-spread'));
+      var sourceY = centers[gap], targetY = centers[gap + 1];
+      if (sourceY === undefined || targetY === undefined) return;
+      sp.style.top = targetY.toFixed(1) + 'px';
+      sp.style.left = 'calc(50% + ' + spread + 'px)';
+      sp.style.setProperty('--dy', (sourceY - targetY).toFixed(1) + 'px');
+    });
+  }
+
+  function renderPyramid() {
+    var step = state.step.pyramid;
+    var flowOn = step >= 1;
+    energyRail.classList.toggle('flow-active', flowOn);
+    pyramidContent.classList.toggle('energy-on', flowOn);
+    whyStrip.classList.toggle('is-focus', step === 2);
+    if (flowOn) layoutEnergyRail();
+    setCard(pyrCard, cardInnerHTML(PYR_STEPS[step], step + 1));
+  }
+
+  function restartEnergyAnimation() {
+    energyRail.classList.remove('flow-paused');
+    pyramidContent.classList.remove('flow-paused');
+    energyRail.classList.remove('flow-active');
+    pyramidContent.classList.remove('energy-on');
+    void energyRail.offsetWidth;
+    layoutEnergyRail();
+    energyRail.classList.add('flow-active');
+    pyramidContent.classList.add('energy-on');
+  }
+
+  /* ---------- 畫面切換 ---------- */
+  function renderCurrent() {
+    if (state.view === 'chain') renderChain();
+    else if (state.view === 'web') renderWeb();
+    else renderPyramid();
+  }
+
+  function syncFooter() {
+    var view = state.view;
+    var step = curStep();
+    var max = maxStep(view);
+    var count = max + 1;
+    prevBtn.disabled = step === 0;
+    nextBtn.disabled = step === max;
+    stepLabel.textContent = (view === 'web' && step === 5) ? '移除實驗' : ('步驟 ' + (step + 1) + ' / ' + count);
+    var dotsHTML = '';
+    for (var i = 0; i < count; i++) {
+      dotsHTML += '<span class="dot-step' + (i === step ? ' is-current' : (i < step ? ' is-done' : '')) + '"></span>';
+    }
+    stepDots.innerHTML = dotsHTML;
+    syncPlayButton();
+  }
+
+  function syncPlayButton() {
+    playBtn.innerHTML = state.playing ? (ICON_PAUSE + '暫停') : (ICON_PLAY + '播放');
+    playBtn.classList.toggle('is-playing', state.playing);
+    playBtn.setAttribute('aria-pressed', state.playing ? 'true' : 'false');
+    app.dataset.playing = state.playing ? 'true' : 'false';
+  }
+
+  function clearTimer() {
+    if (state.timer !== null) {
+      clearInterval(state.timer);
+      state.timer = null;
+    }
+  }
+
+  /* 停止自動播放，但不改動目前步驟 */
+  function stopPlayback() {
+    clearTimer();
+    state.playing = false;
+    energyRail.classList.remove('flow-paused');
+    pyramidContent.classList.remove('flow-paused');
+    syncPlayButton();
+  }
+
+  function resetWebExtras() {
+    state.selectedOrg = null;
+    state.removedOrg = null;
+    state.removeNotice = false;
+  }
+
+  /* 設定目前視角的步驟（不處理播放計時器） */
+  function setStep(n) {
+    var view = state.view;
+    var max = maxStep(view);
+    n = Math.max(0, Math.min(max, n));
+    state.step[view] = n;
+    if (view === 'web') resetWebExtras();
+    renderCurrent();
+    syncFooter();
+  }
+
+  /* 手動操作：先停止播放，再換步驟 */
+  function goStep(n) {
+    stopPlayback();
+    setStep(n);
+  }
+
+  function setView(view) {
+    if (view === state.view) return;
+    stopPlayback();
+    state.view = view;
+    VIEWS.forEach(function (v) { state.step[v] = 0; });
+    resetWebExtras();
+    app.dataset.view = view;
+    tabs.forEach(function (tab) {
+      var on = tab.getAttribute('data-view') === view;
+      tab.classList.toggle('is-active', on);
+      if (on) tab.setAttribute('aria-current', 'page');
+      else tab.removeAttribute('aria-current');
+    });
+    panels.forEach(function (panel) {
+      panel.classList.toggle('is-active', panel.getAttribute('data-panel') === view);
+    });
+    renderCurrent();
+    syncFooter();
+    if (view === 'pyramid') {
+      layoutEnergyRail();
+      requestAnimationFrame(layoutEnergyRail);
+    }
+  }
+
+  /* ---------- 自動播放：只在目前視角內逐步前進，最後一步停下 ---------- */
+  function onTick() {
+    if (!state.playing) return;
+    var view = state.view;
+    var step = state.step[view];
+    var max = maxStep(view);
+    if (step < max) {
+      var next = step + 1;
+      state.step[view] = next;
+      if (view === 'web') resetWebExtras();
+      if (next >= max) {
+        /* 抵達本視角最後一步就停下，不自動切換到下一個視角 */
+        clearTimer();
+        state.playing = false;
+        energyRail.classList.remove('flow-paused');
+        pyramidContent.classList.remove('flow-paused');
+      }
+      renderCurrent();
+      syncFooter();
+      syncPlayButton();
+    } else {
+      clearTimer();
+      state.playing = false;
+      energyRail.classList.remove('flow-paused');
+      pyramidContent.classList.remove('flow-paused');
+      syncPlayButton();
+    }
+  }
+
+  function startPlaying() {
+    if (state.playing) return;
+    var view = state.view;
+    if (state.step[view] >= maxStep(view)) {
+      /* 已在最後一步：從頭播放目前視角 */
+      state.step[view] = 0;
+      if (view === 'web') resetWebExtras();
+      renderCurrent();
+      syncFooter();
+    }
+    clearTimer();
+    state.playing = true;
+    energyRail.classList.remove('flow-paused');
+    pyramidContent.classList.remove('flow-paused');
+    state.timer = setInterval(onTick, STEP_MS);
+    syncPlayButton();
+  }
+
+  function pausePlaying() {
+    if (!state.playing) return;
+    clearTimer();
+    state.playing = false;
+    if (state.view === 'pyramid') {
+      energyRail.classList.add('flow-paused');
+      pyramidContent.classList.add('flow-paused');
+    }
+    syncPlayButton();
+  }
+
+  function togglePlay() {
+    if (state.playing) pausePlaying();
+    else startPlaying();
+  }
+
+  function replayView() {
+    stopPlayback();
+    setStep(0);
+    startPlaying();
+  }
+
+  /* ---------- 食物網互動 ---------- */
+  function selectOrganism(id) {
+    if (state.view !== 'web') return;
+    if (state.step.web === 5) {
+      stopPlayback();
+      if (id === 'mushroom') {
+        state.removeNotice = true;
+        renderWebSide();
+        return;
+      }
+      state.removeNotice = false;
+      state.removedOrg = (state.removedOrg === id) ? null : id;
+      renderWebGraph();
+      renderWebSide();
+      return;
+    }
+    stopPlayback();
+    state.selectedOrg = (state.selectedOrg === id) ? null : id;
+    renderWeb();
+  }
+
+  function clearSelection() {
+    if (!state.selectedOrg) return;
+    state.selectedOrg = null;
+    renderWeb();
+  }
+
+  function pickRemoved(id) {
+    if (state.step.web !== 5) return;
+    stopPlayback();
+    state.removeNotice = false;
+    state.removedOrg = id;
+    renderWebGraph();
+    renderWebSide();
+  }
+
+  function restoreRemoved() {
+    stopPlayback();
+    state.removedOrg = null;
+    state.removeNotice = false;
+    renderWebGraph();
+    renderWebSide();
+  }
+
+  /* ---------- 事件綁定 ---------- */
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      setView(tab.getAttribute('data-view'));
+    });
+  });
+
+  chainArrows.forEach(function (btn, i) {
+    btn.addEventListener('click', function () {
+      goStep(i + 1);
+    });
+  });
+
+  webStage.addEventListener('click', function (ev) {
+    var node = ev.target.closest ? ev.target.closest('.web-node') : null;
+    if (node) {
+      selectOrganism(node.getAttribute('data-org'));
+      return;
+    }
+    /* 點舞台空白處（含 SVG 留白）取消選取；移除實驗中則不動作 */
+    if (state.step.web !== 5) clearSelection();
+  });
+
+  webNodesG.addEventListener('keydown', function (ev) {
+    if (ev.key !== 'Enter' && ev.key !== ' ' && ev.key !== 'Spacebar') return;
+    var node = ev.target.closest ? ev.target.closest('.web-node') : null;
+    if (!node) return;
+    ev.preventDefault();
+    selectOrganism(node.getAttribute('data-org'));
+  });
+
+  webCard.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (t.closest('#webBackBtn')) {
+      clearSelection();
+      return;
+    }
+    if (t.closest('#restoreBtn')) {
+      restoreRemoved();
+      return;
+    }
+    var pick = t.closest('[data-pick]');
+    if (pick) pickRemoved(pick.getAttribute('data-pick'));
+  });
+
+  labBtn.addEventListener('click', function () {
+    if (state.step.web === 5) goStep(4);
+    else goStep(5);
+  });
+
+  webActionBtn.addEventListener('click', function () {
+    var step = state.step.web;
+    if (step === 0) goStep(1);
+    else if (step >= 1 && step <= 3) goStep(4);
+    else if (step === 4) goStep(1);
+  });
+
+  energyBtn.addEventListener('click', function () {
+    stopPlayback();
+    if (state.step.pyramid === 0) {
+      setStep(1);
+      restartEnergyAnimation();
+    } else {
+      restartEnergyAnimation();
+    }
+  });
+
+  replayBtn.addEventListener('click', replayView);
+  prevBtn.addEventListener('click', function () {
+    goStep(curStep() - 1);
+  });
+  nextBtn.addEventListener('click', function () {
+    goStep(curStep() + 1);
+  });
+  playBtn.addEventListener('click', togglePlay);
+
+  /* 全螢幕：按鈕只有圖示，沒有文字 */
+  function syncFullscreenButton() {
+    var on = !!document.fullscreenElement;
+    fullscreenBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    fullscreenBtn.setAttribute('aria-label', on ? '離開全螢幕' : '全螢幕');
+    fullscreenBtn.title = on ? '離開全螢幕' : '全螢幕';
+  }
+  fullscreenBtn.addEventListener('click', function () {
+    try {
+      if (!document.fullscreenElement) {
+        var p = document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
+        if (p && typeof p.catch === 'function') p.catch(function () {});
+      } else if (document.exitFullscreen) {
+        var q = document.exitFullscreen();
+        if (q && typeof q.catch === 'function') q.catch(function () {});
+      }
+    } catch (err) { /* 瀏覽器不允許時維持原畫面 */ }
+  });
+  document.addEventListener('fullscreenchange', function () {
+    syncFullscreenButton();
+    requestAnimationFrame(layoutEnergyRail);
+  });
+
+  window.addEventListener('resize', function () {
+    if (state.view === 'pyramid') layoutEnergyRail();
+  });
+
+  /* 空白鍵在頁面空白處可切換播放／暫停；在按鈕或生物圖示上則保留原本操作 */
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key !== ' ' && ev.key !== 'Spacebar') return;
+    var t = ev.target;
+    var tag = t && t.tagName ? t.tagName.toLowerCase() : '';
+    if (tag === 'button' || (t && (t.getAttribute('role') === 'button' || t.closest && t.closest('button')))) return;
+    ev.preventDefault();
+    togglePlay();
+  });
+
+  /* ---------- 初始化 ---------- */
+  buildWebGraph();
+  buildSparks();
+  renderCurrent();
+  syncFooter();
+  syncFullscreenButton();
+  requestAnimationFrame(function () {
+    if (state.view === 'pyramid') layoutEnergyRail();
+  });
+
+})();
+</script>
+<div id="ycd-lesson-donate-dock" class="ycd-lesson-donate-dock" data-ycd-dock>
+  <button type="button" id="ycdDonateBtn" class="ycd-donate-button ycd-donate-icon" data-ycd-donate="confirm" data-ycd-icon="thumbs-up" aria-label="小額贊助" aria-haspopup="dialog" aria-controls="ycdDonateConfirm">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" data-ycd-icon="thumbs-up">
+        <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/>
+      </svg>
+  </button>
+</div>
+
+<dialog id="ycdDonateConfirm" class="ycd-donate-confirm" role="alertdialog" aria-modal="true" aria-labelledby="ycdDonateConfirmTitle">
+  <p id="ycdDonateConfirmTitle" class="ycd-donate-confirm-title">是否要小額贊助？</p>
+  <div class="ycd-donate-confirm-actions">
+    <button type="button" class="ycd-donate-no" data-ycd-confirm-no>否</button>
+    <button type="button" class="ycd-donate-yes" data-ycd-confirm-yes>是</button>
+  </div>
+</dialog>
+
+<dialog id="ycdDonateDialog" class="ycd-donate-dialog" aria-labelledby="ycdDonateTitle">
+  <div class="ycd-donate-dialog-top">
+    <p class="ycd-donate-kicker">小額贊助</p>
+    <button type="button" class="ycd-donate-close" data-ycd-close aria-label="關閉小額贊助">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M6 6l12 12M18 6L6 18"/>
+      </svg>
+    </button>
+  </div>
+  <h2 id="ycdDonateTitle">支持科學教材繼續更新</h2>
+  <div class="ycd-donate-amounts" role="group" aria-label="贊助金額">
+    <a class="ycd-donate-amount" data-amount="100" href="https://p.ecpay.com.tw/668834C" target="_blank" rel="noopener noreferrer">NT$100</a>
+    <a class="ycd-donate-amount" data-amount="200" href="https://p.ecpay.com.tw/05E77E0" target="_blank" rel="noopener noreferrer">NT$200</a>
+    <a class="ycd-donate-amount" data-amount="500" href="https://p.ecpay.com.tw/6D768D0" target="_blank" rel="noopener noreferrer">NT$500</a>
+    <a class="ycd-donate-amount" data-amount="1000" href="https://p.ecpay.com.tw/62AE495" target="_blank" rel="noopener noreferrer">NT$1,000</a>
+    <a class="ycd-donate-amount" data-amount="2000" href="https://p.ecpay.com.tw/84588E0" target="_blank" rel="noopener noreferrer">NT$2,000</a>
+  </div>
+</dialog>
+
+<script id="ycd-lesson-donate-script">
+(function () {
+  'use strict';
+
+  var trigger = document.getElementById('ycdDonateBtn');
+  var confirmDialog = document.getElementById('ycdDonateConfirm');
+  var donateDialog = document.getElementById('ycdDonateDialog');
+  var dock = document.getElementById('ycd-lesson-donate-dock');
+  if (!trigger || !confirmDialog || !donateDialog) return;
+
+  function openDialog(dialog) {
+    if (typeof dialog.showModal === 'function') {
+      if (!dialog.open) dialog.showModal();
+    } else {
+      dialog.setAttribute('open', '');
+    }
+  }
+
+  function closeDialog(dialog) {
+    if (typeof dialog.close === 'function') {
+      if (dialog.open) dialog.close();
+    } else {
+      dialog.removeAttribute('open');
+    }
+  }
+
+  // 讚手勢按鈕：先開啟「是否要小額贊助？」詢問視窗。
+  trigger.addEventListener('click', function () {
+    openDialog(confirmDialog);
+  });
+
+  var yesButton = confirmDialog.querySelector('[data-ycd-confirm-yes]');
+  var noButton = confirmDialog.querySelector('[data-ycd-confirm-no]');
+
+  if (noButton) {
+    noButton.addEventListener('click', function () {
+      closeDialog(confirmDialog);
+    });
+  }
+
+  if (yesButton) {
+    yesButton.addEventListener('click', function () {
+      closeDialog(confirmDialog);
+      openDialog(donateDialog);
+    });
+  }
+
+  [confirmDialog, donateDialog].forEach(function (dialog) {
+    dialog.addEventListener('click', function (event) {
+      if (event.target === dialog) closeDialog(dialog);
+    });
+    Array.prototype.forEach.call(dialog.querySelectorAll('[data-ycd-close]'), function (button) {
+      button.addEventListener('click', function () {
+        closeDialog(dialog);
+      });
+    });
+  });
+
+  // 將圖示按鈕對齊在右上角全螢幕鍵的正下方；找不到時沿用 CSS 的 64px／右 10px。
+  function findFullscreenButton() {
+    var buttons = document.querySelectorAll('button, a, [role="button"]');
+    for (var i = 0; i < buttons.length; i += 1) {
+      var el = buttons[i];
+      if (el === trigger || (dock && dock.contains(el))) continue;
+      var id = el.id || '';
+      var cls = typeof el.className === 'string' ? el.className : '';
+      var label = (el.getAttribute('aria-label') || '') + ' ' + (el.getAttribute('title') || '');
+      if (el.hasAttribute('data-fullscreen') ||
+          /^(fs|fullscreen|full-screen|fullscreen-btn|fs-btn)$/i.test(id) ||
+          /fullscreen|full-screen/i.test(cls) ||
+          /全螢幕|全屏|fullscreen/i.test(label)) {
+        return el;
+      }
+    }
+    return null;
+  }
+
+  function placeBelowFullscreen() {
+    if (!dock) return;
+    var fullscreenButton = findFullscreenButton();
+    if (!fullscreenButton) return;
+    var rect = fullscreenButton.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return;
+    // 只跟隨位於右上角的全螢幕鍵，其餘版面維持固定在右上角。
+    if (rect.top >= window.innerHeight / 2 || rect.right <= window.innerWidth / 2) return;
+    dock.style.top = Math.round(rect.bottom + 10) + 'px';
+    dock.style.right = Math.max(0, Math.round(window.innerWidth - rect.right)) + 'px';
+  }
+
+  function schedulePlacement() {
+    if (typeof window.requestAnimationFrame === 'function') window.requestAnimationFrame(placeBelowFullscreen);
+    else placeBelowFullscreen();
+  }
+
+  placeBelowFullscreen();
+  window.addEventListener('resize', schedulePlacement);
+  window.addEventListener('orientationchange', schedulePlacement);
+  document.addEventListener('fullscreenchange', schedulePlacement);
+})();
+
+</script>
+<script id="ycd-donate-realign">
+(function () {
+  function kick() { try { window.dispatchEvent(new Event('resize')); } catch (e) {} }
+  window.addEventListener('load', function () { kick(); setTimeout(kick, 180); setTimeout(kick, 600); });
+  if (document.readyState === 'complete') { kick(); setTimeout(kick, 180); setTimeout(kick, 600); }
+})();
+</script>
+<script id="ycd-donate-desktop-left">
+(function () {
+  function place() {
+    if (window.matchMedia('(max-width: 900px)').matches) return;
+    var fs = document.querySelector('#fullscreenBtn');
+    var dock = document.getElementById('ycd-lesson-donate-dock');
+    if (!fs || !dock) return;
+    var r = fs.getBoundingClientRect();
+    if (r.width <= 0) return;
+    dock.style.top = Math.round(r.top + (r.height - 44) / 2) + 'px';
+    dock.style.right = Math.round(window.innerWidth - r.left + 10) + 'px';
+  }
+  function later() { setTimeout(place, 60); setTimeout(place, 320); }
+  window.addEventListener('resize', later);
+  window.addEventListener('orientationchange', later);
+  document.addEventListener('fullscreenchange', later);
+  document.addEventListener('webkitfullscreenchange', later);
+  window.addEventListener('load', later);
+  [0, 120, 420, 950, 1700, 2600].forEach(function (t) { setTimeout(place, t); });
+})();
+</script>
+</body>
+</html>

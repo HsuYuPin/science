@@ -1,0 +1,1604 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="author" content="昱成自然">
+<meta name="description" content="國中生物互動教材：生物分類七階層（界、門、綱、目、科、屬、種）、親緣比較與種類數量。">
+<title>生物分類探索｜昱成自然</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231d6f5d'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23fff' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='10' fill='none' stroke='%23fff' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='3.5' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+/* ============ base ============ */
+:root{
+  --ink:#1f3532; --muted:#5d7672; --paper:#fffdf8;
+  --teal:#1d6f5d; --teal-deep:#16594a; --shadow:0 18px 46px rgba(24,52,47,.12);
+  --font:"Microsoft JhengHei UI","Microsoft JhengHei","Noto Sans TC","PingFang TC","Heiti TC","Microsoft YaHei",system-ui,sans-serif;
+}
+*{box-sizing:border-box;}
+html,body{height:100%;margin:0;padding:0;overflow:hidden;background:#edf4f0;}
+body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+button{font-family:inherit;color:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation;}
+button:focus-visible{outline:3px solid rgba(29,111,93,.5);outline-offset:3px;}
+[hidden]{display:none!important;}
+#viewport{position:fixed;inset:0;overflow:hidden;background:radial-gradient(120% 120% at 12% 8%,#fff9f0 0%,#eef8f2 52%,#e9f3f7 100%);}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;overflow:hidden;background:linear-gradient(135deg,#fffaf3 0%,#f5faf5 48%,#eef6fa 100%);transform:translate(-50%,-50%) scale(1);transform-origin:center center;box-shadow:0 30px 90px rgba(24,52,47,.18);user-select:none;isolation:isolate;}
+.bg-blob{position:absolute;border-radius:50%;pointer-events:none;z-index:0;}
+.bg-blob.b1{width:560px;height:560px;left:-190px;top:-210px;background:radial-gradient(circle at 42% 42%,#ffdfcc 0%,#fff0e4 55%,rgba(255,240,228,0) 72%);}
+.bg-blob.b2{width:640px;height:640px;right:-200px;top:-230px;background:radial-gradient(circle,#d3f1e4 0%,#eaf9f2 55%,rgba(234,249,242,0) 72%);}
+.bg-blob.b3{width:760px;height:760px;left:34%;bottom:-500px;background:radial-gradient(circle,#d8eaff 0%,#edf5ff 50%,rgba(237,245,255,0) 72%);}
+.bg-dots{position:absolute;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(rgba(48,96,88,.10) 1.4px,transparent 1.5px);background-size:30px 30px;-webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.75),rgba(0,0,0,.05) 82%);mask-image:linear-gradient(to bottom,rgba(0,0,0,.75),rgba(0,0,0,.05) 82%);opacity:.55;}
+
+/* ============ shared top bar ============ */
+.topbar{position:absolute;left:0;top:0;width:100%;height:92px;z-index:50;}
+.brand{position:absolute;left:38px;top:19px;display:flex;align-items:center;gap:12px;z-index:5;}
+.brand-mark{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;color:#fff;background:linear-gradient(140deg,#1f7d6a 0%,#4fb798 100%);box-shadow:0 9px 20px rgba(25,100,84,.26);flex:0 0 auto;}
+.brand-mark svg{width:31px;height:31px;display:block;}
+.brand .bt{font-size:30px;font-weight:800;color:#1b3833;letter-spacing:.04em;line-height:1.08;white-space:nowrap;}
+.brand .bs{font-size:14px;font-weight:700;color:#5d7973;letter-spacing:.07em;margin-top:4px;white-space:nowrap;}
+.tabs{position:absolute;left:50%;top:23px;transform:translateX(-50%);display:flex;gap:8px;z-index:10;}
+.tab{height:52px;padding:0 22px 0 17px;border-radius:18px;border:2px solid rgba(255,255,255,.95);background:rgba(255,253,248,.78);box-shadow:0 6px 16px rgba(24,52,47,.09);display:inline-flex;align-items:center;gap:8px;font-size:20px;font-weight:800;color:#2e5149;cursor:pointer;white-space:nowrap;transition:transform .18s ease,background .18s ease,box-shadow .18s ease,color .18s ease;}
+.tab svg{width:22px;height:22px;display:block;flex:0 0 auto;}
+.tab:hover{transform:translateY(-2px);background:#fff;}
+.tab.is-active{background:linear-gradient(135deg,#217562 0%,#165b4b 100%);color:#fff;border-color:transparent;box-shadow:0 10px 22px rgba(22,91,75,.30);}
+.icon-btn{position:absolute;top:24px;right:30px;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;cursor:pointer;z-index:90;padding:0;color:#25443f;background:rgba(255,253,248,.88);border:1.5px solid rgba(255,255,255,.96);box-shadow:0 10px 24px rgba(24,52,47,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:transform .2s ease,background .2s ease;}
+.icon-btn:hover{transform:translateY(-2px) scale(1.04);background:#fff;}
+.icon-btn:active{transform:scale(.96);}
+.icon-btn svg{width:25px;height:25px;display:block;}
+.icon-btn .ic-compress{display:none;}
+.icon-btn.is-fs .ic-expand{display:none;}
+.icon-btn.is-fs .ic-compress{display:block;}
+.author{position:absolute;left:36px;bottom:10px;z-index:85;display:inline-flex;align-items:center;height:30px;padding:0 14px;border-radius:999px;background:rgba(255,252,246,.9);border:1.5px solid rgba(255,255,255,.95);box-shadow:0 6px 18px rgba(22,48,44,.12);font-size:16.5px;font-weight:800;letter-spacing:.05em;color:#2c4a45;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);white-space:nowrap;}
+.source-btn{position:absolute;right:34px;bottom:10px;z-index:85;height:30px;padding:0 13px 0 10px;border-radius:999px;border:1.5px solid rgba(255,255,255,.95);background:rgba(255,252,246,.92);box-shadow:0 6px 18px rgba(22,48,44,.12);display:inline-flex;align-items:center;gap:5px;font-size:15px;font-weight:800;color:#2c4a45;cursor:pointer;letter-spacing:.03em;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);white-space:nowrap;transition:transform .16s ease,background .16s ease;}
+.source-btn svg{width:16px;height:16px;display:block;}
+.source-btn:hover{background:#fff;transform:translateY(-1px);}
+
+/* ============ shared card / views ============ */
+.card{background:rgba(255,253,248,.93);border:1.5px solid rgba(255,255,255,.96);box-shadow:var(--shadow);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:30px;}
+.view{position:absolute;left:36px;top:98px;width:1528px;height:752px;z-index:10;}
+
+/* ============ mode 1: seven rings ============ */
+.rings-card{position:absolute;left:0;top:0;width:922px;height:752px;overflow:hidden;background:linear-gradient(160deg,#fffdf8 0%,#fbf8f0 52%,#f6fbf8 100%);}
+.rings-card::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(40,86,78,.10) 1.3px,transparent 1.4px);background-size:26px 26px;opacity:.45;pointer-events:none;}
+.creature-bar{position:absolute;left:24px;right:20px;top:16px;height:58px;display:flex;align-items:center;gap:9px;z-index:40;}
+.cb-label{font-size:15.5px;font-weight:800;color:var(--muted);letter-spacing:.05em;flex:0 0 auto;white-space:nowrap;}
+.creature-tabs{display:flex;gap:7px;flex:0 0 auto;}
+.c-btn{height:56px;min-width:126px;padding:0 13px 0 9px;border-radius:18px;border:2px solid #e4ece8;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;gap:6px;font-size:19.5px;font-weight:800;color:#28423e;cursor:pointer;white-space:nowrap;transition:transform .18s ease,border-color .18s ease,background .18s ease,box-shadow .18s ease;}
+.c-btn svg{width:36px;height:36px;display:block;flex:0 0 auto;}
+.c-btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(30,55,50,.10);}
+.c-btn.is-on{border-color:var(--cc);background:var(--cbg);color:#1e3431;box-shadow:0 8px 18px rgba(30,55,50,.13);}
+.cb-hint{margin-left:auto;font-size:13px;color:#6c837f;font-weight:700;white-space:nowrap;}
+.ring-stage{position:absolute;left:0;top:0;width:922px;height:752px;z-index:2;}
+.aura{position:absolute;left:461px;top:404px;width:560px;height:560px;transform:translate(-50%,-50%);border-radius:50%;z-index:0;pointer-events:none;opacity:.72;}
+.ring{position:absolute;left:461px;top:404px;transform:translate(-50%,-50%);border-radius:50%;border:32px solid;box-sizing:border-box;opacity:.37;pointer-events:none;z-index:1;transition:opacity .35s ease,filter .35s ease;}
+.ring.is-active{opacity:1;z-index:12;filter:saturate(1.08);}
+.ring.is-active::before{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid rgba(255,255,255,.82);pointer-events:none;}
+.ring.is-active::after{content:"";position:absolute;inset:-38px;border-radius:50%;border:2.5px solid rgba(255,255,255,.96);box-shadow:0 0 0 1px rgba(25,45,40,.10),0 10px 24px rgba(25,45,40,.15);pointer-events:none;}
+.ring-label{position:absolute;left:461px;transform:translate(-50%,-50%);height:27px;padding:0 10px 0 6px;border-radius:999px;display:inline-flex;align-items:center;gap:5px;border:1.5px solid rgba(255,255,255,.96);background:rgba(255,255,255,.92);box-shadow:0 2px 7px rgba(28,50,45,.13);cursor:pointer;z-index:20;white-space:nowrap;transition:background .25s ease,transform .25s ease,box-shadow .25s ease,border-color .25s ease;}
+.ring-label .lr{display:inline-grid;place-items:center;min-width:20px;height:19px;padding:0 3px;border-radius:999px;font-size:12.5px;font-weight:800;line-height:1;color:#fff;background:var(--rc);flex:0 0 auto;}
+.ring-label .lt{font-size:17.5px;font-weight:800;color:#263d39;letter-spacing:.01em;line-height:1;}
+.ring-label:hover{transform:translate(-50%,-50%) scale(1.05);}
+.ring-label.is-active{transform:translate(-50%,-50%) scale(1.07);background:var(--rc);border-color:transparent;box-shadow:0 6px 16px rgba(25,45,40,.24);}
+.ring-label.is-active .lt{color:#fff;}
+.ring-label.is-active .lr{background:rgba(255,255,255,.26);color:#fff;}
+.center-disc{position:absolute;left:461px;top:404px;transform:translate(-50%,-50%);width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 50% 34%,#fff 0%,#fffdf8 60%,#fff8ee 100%);border:3px solid #fff;box-shadow:0 10px 28px rgba(25,45,40,.19),0 0 0 1px rgba(25,45,40,.05);z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease;}
+.center-disc:hover{transform:translate(-50%,-50%) scale(1.035);}
+.center-disc svg{width:55px;height:55px;display:block;}
+.center-disc .cd-name{font-size:20px;font-weight:800;line-height:1.15;color:#1f3532;}
+.center-disc .cd-sci{font-size:10.5px;font-style:italic;color:#69807c;line-height:1.1;font-weight:600;}
+
+.info-card{position:absolute;left:946px;top:0;width:582px;height:752px;padding:23px 26px 21px;overflow:hidden;background:rgba(255,253,248,.95);}
+.info-inner{display:flex;flex-direction:column;height:100%;justify-content:space-between;}
+.info-inner.anim{animation:infoIn .24s ease;}
+@keyframes infoIn{from{opacity:0;transform:translateY(7px);}to{opacity:1;transform:none;}}
+.info-top{display:flex;justify-content:space-between;align-items:center;height:30px;flex:0 0 auto;}
+.step-pill{display:inline-flex;align-items:center;height:30px;padding:0 13px;border-radius:999px;background:var(--rbg);color:var(--rc);font-size:15px;font-weight:800;letter-spacing:.03em;white-space:nowrap;}
+.order-hint{font-size:13.5px;color:#738985;font-weight:700;white-space:nowrap;}
+.taxon-head{display:flex;align-items:center;gap:14px;margin-top:8px;min-height:70px;flex:0 0 auto;}
+.rank-tile{width:66px;height:66px;border-radius:20px;background:var(--rc);color:#fff;display:grid;place-items:center;font-size:36px;font-weight:800;box-shadow:0 8px 18px rgba(25,45,40,.18);flex:0 0 auto;}
+.taxon-name{font-size:36px;font-weight:800;line-height:1.12;color:#1b322e;letter-spacing:.01em;white-space:nowrap;}
+.taxon-latin{font-size:17px;font-style:italic;color:#677f7a;margin-top:3px;font-weight:600;letter-spacing:.01em;white-space:nowrap;}
+.count-box{margin-top:11px;border-radius:20px;background:var(--rbg);padding:10px 17px 11px;display:flex;flex-direction:column;gap:2px;flex:0 0 auto;}
+.count-label{font-size:15px;font-weight:700;color:#5d716e;line-height:1.3;}
+.count-line{display:flex;align-items:baseline;gap:10px;white-space:nowrap;}
+.count-num{font-size:34px;font-weight:800;color:var(--rc);line-height:1.16;letter-spacing:.01em;}
+.count-num.long{font-size:31px;}
+.count-note{font-size:13.5px;font-weight:700;color:#5d716e;background:rgba(255,255,255,.74);border-radius:999px;padding:3px 10px;align-self:center;white-space:nowrap;}
+.sec-title{display:flex;align-items:center;gap:7px;font-size:15.5px;font-weight:800;color:#2a5a50;letter-spacing:.04em;line-height:1.35;white-space:nowrap;}
+.sec-title::before{content:"";width:5px;height:16px;border-radius:3px;background:var(--teal);flex:0 0 auto;}
+.sec-title .sec-sub{font-size:13.5px;font-weight:600;color:#768b87;letter-spacing:0;margin-left:2px;}
+.features{margin-top:11px;flex:0 0 auto;}
+.features ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:3px;}
+.features li{display:flex;align-items:flex-start;gap:8px;font-size:18px;line-height:1.42;color:#2a403c;font-weight:600;}
+.tick{flex:0 0 auto;width:20px;height:20px;margin-top:3.5px;border-radius:50%;background:#e3f3ed;color:#1d7a66;display:grid;place-items:center;font-size:12px;font-weight:900;line-height:1;}
+.others{margin-top:10px;flex:0 0 auto;}
+.other-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px;align-content:flex-start;}
+.other-chip{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 12px 0 9px;border-radius:999px;background:#fff;border:1.5px solid #e3ece8;font-size:17px;font-weight:700;color:#2c4540;box-shadow:0 2px 6px rgba(28,50,45,.05);white-space:nowrap;}
+.other-chip .em{font-size:18px;line-height:1;}
+.solo-note{height:62px;margin-top:6px;border-radius:16px;background:#f4f8f6;border:1.5px dashed #cfdeda;display:flex;align-items:center;padding:0 15px;font-size:16px;font-weight:600;color:#4e6863;line-height:1.45;}
+.extra{margin-top:9px;height:98px;flex:0 0 98px;display:flex;flex-direction:column;justify-content:center;}
+.five-k{height:98px;border-radius:18px;background:#f4f8f6;border:1.5px solid #e1ece8;padding:7px 11px 8px;display:flex;flex-direction:column;justify-content:center;gap:6px;}
+.fk-head{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.fk-title{font-size:15px;font-weight:800;color:#2a5a50;white-space:nowrap;}
+.virus-note{font-size:13px;font-weight:800;color:#a14a2c;background:#fff0e8;border-radius:999px;padding:2px 9px;white-space:nowrap;}
+.fk-chips{display:flex;gap:5px;}
+.fk-chip{flex:1;height:30px;display:grid;place-items:center;border-radius:999px;background:#fff;border:1.5px solid #dfeae6;font-size:13.5px;font-weight:800;color:#637a76;white-space:nowrap;}
+.fk-chip.is-on{background:var(--kc);border-color:var(--kc);color:#fff;box-shadow:0 4px 10px rgba(25,45,40,.15);}
+.binomial{height:98px;border-radius:18px;background:#ecf7f2;border:1.5px solid #cfe8dd;padding:8px 14px;display:flex;flex-direction:column;justify-content:center;gap:3px;}
+.bn-head{display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:800;color:#25594d;white-space:nowrap;}
+.bn-badge{background:#1d6f5d;color:#fff;border-radius:999px;padding:2px 10px;font-size:13px;flex:0 0 auto;}
+.bn-formula{display:flex;align-items:baseline;gap:7px;white-space:nowrap;font-size:17.5px;color:#27453f;line-height:1.25;}
+.bn-formula i{font-family:Georgia,"Times New Roman",serif;font-size:19px;}
+.bn-formula .plus{font-weight:800;color:#6f8883;}
+.bn-formula strong{font-family:Georgia,"Times New Roman",serif;font-size:20.5px;color:#153e35;}
+.bn-note{font-size:12.5px;color:#5f7a74;font-weight:600;white-space:nowrap;}
+.tip-box{height:98px;border-radius:18px;background:var(--rbg);border:1.5px solid rgba(255,255,255,.9);display:flex;align-items:center;gap:11px;padding:0 15px;}
+.tip-ico{width:40px;height:40px;border-radius:14px;background:#fff;display:grid;place-items:center;font-size:20px;flex:0 0 auto;box-shadow:0 4px 10px rgba(25,45,40,.08);}
+.tip-box b{display:block;font-size:16px;color:#233d38;line-height:1.35;}
+.tip-box span{display:block;font-size:14.5px;color:#5d7672;line-height:1.4;margin-top:2px;font-weight:600;}
+.nav-row{margin-top:0;display:flex;gap:12px;padding-top:0;flex:0 0 auto;}
+.btn{height:56px;border-radius:18px;font-size:21px;font-weight:800;cursor:pointer;border:2px solid transparent;transition:transform .16s ease,background .16s ease,box-shadow .16s ease,opacity .16s ease;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;}
+.btn:hover{transform:translateY(-2px);}
+.btn:active{transform:translateY(0) scale(.99);}
+.btn.ghost{flex:0 0 168px;background:#fff;border-color:#d9e5e0;color:#2c4a44;}
+.btn.ghost:hover{background:#f6faf8;}
+.btn.ghost:disabled{opacity:.38;cursor:default;transform:none;box-shadow:none;}
+.btn.primary{flex:1;background:linear-gradient(135deg,#1f7a66 0%,#17624f 100%);color:#fff;box-shadow:0 10px 22px rgba(23,98,79,.28);}
+.btn.primary:hover{box-shadow:0 14px 26px rgba(23,98,79,.34);}
+
+/* ============ mode 2: compare ============ */
+.compare-card{position:absolute;left:0;top:0;width:1528px;height:752px;padding:24px;display:flex;gap:24px;}
+.pick-panel{flex:0 0 430px;height:100%;border-radius:24px;background:linear-gradient(170deg,#f7faf8 0%,#f2f8f5 100%);border:1.5px solid #e0ece8;padding:19px 19px 15px;display:flex;flex-direction:column;}
+.pick-title{font-size:25px;font-weight:800;color:#1c3933;line-height:1.2;white-space:nowrap;}
+.pick-hint{font-size:14px;color:#6b827d;margin-top:4px;line-height:1.4;font-weight:600;}
+.pick-block{margin-top:10px;background:#fff;border:1.5px solid #e4ede9;border-radius:20px;padding:9px 10px 10px;flex:0 0 auto;}
+.pick-block-head{display:flex;align-items:center;justify-content:space-between;height:28px;margin-bottom:6px;padding:0 2px;}
+.slot-tag{font-size:14.5px;font-weight:800;color:#fff;border-radius:999px;padding:3px 12px;background:#1d6f5d;white-space:nowrap;}
+.slot-tag.b{background:#7a5ab0;}
+.slot-now{font-size:15px;font-weight:800;color:#2a4a43;display:flex;align-items:center;gap:4px;white-space:nowrap;}
+.slot-now svg{width:25px;height:25px;display:block;}
+.pick-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
+.pick-btn{position:relative;height:57px;border-radius:16px;border:2px solid #e5ede9;background:#fbfdfc;display:flex;align-items:center;gap:6px;padding:0 9px;font-size:19px;font-weight:800;color:#29423d;cursor:pointer;white-space:nowrap;transition:transform .15s ease,border-color .15s ease,background .15s ease,opacity .15s ease;}
+.pick-btn svg{width:33px;height:33px;flex:0 0 auto;display:block;}
+.pick-btn:hover{transform:translateY(-1px);border-color:#c9dbd5;}
+.pick-btn.is-sel{border-color:var(--cc);background:var(--cbg);box-shadow:0 6px 14px rgba(28,50,45,.10);}
+.pick-btn.is-taken{opacity:.36;cursor:not-allowed;background:#f4f7f6;}
+.pick-btn.is-taken:hover{transform:none;border-color:#e5ede9;}
+.pick-btn em{position:absolute;right:6px;top:4px;font-style:normal;font-size:10.5px;font-weight:800;color:#7d918d;background:#edf3f1;border-radius:999px;padding:1px 6px;line-height:1.4;}
+.swap-line{display:flex;justify-content:center;margin-top:7px;}
+.swap-btn{height:33px;padding:0 16px;border-radius:999px;border:1.5px solid #d6e4df;background:#fff;font-size:14px;font-weight:800;color:#3d5c55;cursor:pointer;white-space:nowrap;}
+.swap-btn:hover{background:#f2f8f6;}
+.pick-rule{margin-top:auto;border-radius:15px;background:#eaf6f1;border:1.5px solid #d3eade;padding:7px 12px;font-size:13.5px;font-weight:700;color:#3d6259;line-height:1.45;}
+.pick-rule b{color:#16594a;font-weight:800;}
+.preset-box{padding-top:8px;margin-top:7px;border-top:1.5px dashed #d5e3de;flex:0 0 auto;}
+.preset-title{font-size:13px;font-weight:800;color:#738985;letter-spacing:.06em;margin-bottom:5px;}
+.preset-btn{display:flex;align-items:center;justify-content:space-between;width:100%;height:34px;padding:0 12px;margin-top:5px;border-radius:12px;background:#fff;border:1.5px solid #e1ebe7;font-size:15px;font-weight:800;color:#2a4a43;cursor:pointer;white-space:nowrap;transition:border-color .15s ease,background .15s ease;}
+.preset-btn small{font-size:12px;font-weight:700;color:#7a8f8b;margin-left:8px;}
+.preset-btn:hover{border-color:#b9d6cb;background:#f7fbf9;}
+.compare-result{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:1px 1px 1px 0;}
+.cmp-top{display:flex;align-items:stretch;gap:14px;height:104px;flex:0 0 104px;}
+.cmp-duo{flex:0 0 404px;display:flex;align-items:center;justify-content:space-between;gap:4px;background:#f8fbfa;border:1.5px solid #e2ede9;border-radius:22px;padding:10px 12px;}
+.duo-item{display:flex;align-items:center;gap:6px;min-width:0;}
+.duo-item svg{width:48px;height:48px;flex:0 0 auto;display:block;}
+.duo-item b{display:block;font-size:20px;font-weight:800;line-height:1.15;color:#1f3833;white-space:nowrap;}
+.duo-item small{display:block;font-size:10.5px;font-style:italic;color:#6d837f;font-weight:600;margin-top:2px;white-space:nowrap;}
+.vs-badge{flex:0 0 auto;width:36px;height:36px;border-radius:50%;background:#1d6f5d;color:#fff;display:grid;place-items:center;font-size:12.5px;font-weight:900;letter-spacing:.02em;box-shadow:0 5px 12px rgba(23,98,79,.26);}
+.cmp-verdict{flex:1;min-width:0;border-radius:22px;background:var(--rbg);border:1.5px solid rgba(255,255,255,.95);padding:10px 17px;display:flex;flex-direction:column;justify-content:center;gap:1px;}
+.verdict-small{font-size:14px;font-weight:700;color:#5e7571;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.35;}
+.verdict-big{font-size:29px;font-weight:800;color:#1c3832;line-height:1.25;white-space:nowrap;}
+.verdict-big em{font-style:normal;color:var(--rc);font-size:33px;margin:0 2px;}
+.verdict-sub{font-size:14px;font-weight:600;color:#4d6863;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ladder{border-radius:20px;border:1.5px solid #e1ece8;background:#fff;overflow:hidden;flex:0 0 auto;}
+.ladder-head,.lrow{display:grid;grid-template-columns:80px 1fr 86px 1fr;align-items:center;column-gap:8px;padding:0 14px;}
+.ladder-head{height:30px;background:#f4f8f6;font-size:13px;font-weight:800;color:#6d837f;letter-spacing:.04em;}
+.ladder-head span:nth-child(2),.ladder-head span:nth-child(4){color:#344f49;}
+.lrow{height:41px;border-top:1px solid #eef3f1;font-size:17.5px;font-weight:700;color:#2b4540;}
+.lrow .tx{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.lrow.same{background:#f1f9f5;}
+.lrow.same .tx{color:#1e6957;}
+.lrow.split{background:#fff1ea;border-top:1.5px solid #f4c8b7;}
+.lrow.split .tx{color:#a53d20;font-weight:800;}
+.lrow.below{color:#8b9d99;font-weight:600;background:#fcfdfd;}
+.lrank{display:inline-grid;place-items:center;width:32px;height:26px;border-radius:9px;background:var(--rc);color:#fff;font-size:15.5px;font-weight:800;line-height:1;}
+.lrow.below .lrank{background:#b9c8c4;}
+.lmark{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:24px;border-radius:999px;font-size:12.5px;font-weight:800;letter-spacing:.02em;white-space:nowrap;}
+.lmark.same{background:#dff2ea;color:#1b6c59;}
+.lmark.split{background:#c24e2e;color:#fff;box-shadow:0 3px 8px rgba(194,78,46,.25);}
+.lmark.below{background:#eef3f1;color:#8a9c98;}
+.ruler{position:relative;flex:0 0 114px;height:114px;border-radius:20px;background:#f8fbfa;border:1.5px solid #e1ece8;padding:9px 22px 0;}
+.ruler-caps{display:flex;justify-content:space-between;font-size:13.5px;font-weight:800;color:#6d837f;letter-spacing:.03em;height:18px;line-height:18px;}
+.ruler-caps b{color:#2a4a43;}
+.ruler-track{position:relative;height:12px;margin:35px 5% 0;border-radius:999px;background:linear-gradient(90deg,#c7d8d4 0%,#a7d5c5 48%,#54b596 100%);}
+.ruler-future{position:absolute;top:0;bottom:0;right:0;background:rgba(248,251,250,.84);border-radius:0 999px 999px 0;}
+.rstop{position:absolute;top:50%;transform:translate(-50%,-7px);display:flex;flex-direction:column;align-items:center;width:40px;}
+.rstop i{width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid #b9cac6;box-shadow:0 0 0 2px #f8fbfa;display:block;}
+.rstop span{margin-top:13px;font-size:14.5px;font-weight:800;color:#95a6a2;line-height:1;}
+.rstop.passed i{border-color:#2c8d74;background:#2c8d74;}
+.rstop.passed span{color:#3c6b60;}
+.rstop.here i{border-color:var(--rc);background:#fff;box-shadow:0 0 0 4px var(--rc),0 0 0 6px #fff;}
+.rstop.here span{color:var(--rc);font-size:16px;}
+.rpin{position:absolute;bottom:6px;width:0;height:0;pointer-events:none;}
+.rpin .stem{position:absolute;left:-1.5px;bottom:0;width:3px;height:15px;border-radius:2px;background:var(--rc);display:block;}
+.rpin .bubble{position:absolute;left:0;bottom:10px;transform:translateX(-50%);height:26px;padding:0 11px;border-radius:999px;background:var(--rc);color:#fff;font-size:14.5px;font-weight:800;display:flex;align-items:center;white-space:nowrap;box-shadow:0 5px 12px rgba(25,45,40,.20);}
+.rpin.first .bubble{transform:translateX(-6px);}
+.rpin.last .bubble{transform:translateX(calc(-100% + 6px));}
+.slogan{flex:0 0 84px;height:84px;border-radius:22px;background:linear-gradient(100deg,#e6f5ee 0%,#eff9f4 55%,#f7fbf8 100%);border:1.5px solid #cfe9dd;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 18px;}
+.slogan .quote-ico{font-size:23px;line-height:1;}
+.slogan b{font-size:27px;font-weight:800;color:#174f41;letter-spacing:.02em;white-space:nowrap;}
+.slogan small{font-size:15px;font-weight:700;color:#557770;margin-left:8px;white-space:nowrap;}
+
+/* ============ mode 3: numbers ============ */
+.num-card{position:absolute;left:0;top:0;width:1528px;height:752px;padding:24px;display:flex;gap:24px;}
+.num-left{flex:1;min-width:0;display:flex;flex-direction:column;padding:2px 4px 0 2px;}
+.num-right{flex:0 0 690px;background:linear-gradient(170deg,#f6faf8 0%,#f1f8f5 100%);border:1.5px solid #e0ece8;border-radius:24px;padding:18px 20px 14px;display:flex;flex-direction:column;}
+.num-head,.num-head2{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;height:62px;flex:0 0 auto;}
+.num-head2{height:58px;}
+.num-eyebrow{font-size:13.5px;font-weight:800;color:#2a7a68;letter-spacing:.1em;line-height:1.3;white-space:nowrap;}
+.num-head h2,.num-head2 h2{margin:3px 0 0;font-size:27px;line-height:1.2;font-weight:800;color:#1b3732;letter-spacing:.01em;white-space:nowrap;}
+.num-head2 h2{font-size:25px;}
+.seg-toggle{display:flex;gap:4px;padding:4px;border-radius:999px;background:#e9f1ee;border:1.5px solid #dfeae6;margin-top:6px;flex:0 0 auto;}
+.seg-toggle button{height:38px;padding:0 15px;border:0;border-radius:999px;background:transparent;font-size:15.5px;font-weight:800;color:#607873;cursor:pointer;white-space:nowrap;transition:background .2s ease,color .2s ease,box-shadow .2s ease;}
+.seg-toggle button.is-on{background:#1d6f5d;color:#fff;box-shadow:0 4px 10px rgba(23,98,79,.24);}
+.king-chart{margin-top:12px;display:flex;flex-direction:column;gap:9px;flex:0 0 auto;}
+.king-row{display:grid;grid-template-columns:150px 1fr 164px;align-items:center;column-gap:12px;height:58px;}
+.king-name{display:flex;align-items:center;gap:8px;min-width:0;}
+.king-dot{width:11px;height:11px;border-radius:50%;flex:0 0 auto;box-shadow:0 0 0 3px rgba(255,255,255,.9);}
+.king-name b{display:block;font-size:20px;font-weight:800;color:#213b36;line-height:1.2;white-space:nowrap;}
+.king-name small{display:block;font-size:12.5px;font-weight:600;color:#7a8f8b;line-height:1.3;margin-top:1px;white-space:nowrap;}
+.king-track{height:38px;border-radius:12px;background:#f0f5f3;overflow:hidden;position:relative;}
+.king-bar{height:100%;border-radius:12px;min-width:4px;transition:width .55s cubic-bezier(.2,.8,.2,1);position:relative;overflow:hidden;}
+.king-bar::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 55%);}
+.king-count{font-size:19.5px;font-weight:800;color:#1f3833;white-space:nowrap;line-height:1.22;}
+.king-count small{display:block;font-size:11.5px;font-weight:700;color:#7c908c;margin-top:1px;line-height:1.25;}
+.chart-note{min-height:42px;margin-top:9px;display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:700;color:#4f6b65;line-height:1.45;flex:0 0 auto;}
+.chart-note .cn-ico{flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:#e6f3ed;color:#1d6f5d;display:grid;place-items:center;font-size:13px;font-weight:900;}
+.num-callout{margin-top:7px;border-radius:18px;background:#edf7f2;border:1.5px solid #d4eade;padding:9px 15px 10px;flex:0 0 auto;}
+.num-callout b{display:flex;align-items:center;gap:7px;font-size:15.5px;font-weight:800;color:#1c5045;line-height:1.35;}
+.num-callout p{margin:2px 0 0;font-size:14.5px;font-weight:600;color:#46645d;line-height:1.48;}
+.virus-line{margin-top:9px;display:inline-flex;align-items:center;gap:7px;align-self:flex-start;height:32px;padding:0 14px 0 11px;border-radius:999px;background:#fff2ea;border:1.5px solid #f6d8c8;font-size:14.5px;font-weight:800;color:#9c4528;white-space:nowrap;flex:0 0 auto;}
+.virus-line .vl-ico{font-size:16px;line-height:1;}
+.num-source{font-size:12.5px;color:#7e918d;font-weight:600;line-height:1.4;margin-top:auto;padding-top:8px;}
+.schematic-pill{flex:0 0 auto;height:28px;padding:0 12px;border-radius:999px;background:#fff3df;border:1.5px solid #f2ddbd;font-size:13px;font-weight:800;color:#9b5a18;display:inline-flex;align-items:center;margin-top:6px;white-space:nowrap;}
+.mini-creatures{display:flex;gap:7px;margin-top:8px;flex:0 0 auto;}
+.mini-c{flex:1;height:42px;border-radius:14px;border:2px solid #e2ece8;background:#fff;display:flex;align-items:center;justify-content:center;gap:5px;font-size:16.5px;font-weight:800;color:#2c4741;cursor:pointer;white-space:nowrap;transition:transform .15s ease,border-color .15s ease,background .15s ease;}
+.mini-c svg{width:26px;height:26px;flex:0 0 auto;display:block;}
+.mini-c:hover{transform:translateY(-1px);}
+.mini-c.is-on{border-color:var(--cc);background:var(--cbg);box-shadow:0 5px 12px rgba(28,50,45,.10);}
+.ladder-chart{margin-top:11px;display:flex;flex-direction:column;gap:7px;flex:0 0 auto;}
+.lc-row{display:grid;grid-template-columns:40px 142px 1fr 142px;align-items:center;column-gap:8px;height:48px;}
+.lc-rank{width:32px;height:32px;border-radius:11px;display:grid;place-items:center;background:var(--rc);color:#fff;font-size:17px;font-weight:800;line-height:1;}
+.lc-taxon{font-size:17.5px;font-weight:800;color:#243f39;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.lc-track{height:22px;border-radius:999px;background:#eaf2ef;overflow:hidden;}
+.lc-bar{height:100%;border-radius:999px;min-width:14px;background:var(--rc);position:relative;overflow:hidden;transition:width .5s cubic-bezier(.2,.8,.2,1);}
+.lc-bar::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,0) 60%);}
+.lc-count{font-size:17px;font-weight:800;color:#213b36;text-align:right;white-space:nowrap;}
+.num-foot{margin-top:auto;padding-top:8px;font-size:13px;color:#6e837f;font-weight:600;line-height:1.55;border-top:1.5px dashed #d8e5e0;}
+.num-foot b{color:#315a50;font-weight:800;}
+
+/* ============ modal ============ */
+.modal{position:absolute;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;}
+.modal-backdrop{position:absolute;inset:0;background:rgba(16,38,34,.5);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);}
+.modal-box{position:relative;width:1130px;height:784px;max-height:800px;border-radius:30px;background:#fffdf8;box-shadow:0 30px 80px rgba(10,30,26,.35);display:flex;flex-direction:column;overflow:hidden;border:2px solid #fff;}
+.modal-head{flex:0 0 72px;display:flex;align-items:center;justify-content:space-between;padding:0 26px 0 32px;border-bottom:1.5px solid #e6efeb;background:#f7fbf9;}
+.modal-head h2{margin:0;font-size:28px;font-weight:800;color:#1a3630;letter-spacing:.02em;}
+.modal-close{width:46px;height:46px;border-radius:50%;border:1.5px solid #dce8e4;background:#fff;display:grid;place-items:center;cursor:pointer;color:#34534c;padding:0;}
+.modal-close:hover{background:#eef6f3;}
+.modal-close svg{width:22px;height:22px;display:block;}
+.modal-body{flex:1;overflow-y:auto;padding:20px 32px 28px;user-select:text;scrollbar-width:thin;}
+.modal-body::-webkit-scrollbar{width:10px;}
+.modal-body::-webkit-scrollbar-thumb{background:#cfdeda;border-radius:999px;}
+.modal-body h3{font-size:19.5px;font-weight:800;color:#1c5045;margin:18px 0 7px;padding-left:11px;border-left:5px solid #2c8d74;line-height:1.35;}
+.modal-body h3:first-child{margin-top:0;}
+.modal-body p{font-size:15.5px;line-height:1.72;color:#2f4a45;margin:5px 0;}
+.modal-body ul{margin:5px 0;padding-left:22px;}
+.modal-body li{font-size:15px;line-height:1.68;color:#2f4a45;margin:4px 0;}
+.modal-body b{color:#1b3f37;font-weight:800;}
+.src-url{font-size:12.5px;color:#6a8580;word-break:break-all;}
+.src-table{width:100%;border-collapse:separate;border-spacing:0;margin:8px 0 6px;border:1.5px solid #dfeae6;border-radius:16px;overflow:hidden;font-size:13.5px;table-layout:fixed;}
+.src-table th{background:#eef6f3;color:#25554a;font-weight:800;text-align:left;padding:7px 7px;font-size:13px;white-space:nowrap;}
+.src-table td{padding:6px 7px;border-top:1px solid #e8f0ed;color:#2d4742;line-height:1.4;vertical-align:top;}
+.src-table td:first-child{font-weight:800;}
+.src-table .sci{font-style:italic;color:#5f7a75;font-size:11px;font-weight:600;}
+.fine{font-size:13px;color:#6c817d;line-height:1.65;background:#f6f9f8;border-radius:12px;padding:8px 12px;}
+.modal-body p.fine{font-size:13px;line-height:1.65;}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;}
+}
+
+/* ================= 手機版：生物分類探索（≤900px） ================= */
+/* 桌機不顯示手機專用的七層按鈕列（JS 兩種尺寸都會建立，靠 CSS 隱藏） */
+.m-ring-list{display:none}
+@media (max-width:900px){
+  html,body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto}
+  body{background:#edf4f0}
+  #viewport{position:relative;inset:auto;overflow:visible;min-height:100dvh}
+  #stage{position:relative;left:auto;top:auto;width:100%;height:auto;min-height:100dvh;transform:none!important;overflow:visible;box-shadow:none;isolation:auto;user-select:auto;background:radial-gradient(120% 120% at 12% 8%,#fff9f0 0%,#eef8f2 52%,#e9f3f7 100%);display:flex;flex-direction:column;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+  .bg-blob,.bg-dots{display:none}
+
+  /* ---------- 標題列 ---------- */
+  .topbar{position:relative;left:auto;top:auto;width:100%;height:auto;display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:calc(12px + env(safe-area-inset-top,0px)) 62px 8px 14px;z-index:60}
+  .brand{position:static;left:auto;top:auto;gap:9px}
+  .brand-mark{width:38px;height:38px;border-radius:12px}
+  .brand-mark svg{width:24px;height:24px}
+  .brand .bt{font-size:20px}
+  .brand .bs{font-size:11px;margin-top:2px;letter-spacing:.04em;white-space:normal;line-height:1.35}
+  .tabs{position:static;left:auto;top:auto;transform:none;display:flex;gap:6px;z-index:auto;width:100%;overflow-x:auto;padding:1px 0;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{height:38px;padding:0 9px;font-size:12px;border-radius:12px;gap:4px;flex:0 0 auto;border-width:1.5px}
+  .tab svg{width:15px;height:15px}
+  .icon-btn{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:calc(10px + env(safe-area-inset-right,0px));width:44px;height:44px;border-radius:14px;z-index:120}
+  .icon-btn svg{width:20px;height:20px}
+  #ycd-lesson-donate-dock{position:absolute!important;top:calc(66px + env(safe-area-inset-top,0px))!important;right:calc(10px + env(safe-area-inset-right,0px))!important}
+  .author{position:static;left:auto;bottom:auto;align-self:flex-end;margin:14px 14px 0 auto;height:28px;padding:0 10px;font-size:11.5px;letter-spacing:.03em}
+  .source-btn{position:static;right:auto;bottom:auto;align-self:flex-end;margin:8px 14px 0 auto;height:30px;padding:0 10px 0 8px;gap:4px;font-size:11.5px}
+  .source-btn svg{width:14px;height:14px}
+
+  /* ---------- 三個模式共用 ---------- */
+  .view{position:relative;left:auto;top:auto;width:auto;height:auto;display:block}
+  #viewRings:not([hidden]){display:flex;flex-direction:column;gap:10px;padding:0 12px 14px}
+  #viewCompare:not([hidden]),#viewNumbers:not([hidden]){display:block;padding:0 12px 14px}
+  .card{border-radius:20px}
+
+  /* ---------- 模式一：七層分類 ---------- */
+  .rings-card{position:relative;left:auto;top:auto;width:auto;height:auto;padding:12px;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;gap:4px;flex:none}
+  .creature-bar{position:static;left:auto;right:auto;top:auto;height:auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:2px}
+  .cb-label,.cb-hint{display:none}
+  .creature-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;width:100%;flex:1 1 100%}
+  .c-btn{height:42px;min-width:0;padding:0 4px;border-radius:12px;font-size:13px;gap:4px;border-width:1.5px}
+  .c-btn svg{width:24px;height:24px}
+  .ring-wrap{position:relative;width:100%;height:0;overflow:hidden;flex:none}
+  .ring-stage{position:absolute;left:50%;top:0;width:922px;height:752px;transform:translateX(-50%) scale(var(--ring-s,.5));transform-origin:top center}
+  .ring-label{display:none}
+  .center-disc .cd-name,.center-disc .cd-sci{display:none}
+  .m-ring-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:4px}
+  .m-ring-item{display:flex;align-items:center;gap:6px;min-height:36px;padding:4px 8px 4px 5px;border-radius:11px;border:1.5px solid #e3ece8;background:#fff;font-size:13px;font-weight:800;color:#28423e;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .m-ring-item .m-rank{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:8px;background:var(--rc);color:#fff;font-size:11.5px;line-height:1}
+  .m-ring-item .m-name{min-width:0;line-height:1.25}
+  .m-ring-item.is-active{background:var(--rc);border-color:var(--rc);color:#fff;box-shadow:0 4px 10px rgba(25,45,40,.18)}
+  .m-ring-item.is-active .m-rank{background:rgba(255,255,255,.26)}
+
+  .info-card{position:static;left:auto;top:auto;width:auto;height:auto;padding:14px;border-radius:20px;overflow:visible}
+  .info-inner{height:auto;justify-content:flex-start;gap:10px}
+  .info-top{height:auto;flex-wrap:wrap;gap:4px 8px}
+  .step-pill{height:24px;padding:0 9px;font-size:12px}
+  .order-hint{font-size:11px;white-space:normal;line-height:1.4}
+  .taxon-head{margin-top:0;min-height:0;gap:10px}
+  .rank-tile{width:44px;height:44px;border-radius:13px;font-size:24px}
+  .taxon-name{font-size:24px;white-space:normal;line-height:1.2}
+  .taxon-latin{font-size:13px;white-space:normal;margin-top:2px}
+  .count-box{margin-top:0;padding:8px 10px;border-radius:14px;gap:2px}
+  .count-label{font-size:12px}
+  .count-line{gap:6px;flex-wrap:wrap}
+  .count-num{font-size:24px}
+  .count-num.long{font-size:21px}
+  .count-note{font-size:11.5px;padding:2px 7px}
+  .sec-title{font-size:13px;white-space:normal;line-height:1.4;gap:5px}
+  .sec-title .sec-sub{font-size:11.5px}
+  .features{margin-top:0}
+  .features ul{gap:4px;margin-top:4px}
+  .features li{font-size:13.5px;line-height:1.58;gap:6px}
+  .tick{width:17px;height:17px;margin-top:2px;font-size:10px}
+  .others{margin-top:0}
+  .other-chips{gap:5px;margin-top:4px}
+  .other-chip{height:30px;padding:0 9px 0 7px;gap:4px;font-size:12px;border-width:1.5px}
+  .other-chip .em{font-size:14px}
+  .solo-note{height:auto;min-height:0;padding:9px 11px;font-size:12.5px;margin-top:4px;border-radius:13px}
+  .extra{margin-top:0;height:auto;flex:none}
+  .five-k{height:auto;padding:8px 10px;gap:6px;border-radius:14px}
+  .fk-head{flex-wrap:wrap;gap:4px 6px}
+  .fk-title{font-size:12px;white-space:normal}
+  .virus-note{font-size:10.5px;padding:2px 7px}
+  .fk-chips{flex-wrap:wrap;gap:4px}
+  .fk-chip{flex:0 0 auto;height:24px;padding:0 8px;font-size:11px;border-radius:99px}
+  .binomial{height:auto;padding:8px 10px;gap:4px;border-radius:14px}
+  .bn-head{font-size:11.5px;gap:6px;white-space:normal;flex-wrap:wrap}
+  .bn-badge{font-size:10.5px;padding:2px 7px}
+  .bn-formula{font-size:13px;gap:5px;flex-wrap:wrap;white-space:normal}
+  .bn-formula strong{font-size:15px}
+  .bn-note{font-size:11px;white-space:normal;line-height:1.5}
+  .tip-box{height:auto;padding:10px 11px;gap:9px;border-radius:14px}
+  .tip-ico{width:32px;height:32px;font-size:16px;border-radius:11px}
+  .tip-box b{font-size:12.5px}
+  .tip-box span{font-size:11.5px}
+  .nav-row{gap:8px;margin-top:2px}
+  .btn{height:46px;font-size:14.5px;border-radius:14px;gap:6px}
+  .btn.ghost{flex:0 0 100px}
+
+  /* ---------- 模式二：親緣比較 ---------- */
+  .compare-card{position:static;left:auto;top:auto;width:auto;height:auto;padding:12px;display:flex;flex-direction:column;gap:12px;border-radius:20px}
+  .pick-panel{flex:none;height:auto;padding:12px;border-radius:18px;gap:0}
+  .pick-title{font-size:18px;white-space:normal}
+  .pick-hint{font-size:12px;margin-top:3px;line-height:1.55}
+  .pick-block{margin-top:8px;padding:8px;border-radius:15px}
+  .pick-block-head{height:26px;margin-bottom:5px;padding:0 1px}
+  .slot-tag{font-size:12px;padding:3px 9px}
+  .slot-now{font-size:12.5px;gap:3px}
+  .slot-now svg{width:20px;height:20px}
+  .pick-grid{gap:6px}
+  .pick-btn{height:46px;font-size:14px;gap:4px;padding:0 6px;border-radius:13px}
+  .pick-btn svg{width:26px;height:26px}
+  .pick-btn em{font-size:9px;right:4px;top:2px;padding:1px 4px}
+  .swap-line{margin-top:6px}
+  .swap-btn{height:30px;font-size:12.5px;padding:0 12px}
+  .pick-rule{font-size:12px;padding:7px 9px;margin-top:8px;line-height:1.55}
+  .preset-box{margin-top:8px;padding-top:7px}
+  .preset-title{font-size:11.5px;margin-bottom:4px}
+  .preset-btn{height:34px;font-size:13px;padding:0 9px;margin-top:4px}
+  .preset-btn small{font-size:10.5px;margin-left:6px}
+  .compare-result{height:auto;padding:0;gap:10px}
+  .cmp-top{height:auto;flex:0 0 auto;flex-direction:column;gap:8px}
+  .cmp-duo{flex:none;width:auto;padding:8px 10px;border-radius:16px;gap:6px}
+  .duo-item{gap:5px}
+  .duo-item svg{width:34px;height:34px}
+  .duo-item b{font-size:15px}
+  .duo-item small{font-size:9.5px}
+  .vs-badge{width:28px;height:28px;font-size:10px}
+  .cmp-verdict{padding:9px 11px;border-radius:16px;gap:2px}
+  .verdict-small{font-size:11.5px;white-space:normal;overflow:visible;line-height:1.5}
+  .verdict-big{font-size:19px;white-space:normal;line-height:1.3}
+  .verdict-big em{font-size:22px}
+  .verdict-sub{font-size:11.5px;white-space:normal;overflow:visible;line-height:1.55}
+  .ladder{border-radius:14px}
+  .ladder-head,.lrow{grid-template-columns:44px minmax(0,1fr) 52px minmax(0,1fr);column-gap:4px;padding:0 8px}
+  .ladder-head{height:26px;font-size:10.5px}
+  .lrow{height:38px;font-size:12px}
+  .lrank{width:24px;height:22px;font-size:11px;border-radius:7px}
+  .lrow .tx{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lmark{height:20px;font-size:9.5px;padding:0 4px;gap:2px;white-space:nowrap}
+  .ruler{flex:none;height:auto;min-height:104px;padding:8px 12px 10px;border-radius:14px}
+  .ruler-caps{font-size:11px}
+  .ruler-track{margin:36px 5% 0;height:10px}
+  .rstop{width:28px}
+  .rstop span{font-size:11px;margin-top:10px}
+  .rstop.here span{font-size:12px}
+  .rpin .stem{height:12px}
+  .rpin .bubble{height:22px;padding:0 8px;font-size:10.5px}
+  .slogan{flex:none;height:auto;min-height:0;padding:10px 12px;gap:6px 8px;border-radius:16px;flex-wrap:wrap;justify-content:center}
+  .slogan .quote-ico{font-size:18px}
+  .slogan b{font-size:16px;white-space:normal;text-align:center;line-height:1.45}
+  .slogan small{font-size:11.5px;white-space:normal;text-align:center;margin-left:0;line-height:1.5}
+
+  /* ---------- 模式三：種類數量 ---------- */
+  .num-card{position:static;left:auto;top:auto;width:auto;height:auto;padding:12px;display:flex;flex-direction:column;gap:14px;border-radius:20px}
+  .num-left{flex:none;padding:0}
+  .num-right{flex:none;padding:12px;border-radius:18px}
+  .num-head,.num-head2{height:auto;flex:0 0 auto;flex-wrap:wrap;gap:6px;align-items:flex-start}
+  .num-eyebrow{font-size:11.5px}
+  .num-head h2,.num-head2 h2{font-size:18px;white-space:normal;line-height:1.3;margin-top:2px}
+  .seg-toggle{padding:3px;gap:2px;margin-top:4px;border-radius:999px}
+  .seg-toggle button{height:30px;padding:0 10px;font-size:11.5px}
+  .king-chart{margin-top:10px;gap:10px}
+  .king-row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name count" "track track";column-gap:8px;row-gap:4px;height:auto;align-items:center}
+  .king-name{grid-area:name;gap:6px;min-width:0}
+  .king-dot{width:9px;height:9px}
+  .king-name b{font-size:14.5px}
+  .king-name small{font-size:10.5px;white-space:normal;line-height:1.4}
+  .king-track{grid-area:track;height:22px;border-radius:8px}
+  .king-bar{border-radius:8px}
+  .king-count{grid-area:count;text-align:right;font-size:14px;white-space:nowrap}
+  .king-count small{display:block;font-size:10px;margin-top:1px}
+  .chart-note{min-height:0;margin-top:8px;font-size:12px;line-height:1.6;align-items:flex-start}
+  .chart-note .cn-ico{width:20px;height:20px;font-size:11px}
+  .num-callout{margin-top:6px;padding:8px 10px;border-radius:13px}
+  .num-callout b{font-size:12.5px}
+  .num-callout p{font-size:11.5px;line-height:1.65;margin-top:3px}
+  .virus-line{margin-top:8px;height:auto;min-height:28px;padding:4px 10px 4px 8px;font-size:11.5px;white-space:normal;line-height:1.5;align-items:flex-start}
+  .num-source{font-size:10.5px;line-height:1.6;margin-top:10px}
+  .schematic-pill{height:24px;padding:0 8px;font-size:10.5px;margin-top:2px}
+  .mini-creatures{gap:5px;margin-top:8px}
+  .mini-c{height:38px;font-size:12px;gap:4px;padding:0 2px;border-radius:12px;border-width:1.5px}
+  .mini-c svg{width:22px;height:22px}
+  .ladder-chart{margin-top:8px;gap:5px}
+  .lc-row{grid-template-columns:26px 76px minmax(0,1fr) 76px;column-gap:4px;height:42px}
+  .lc-rank{width:24px;height:24px;border-radius:8px;font-size:12px}
+  .lc-taxon{font-size:11.5px}
+  .lc-track{height:16px}
+  .lc-count{font-size:11px;text-align:right;white-space:nowrap}
+  .num-foot{font-size:11.5px;line-height:1.65;margin-top:10px;padding-top:8px}
+  .num-foot br{display:none}
+
+  /* ---------- 資料依據彈窗 ---------- */
+  .modal{position:fixed;inset:0;z-index:1000;padding:12px}
+  .modal-box{width:100%;max-width:720px;height:auto;max-height:calc(100dvh - 24px);border-radius:20px;border-width:1.5px}
+  .modal-head{flex:0 0 54px;padding:0 12px 0 16px}
+  .modal-head h2{font-size:18px}
+  .modal-close{width:38px;height:38px}
+  .modal-body{padding:14px 14px 20px;overflow-y:auto;overflow-x:auto}
+  .modal-body h3{font-size:15.5px;margin:14px 0 6px;padding-left:9px;border-left-width:4px;line-height:1.4}
+  .modal-body p{font-size:13px;line-height:1.72}
+  .modal-body ul{padding-left:18px}
+  .modal-body li{font-size:12.5px;line-height:1.7}
+  .src-table{min-width:760px;font-size:11px}
+  .src-table th{font-size:11px}
+  .src-url{font-size:11px}
+  .fine,.modal-body p.fine{font-size:11.5px;line-height:1.65}
+}
+
+</style>
+<style id="ycd-lesson-donate-style">
+/* 昱成自然｜教學 HTML 小額贊助圖示按鈕、是／否詢問與既定贊助彈窗
+   彈窗沿用 D:\DHS_workspace\shared\donate-button 的紙質配色、標題與五個綠界連結。 */
+.ycd-lesson-donate-dock {
+  position: fixed;
+  top: calc(64px + env(safe-area-inset-top));
+  right: calc(10px + env(safe-area-inset-right));
+  z-index: 2147483000;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  pointer-events: none;
+}
+.ycd-lesson-donate-dock > * { pointer-events: auto; }
+
+.ycd-donate-button.ycd-donate-icon {
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  border: 1.5px solid var(--line, #1d2832);
+  border-radius: 12px;
+  background: var(--paper, #fffaf0);
+  color: var(--ink, #19232d);
+  box-shadow: 3px 3px 0 var(--shadow, rgba(11, 22, 32, 0.18));
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+.ycd-donate-button.ycd-donate-icon:hover { background: var(--paper-2, #f4ead8); }
+.ycd-donate-button.ycd-donate-icon:active {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 var(--shadow, rgba(11, 22, 32, 0.18));
+}
+.ycd-donate-button.ycd-donate-icon svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ycd-donate-button.ycd-donate-icon:focus-visible,
+.ycd-donate-dialog button:focus-visible,
+.ycd-donate-dialog a:focus-visible,
+.ycd-donate-confirm button:focus-visible {
+  outline: 3px solid #1b7fd6;
+  outline-offset: 3px;
+}
+
+.ycd-donate-dialog,
+.ycd-donate-confirm {
+  box-sizing: border-box;
+  margin: auto;
+  border: 1.5px solid var(--line, #1d2832);
+  border-radius: 18px;
+  background: var(--paper, #fffaf0);
+  color: var(--ink, #19232d);
+  box-shadow: 8px 8px 0 rgba(11, 22, 32, 0.28);
+  overflow: auto;
+  font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", "Heiti TC", sans-serif;
+  color-scheme: light;
+}
+.ycd-donate-dialog *,
+.ycd-donate-confirm * { box-sizing: border-box; }
+.ycd-donate-dialog::backdrop,
+.ycd-donate-confirm::backdrop { background: rgba(7, 14, 22, 0.58); }
+
+.ycd-donate-dialog {
+  width: min(470px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 22px 24px 20px;
+}
+.ycd-donate-dialog-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+.ycd-donate-kicker {
+  margin: 0;
+  color: var(--ink-muted, #69737a);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+.ycd-donate-close {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1.5px solid var(--line, #1d2832);
+  border-radius: 10px;
+  background: var(--paper, #fffaf0);
+  color: var(--ink, #19232d);
+  box-shadow: 2px 2px 0 var(--shadow, rgba(11, 22, 32, 0.18));
+  cursor: pointer;
+}
+.ycd-donate-close:hover { background: var(--paper-2, #f4ead8); }
+.ycd-donate-close svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ycd-donate-dialog h2 {
+  margin: 0 0 14px;
+  padding: 0;
+  color: var(--ink, #19232d);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+}
+.ycd-donate-amounts {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin: 4px 0 14px;
+}
+.ycd-donate-amount {
+  min-height: 44px;
+  padding: 6px 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--line, #1d2832);
+  border-radius: 11px;
+  background: #fffdf8;
+  color: var(--ink, #19232d);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 var(--shadow, rgba(11, 22, 32, 0.18));
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+.ycd-donate-amount:hover { background: var(--paper-2, #f4ead8); }
+.ycd-donate-amount:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--shadow, rgba(11, 22, 32, 0.18));
+}
+
+.ycd-donate-confirm {
+  width: min(320px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 22px 24px 20px;
+  text-align: center;
+}
+.ycd-donate-confirm-title {
+  margin: 0 0 18px;
+  padding: 0;
+  color: var(--ink, #19232d);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+.ycd-donate-confirm-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.ycd-donate-confirm-actions button {
+  min-width: 92px;
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 1.5px solid var(--line, #1d2832);
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 2px 2px 0 var(--shadow, rgba(11, 22, 32, 0.18));
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+.ycd-donate-no {
+  background: #fffdf8;
+  color: var(--ink, #19232d);
+}
+.ycd-donate-no:hover { background: var(--paper-2, #f4ead8); }
+.ycd-donate-yes {
+  background: var(--ink, #19232d);
+  color: var(--paper, #fffaf0);
+}
+.ycd-donate-yes:hover { background: #2b3947; }
+.ycd-donate-confirm-actions button:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--shadow, rgba(11, 22, 32, 0.18));
+}
+
+@media (max-width: 520px) {
+  .ycd-donate-dialog {
+    width: min(470px, calc(100vw - 24px));
+    padding: 18px 18px 16px;
+  }
+  .ycd-donate-dialog h2 { font-size: 20px; }
+  .ycd-donate-amounts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ycd-donate-confirm {
+    width: min(300px, calc(100vw - 24px));
+    padding: 18px 18px 16px;
+  }
+  .ycd-donate-confirm-title { font-size: 18px; }
+}
+
+/* 元件固定使用 canonical 紙張色票，不受各頁 --ink / --paper 變數影響 */
+.ycd-lesson-donate-dock,.ycd-donate-dialog,.ycd-donate-confirm{--ink:#19232d;--paper:#fffaf0;--paper-2:#f4ead8;--line:#1d2832;--ink-muted:#69737a;--shadow:rgba(11,22,32,.18);}
+
+</style>
+</head>
+<body>
+<div id="viewport">
+ <div id="stage">
+  <div class="bg-blob b1"></div><div class="bg-blob b2"></div><div class="bg-blob b3"></div><div class="bg-dots"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="12" stroke="currentColor" stroke-width="2.5"/><circle cx="16" cy="16" r="7" stroke="currentColor" stroke-width="2.5"/><circle cx="16" cy="16" r="2.4" fill="currentColor"/></svg>
+      </div>
+      <div>
+        <div class="bt">生物分類探索</div>
+        <div class="bs">界 · 門 · 綱 · 目 · 科 · 屬 · 種｜國中自然</div>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="學習模式">
+      <button type="button" class="tab is-active" role="tab" aria-selected="true" data-mode="rings">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9.2" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg>
+        七層分類
+      </button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-mode="compare">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="8.5" cy="12" r="5.2" stroke="currentColor" stroke-width="2.2"/><circle cx="15.5" cy="12" r="5.2" stroke="currentColor" stroke-width="2.2"/><path d="M12 7.2v9.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        親緣比較
+      </button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-mode="numbers">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19.5h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="5" y="5" width="4" height="11" rx="1.4" fill="currentColor"/><rect x="11" y="9.5" width="4" height="6.5" rx="1.4" fill="currentColor"/><rect x="17" y="13" width="4" height="3" rx="1.2" fill="currentColor"/></svg>
+        種類數量
+      </button>
+    </nav>
+  </header>
+
+  <button id="fsBtn" class="icon-btn" type="button" aria-label="進入全螢幕" title="全螢幕">
+    <svg class="ic-expand" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 9V4.5H9M15 4.5H19.5V9M19.5 15V19.5H15M9 19.5H4.5V15" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <svg class="ic-compress" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 4.5V9H4.5M19.5 9H15V4.5M15 19.5V15H19.5M4.5 15H9V19.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+
+  <main id="viewRings" class="view" aria-label="七層分類">
+    <section class="rings-card card">
+      <div class="creature-bar">
+        <span class="cb-label">主角生物</span>
+        <div id="creatureTabs" class="creature-tabs"></div>
+        <span class="cb-hint">點圈圈可跳層</span>
+      </div>
+      <div class="ring-wrap"><div id="ringStage" class="ring-stage"></div></div>
+      <div id="mRingList" class="m-ring-list" aria-label="七層分類階層"></div>
+    </section>
+    <aside id="infoCard" class="info-card card" aria-live="polite"></aside>
+  </main>
+
+  <main id="viewCompare" class="view" aria-label="親緣比較" hidden></main>
+  <main id="viewNumbers" class="view" aria-label="種類數量" hidden></main>
+
+  <div class="author">作者：昱成自然</div>
+  <button id="sourceBtn" type="button" class="source-btn" aria-label="打開資料依據與說明">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9.2" stroke="currentColor" stroke-width="2.2"/><path d="M12 10.6v5.4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.4" fill="currentColor"/></svg>
+    資料依據
+  </button>
+
+  <div id="modal" class="modal" hidden>
+    <div class="modal-backdrop" data-close="1"></div>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <h2 id="modalTitle">資料依據與說明</h2>
+        <button type="button" class="modal-close" data-close="1" aria-label="關閉資料依據">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+ </div>
+</div>
+<script>
+
+/* ============ 1. 資料 ============ */
+var ICONS = {
+cat: '<svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="109" rx="35" ry="7" fill="#e8b98f" opacity=".42"/><path d="M28 46 L24 15 L49 30 Z" fill="#E08A45"/><path d="M92 46 L96 15 L71 30 Z" fill="#E08A45"/><path d="M32 40 L30 24 L44 33 Z" fill="#FFC9B0"/><path d="M88 40 L90 24 L76 33 Z" fill="#FFC9B0"/><ellipse cx="60" cy="63" rx="38" ry="33" fill="#F2A45C"/><path d="M60 34 v9 M51 35 l3 8 M69 35 l-3 8" stroke="#C96A25" stroke-width="4" stroke-linecap="round" fill="none"/><ellipse cx="60" cy="79" rx="20" ry="13" fill="#FFF1DF"/><ellipse cx="46" cy="61" rx="5.5" ry="7" fill="#2B3A36"/><ellipse cx="74" cy="61" rx="5.5" ry="7" fill="#2B3A36"/><circle cx="47.8" cy="58.2" r="2" fill="#fff"/><circle cx="75.8" cy="58.2" r="2" fill="#fff"/><path d="M56 73 h8 l-4 5 z" fill="#E27A7A"/><path d="M60 78 q-5 6 -10 2 M60 78 q5 6 10 2" stroke="#8A5A3B" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M32 73 L14 70 M32 79 L15 82 M88 73 L106 70 M88 79 L105 82" stroke="#8A5A3B" stroke-width="2" stroke-linecap="round"/></svg>',
+dog: '<svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="109" rx="34" ry="7" fill="#c9a27a" opacity=".38"/><path d="M34 36 C13 34 11 71 24 85 C33 91 41 81 38 66 Z" fill="#9A6337"/><path d="M86 36 C107 34 109 71 96 85 C87 91 79 81 82 66 Z" fill="#9A6337"/><ellipse cx="60" cy="60" rx="34" ry="34" fill="#D99A58"/><path d="M42 32 C52 24 68 24 78 32 C70 41 50 41 42 32 Z" fill="#F4D2A6" opacity=".82"/><circle cx="46" cy="56" r="5.5" fill="#2B3A36"/><circle cx="74" cy="56" r="5.5" fill="#2B3A36"/><circle cx="47.8" cy="54" r="1.8" fill="#fff"/><circle cx="75.8" cy="54" r="1.8" fill="#fff"/><ellipse cx="60" cy="76" rx="21" ry="15" fill="#FBEFD9"/><ellipse cx="60" cy="69" rx="8" ry="6" fill="#3A2E2A"/><path d="M60 75 v6 M60 81 q-7 7 -13 1 M60 81 q7 7 13 1" stroke="#5A4030" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M56 87 q4 11 8 0 z" fill="#F08A8A"/></svg>',
+corn: '<svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="110" rx="31" ry="6" fill="#bfd9a8" opacity=".5"/><path d="M46 97 C25 87 19 62 25 33 C40 52 46 73 55 93 Z" fill="#5FAE5B"/><path d="M74 97 C95 87 101 62 95 33 C80 52 74 73 65 93 Z" fill="#4F9F55"/><ellipse cx="60" cy="58" rx="22" ry="42" fill="#F6C744" stroke="#D99B1C" stroke-width="2"/><path d="M48 22 C44 48 44 76 48 96 M54 17 C52 44 52 78 54 100 M60 16 V100 M66 17 C68 44 68 78 66 100 M72 22 C76 48 76 76 72 96" stroke="#E0A526" stroke-width="2" fill="none"/><path d="M41 31 Q60 36 79 31 M40 42 Q60 47 80 42 M39 53 Q60 58 81 53 M40 64 Q60 69 80 64 M41 75 Q60 80 79 75 M43 86 Q60 91 77 86" stroke="#E0A526" stroke-width="2" fill="none"/><path d="M42 98 C50 80 54 62 52 40 C62 58 64 80 60 101 Z" fill="#7CC46E"/><path d="M78 98 C70 80 66 62 68 40 C58 58 56 80 60 101 Z" fill="#68B561"/><path d="M58 17 q2 -8 8 -10 M63 17 q4 -7 10 -7" stroke="#C98F3B" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>',
+mushroom: '<svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="108" rx="32" ry="6" fill="#b9d6b0" opacity=".45"/><path d="M47 66 C46 82 44 96 48 104 C54 109 66 109 72 104 C76 96 74 82 73 66 Z" fill="#F3E6CE"/><path d="M52 85 C56 90 64 90 68 85" stroke="#DCC8A8" stroke-width="2" fill="none" opacity=".8"/><path d="M18 66 C18 40 36 24 60 24 C84 24 102 40 102 66 C88 74 32 74 18 66 Z" fill="#B9774E"/><path d="M27 53 C33 42 44 35 55 33" stroke="#E0A57F" stroke-width="5" fill="none" stroke-linecap="round" opacity=".55"/><path d="M22 66 C38 72 82 72 98 66 C88 78 32 78 22 66 Z" fill="#E9D3B4"/><ellipse cx="42" cy="43" rx="8" ry="6" fill="#F6E3C8" opacity=".86"/><ellipse cx="70" cy="35" rx="6" ry="4.5" fill="#F6E3C8" opacity=".82"/><ellipse cx="84" cy="52" rx="5" ry="4" fill="#F6E3C8" opacity=".78"/><path d="M30 106 q-2 -8 -8 -10 M90 106 q2 -8 8 -10" stroke="#6EA766" stroke-width="3" fill="none" stroke-linecap="round"/></svg>'
+};
+
+var RANKS = [
+ {short:'界', latin:'Kingdom', color:'#B55E14', bg:'#FFF1DF'},
+ {short:'門', latin:'Phylum',  color:'#BE4A2B', bg:'#FFEDE6'},
+ {short:'綱', latin:'Class',   color:'#B53762', bg:'#FFEAF1'},
+ {short:'目', latin:'Order',   color:'#8442AB', bg:'#F4EBFB'},
+ {short:'科', latin:'Family',  color:'#445CBC', bg:'#ECF0FF'},
+ {short:'屬', latin:'Genus',   color:'#1D76A8', bg:'#E8F5FC'},
+ {short:'種', latin:'Species', color:'#147A63', bg:'#E6F7F1'}
+];
+
+var TAXA = {
+ /* ---- 動物 ---- */
+ '動物界': {latin:'Animalia', features:['多細胞生物，細胞沒有細胞壁','大多能自由移動','主動攝食，靠消化吸收養分'], countLabel:'約 150 萬種', countNote:'已命名的種類', num:1500000,
+   others:[['🪼','水母'],['🪱','蚯蚓'],['🦀','螃蟹'],['🦋','蝴蝶']]},
+ '脊索動物門': {latin:'Chordata', features:['有脊索（脊椎動物有脊柱）','背部有一條神經管','咽部有鰓裂，尾部延伸在肛門後'], countLabel:'約 6.5 萬種', countNote:'已命名的種類', num:65000,
+   others:[['🐟','吳郭魚'],['🐸','青蛙'],['🐢','綠蠵龜'],['🐦','麻雀']]},
+ '哺乳綱': {latin:'Mammalia', features:['用肺呼吸，是恆溫動物','體表有毛，母體有乳腺哺育幼獸','多為胎生（鴨嘴獸等少數卵生）'], countLabel:'約 6,800 種', countNote:'已命名的種類', num:6800,
+   others:[['🐻','臺灣黑熊'],['🐋','鯨魚'],['🦇','蝙蝠'],['🦘','袋鼠']]},
+ '食肉目': {latin:'Carnivora', features:['犬齒與裂齒發達，適合撕咬肉類','大多肉食，也有雜食（如熊、浣熊）','嗅覺、聽覺敏銳，行動敏捷'], countLabel:'約 290 種', countNote:'已命名的現生物種', num:290,
+   others:[['🐻','臺灣黑熊'],['🦝','浣熊'],['🦭','海豹'],['🦊','狐狸']]},
+ '貓科': {latin:'Felidae', features:['頭圓、吻短，兩眼朝前，立體視覺好','舌頭表面有倒刺，可舔理毛髮','多數能伸縮爪子，是純肉食動物'], countLabel:'約 40 種', countNote:'已命名的現生物種', num:41,
+   others:[['🦁','獅子'],['🐯','老虎'],['🐆','石虎'],['🐈','美洲獅']]},
+ '貓屬': {latin:'Felis', features:['體型較小，耳朵尖立','瞳孔遇光會收縮成直裂狀','多為夜行性，善於跳躍與伏擊'], countLabel:'約 7 種', countNote:'已命名的現生物種', num:7,
+   others:[['🐈','非洲野貓'],['🐱','沙貓'],['🐈','叢林貓'],['🐈','黑足貓']]},
+ '家貓': {latin:'Felis catus', features:['就是我們熟悉的家貓','學名 Felis catus：屬名 Felis、種小名 catus','由非洲野貓馴化而來，是人類常見的伴侶動物'], countLabel:'1 種', countNote:'就是家貓本身', num:1, others:null},
+ '犬科': {latin:'Canidae', features:['吻部較長，嗅覺非常靈敏','四肢修長，善於長距離奔跑','常有社會行為，多為雜食'], countLabel:'約 37 種', countNote:'已命名的現生物種', num:37,
+   others:[['🐺','灰狼'],['🦊','赤狐'],['🐺','郊狼'],['🐕','豺']]},
+ '犬屬': {latin:'Canis', features:['體型中大型，四肢強健','嗅覺發達，善於群體狩獵','包含狼、郊狼、胡狼與家犬'], countLabel:'約 7 種', countNote:'已命名的現生物種', num:7,
+   others:[['🐺','灰狼'],['🐺','郊狼'],['🐕','金豺'],['🐺','衣索比亞狼']]},
+ '家犬': {latin:'Canis familiaris', features:['就是我們熟悉的家犬','學名 Canis familiaris：屬名 Canis、種小名 familiaris','由灰狼馴化而來，是人類最早馴養的動物之一'], countLabel:'1 種', countNote:'就是家犬本身', num:1, others:null},
+ /* ---- 植物 ---- */
+ '植物界': {latin:'Plantae', features:['多細胞生物，細胞有細胞壁與葉綠體','大多行光合作用，自己製造養分','大多固著生長，不能自由移動'], countLabel:'約 40 萬種', countNote:'已命名的種類', num:400000,
+   others:[['🌾','水稻'],['🌲','臺灣杉'],['🌿','鐵線蕨'],['🌱','土馬騌']]},
+ '維管束植物門': {latin:'Tracheophyta', features:['體內有維管束（木質部、韌皮部）','能運送水和養分，植株可長得較高大','包括蕨類與種子植物（裸子、被子植物）'], countLabel:'約 38 萬種', countNote:'已命名的種類', num:380000,
+   others:[['🌾','水稻'],['🌲','臺灣杉'],['🌿','鐵線蕨'],['🌻','向日葵']]},
+ '單子葉植物綱': {latin:'Liliopsida', features:['種子的胚只有一片子葉','葉脈多為平行脈；花部常為 3 的倍數','多為草本，根多為鬚根'], countLabel:'約 7 萬種', countNote:'已命名的種類', num:70000,
+   others:[['🌾','水稻'],['🌾','小麥'],['🌾','甘蔗'],['🌸','蝴蝶蘭']]},
+ '禾本目': {latin:'Poales', features:['多為草本，莖常有明顯的節','葉細長，基部有葉鞘包住莖','花小而不顯眼，常聚成穗狀花序'], countLabel:'約 2.4 萬種', countNote:'已命名的種類', num:24000,
+   others:[['🌾','水稻'],['🌾','小麥'],['🎋','甘蔗'],['🌿','香附子']]},
+ '禾本科': {latin:'Poaceae', features:['莖中空、有節，葉片狹長有平行脈','花小而不明顯，靠風力傳粉','果實為穎果，如稻、麥、玉米'], countLabel:'約 1.2 萬種', countNote:'已命名的種類', num:12000,
+   others:[['🌾','水稻'],['🌾','小麥'],['🎋','甘蔗'],['🎋','孟宗竹']]},
+ '玉米屬': {latin:'Zea', features:['植株高大，莖粗壯有節','雄花序在頂端，雌花序在葉腋','包含栽培玉米與野生的類玉米'], countLabel:'約 5 種', countNote:'已命名的種類', num:5,
+   others:[['🌾','二倍體類玉米'],['🌾','多年生類玉米'],['🌾','尼加拉瓜類玉米'],['🌾','Zea luxurians']]},
+ '玉米': {latin:'Zea mays', features:['就是我們熟悉的玉米（玉蜀黍）','學名 Zea mays：屬名 Zea、種小名 mays','重要糧食作物，雌穗上的籽粒是我們吃的部分'], countLabel:'1 種', countNote:'就是玉米本身', num:1, others:null},
+ /* ---- 菌物 ---- */
+ '菌物界': {latin:'Fungi', features:['細胞有細胞壁（含幾丁質），沒有葉綠體','多為多細胞絲狀體，也有單細胞（如酵母菌）','不能行光合作用，靠吸收外界養分'], countLabel:'約 15 萬種', countNote:'已命名的種類', num:150000,
+   others:[['🍄','香菇'],['🧫','酵母菌'],['🧫','黴菌'],['🍄','靈芝']]},
+ '擔子菌門': {latin:'Basidiomycota', features:['有性生殖產生擔孢子，長在擔子上','多數有大型子實體（菇類），孢子隨風散播','包括香菇、木耳、靈芝與洋菇'], countLabel:'約 3 萬種', countNote:'已命名的種類', num:31500,
+   others:[['🍄','香菇'],['🍄','木耳'],['🍄','靈芝'],['🍄','巴西蘑菇']]},
+ '擔子菌綱': {latin:'Agaricomycetes', features:['多數會形成肉眼可見的菇類子實體','菌絲有隔板，細胞常具兩個細胞核','包括傘菌、木耳與靈芝'], countLabel:'約 2–3 萬種', countNote:'已命名估計', num:25000,
+   others:[['🍄','香菇'],['🍄','木耳'],['🍄','靈芝'],['🍄','巴西蘑菇']]},
+ '傘菌目': {latin:'Agaricales', features:['子實體多為傘狀：有菌蓋、菌褶和菌柄','菌褶上產生擔孢子，隨風散播','包括洋菇、香菇、金針菇與杏鮑菇'], countLabel:'約 2.5 萬種', countNote:'已命名的種類', num:25000,
+   others:[['🍄','香菇'],['🍄','金針菇'],['🍄','杏鮑菇'],['🍄','巴西蘑菇']]},
+ '蘑菇科': {latin:'Agaricaceae', features:['菌蓋下方有菌褶，多為肉質菇類','多數有菌環（菌柄上的環狀構造）','包含洋菇、巴西蘑菇、毛頭鬼傘等'], countLabel:'約 2,300 種', countNote:'已命名的種類', num:2300,
+   others:[['🍄','四孢蘑菇'],['🍄','巴西蘑菇'],['🍄','毛頭鬼傘'],['🍄','高大環柄菇']]},
+ '蘑菇屬': {latin:'Agaricus', features:['菌褶成熟後會變成深褐色至黑褐色','多為腐生，生長在草地、落葉或堆肥上','有些可食（洋菇、巴西蘑菇），有些有毒'], countLabel:'約 400 種', countNote:'已命名的種類', num:400,
+   others:[['🍄','四孢蘑菇'],['🍄','巴西蘑菇'],['🍄','黃斑蘑菇'],['🍄','褐鱗蘑菇']]},
+ '洋菇': {latin:'Agaricus bisporus', features:['就是我們常吃的洋菇（蘑菇）','學名 Agaricus bisporus：屬名 Agaricus、種小名 bisporus','菌蓋褐色或白色，菌褶成熟後呈深褐色'], countLabel:'1 種', countNote:'就是洋菇本身', num:1, others:null}
+};
+
+var CREATURES = {
+ cat: {id:'cat', label:'貓', name:'家貓', sci:'Felis catus', icon:'cat', color:'#D9772B', bg:'#FFF1E3', glow:'rgba(224,138,69,.30)', genus:'Felis', epithet:'catus',
+   levels:['動物界','脊索動物門','哺乳綱','食肉目','貓科','貓屬','家貓']},
+ dog: {id:'dog', label:'狗', name:'家犬', sci:'Canis familiaris', icon:'dog', color:'#3D7FBF', bg:'#E9F3FD', glow:'rgba(61,127,191,.24)', genus:'Canis', epithet:'familiaris',
+   levels:['動物界','脊索動物門','哺乳綱','食肉目','犬科','犬屬','家犬']},
+ corn: {id:'corn', label:'玉米', name:'玉米', sci:'Zea mays', icon:'corn', color:'#2F8F5B', bg:'#E8F7ED', glow:'rgba(47,143,91,.24)', genus:'Zea', epithet:'mays',
+   levels:['植物界','維管束植物門','單子葉植物綱','禾本目','禾本科','玉米屬','玉米']},
+ mushroom: {id:'mushroom', label:'蘑菇', name:'洋菇', sci:'Agaricus bisporus', icon:'mushroom', color:'#8E5A9E', bg:'#F5ECF8', glow:'rgba(142,90,158,.24)', genus:'Agaricus', epithet:'bisporus',
+   levels:['菌物界','擔子菌門','擔子菌綱','傘菌目','蘑菇科','蘑菇屬','洋菇']}
+};
+var CREATURE_IDS = ['cat','dog','corn','mushroom'];
+
+var KINGDOMS = [
+ {name:'動物界', latin:'Animalia', value:150, schematic:100, countLabel:'約 150 萬種', countSub:'已命名（約占 3/4）', color:'#BE4A2B', examples:'貓、狗、蝴蝶、鯨魚'},
+ {name:'植物界', latin:'Plantae', value:40, schematic:32, countLabel:'約 40 萬種', countSub:'已命名', color:'#2E8B57', examples:'玉米、水稻、臺灣杉'},
+ {name:'菌物界', latin:'Fungi', value:15, schematic:14, countLabel:'約 15 萬種', countSub:'已命名（估計更多）', color:'#9A6A2F', examples:'洋菇、香菇、酵母菌'},
+ {name:'原生生物界', latin:'Protista', value:7.5, schematic:8, countLabel:'約略 5–10 萬種', countSub:'已命名（估計差異大）', color:'#2388A3', examples:'變形蟲、草履蟲、衣藻'},
+ {name:'原核生物界', latin:'Monera', value:2, schematic:4, countLabel:'約略 2 萬種', countSub:'已命名（估計差異大）', color:'#6F64A8', examples:'大腸桿菌、藍綠菌'}
+];
+
+/* ============ 2. 狀態與工具 ============ */
+var state = { mode:'rings', cur:'cat', step:0, cmpA:'cat', cmpB:'dog', scale:'schematic' };
+var stage = document.getElementById('stage');
+var fsBtn = document.getElementById('fsBtn');
+var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+var viewRings = document.getElementById('viewRings');
+var viewCompare = document.getElementById('viewCompare');
+var viewNumbers = document.getElementById('viewNumbers');
+var ringStage = document.getElementById('ringStage');
+var mRingList = document.getElementById('mRingList');
+var creatureTabs = document.getElementById('creatureTabs');
+var infoCard = document.getElementById('infoCard');
+var sourceBtn = document.getElementById('sourceBtn');
+var modal = document.getElementById('modal');
+var modalBody = document.getElementById('modalBody');
+
+function icon(key){ return ICONS[key] || ''; }
+
+function layoutMobileRings(){
+  if(!window.matchMedia('(max-width: 900px)').matches) return;
+  var wrap = document.querySelector('#viewRings .ring-wrap');
+  if(!wrap) return;
+  // 手機上只放大「圓環圖」本身：以 600px 外圈為基準，依可用寬度縮放，文字另列在下方。
+  var avail = Math.max(240, window.innerWidth - 48);
+  var sc = Math.min(1, avail / 620);
+  ringStage.style.setProperty('--ring-s', sc.toFixed(4));
+  wrap.style.height = (752 * sc).toFixed(1) + 'px';
+}
+function fit(){
+  if(window.matchMedia('(max-width: 900px)').matches){
+    layoutMobileRings();
+    return;
+  }
+  var s = Math.min(window.innerWidth / 1600, window.innerHeight / 900);
+  stage.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+}
+
+/* ============ 3. 七層分類 ============ */
+function renderCreatureTabs(){
+  creatureTabs.innerHTML = CREATURE_IDS.map(function(id){
+    var c = CREATURES[id];
+    var on = id === state.cur;
+    return '<button type="button" class="c-btn' + (on ? ' is-on' : '') + '" data-cid="' + id + '" style="--cc:' + c.color + ';--cbg:' + c.bg + '" aria-pressed="' + on + '">' + icon(c.icon) + '<span>' + c.label + '</span></button>';
+  }).join('');
+  Array.prototype.forEach.call(creatureTabs.querySelectorAll('.c-btn'), function(btn){
+    btn.addEventListener('click', function(){ setCreature(btn.getAttribute('data-cid')); });
+  });
+}
+
+function buildRings(){
+  var cr = CREATURES[state.cur];
+  var R = 300, T = 32, CX = 461, CY = 404;
+  var html = '<div class="aura" style="background:radial-gradient(circle,' + cr.glow + ' 0%,rgba(255,255,255,0) 68%)"></div>';
+  var i;
+  for(i = 0; i < 7; i++){
+    var r = RANKS[i];
+    var outer = R - T * i;
+    html += '<div class="ring" data-step="' + i + '" aria-hidden="true" style="width:' + (outer * 2) + 'px;height:' + (outer * 2) + 'px;border-color:' + r.color + ';color:' + r.color + '"></div>';
+  }
+  for(i = 0; i < 7; i++){
+    var rr = RANKS[i];
+    var mid = R - T * i - T / 2;
+    var top = CY - mid;
+    html += '<button type="button" class="ring-label" data-step="' + i + '" style="top:' + top + 'px;--rc:' + rr.color + '" aria-label="第 ' + (i + 1) + ' 層 ' + rr.short + '：' + cr.levels[i] + '"><span class="lr">' + rr.short + '</span><span class="lt">' + cr.levels[i] + '</span></button>';
+  }
+  html += '<div class="center-disc" data-step="6" role="button" tabindex="0" aria-label="' + cr.name + '，' + cr.sci + '，跳到種">' + icon(cr.icon) + '<div class="cd-name">' + cr.name + '</div><div class="cd-sci">' + cr.sci + '</div></div>';
+  ringStage.innerHTML = html;
+  if(mRingList){
+    mRingList.innerHTML = RANKS.map(function(r, i){
+      return '<button type="button" class="m-ring-item" data-step="' + i + '" style="--rc:' + r.color + '" aria-label="第 ' + (i + 1) + ' 層 ' + r.short + '：' + cr.levels[i] + '"><span class="m-rank">' + r.short + '</span><span class="m-name">' + cr.levels[i] + '</span></button>';
+    }).join('');
+    Array.prototype.forEach.call(mRingList.querySelectorAll('.m-ring-item'), function(el){
+      el.addEventListener('click', function(){ setStep(parseInt(el.getAttribute('data-step'), 10)); });
+    });
+  }
+  Array.prototype.forEach.call(ringStage.querySelectorAll('.ring-label, .center-disc'), function(el){
+    el.addEventListener('click', function(e){ e.stopPropagation(); setStep(parseInt(el.getAttribute('data-step'), 10)); });
+  });
+  var disc = ringStage.querySelector('.center-disc');
+  if(disc){
+    disc.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); setStep(6); }
+    });
+  }
+}
+
+function updateRings(){
+  Array.prototype.forEach.call(ringStage.querySelectorAll('.ring, .ring-label'), function(el){
+    el.classList.toggle('is-active', parseInt(el.getAttribute('data-step'), 10) === state.step);
+  });
+  if(mRingList){
+    Array.prototype.forEach.call(mRingList.querySelectorAll('.m-ring-item'), function(el){
+      var on = parseInt(el.getAttribute('data-step'), 10) === state.step;
+      el.classList.toggle('is-active', on);
+      el.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+}
+
+function fiveKingdomHtml(current){
+  return '<div class="five-k">' +
+    '<div class="fk-head"><span class="fk-title">生物分成五界</span><span class="virus-note">小註解：病毒不屬於五界</span></div>' +
+    '<div class="fk-chips">' + KINGDOMS.map(function(k){
+      var on = k.name === current;
+      return '<span class="fk-chip' + (on ? ' is-on' : '') + '" style="--kc:' + k.color + '">' + k.name + '</span>';
+    }).join('') + '</div></div>';
+}
+
+function binomialHtml(cr){
+  return '<div class="binomial">' +
+    '<div class="bn-head"><span class="bn-badge">二名法</span><span>學名 = 屬名 + 種小名</span></div>' +
+    '<div class="bn-formula"><i>' + cr.genus + '</i><span class="plus">+</span><i>' + cr.epithet + '</i><span class="plus">→</span><strong>' + cr.genus + ' ' + cr.epithet + '</strong></div>' +
+    '<div class="bn-note">屬名第一個字母大寫、種小名小寫；書寫學名時要用斜體。</div></div>';
+}
+
+function tipHtml(prevTaxon, taxon, rank){
+  return '<div class="tip-box" style="--rbg:' + rank.bg + '">' +
+    '<div class="tip-ico">💡</div><div><b>越往下一層，種類越少、共同特徵越多。</b>' +
+    '<span>從「' + prevTaxon + '」走到「' + taxon + '」，把範圍再縮小一圈。</span></div></div>';
+}
+
+function renderInfo(animate){
+  var cr = CREATURES[state.cur];
+  var taxon = cr.levels[state.step];
+  var t = TAXA[taxon];
+  var r = RANKS[state.step];
+  var isSpecies = state.step === 6;
+  var countText = t.countLabel;
+  var longCls = countText.length >= 9 ? ' long' : '';
+  if(!t.name){ t.name = taxon; }
+  var othersHtml;
+  if(t.others && t.others.length){
+    othersHtml = '<div class="other-chips">' + t.others.map(function(o){
+      return '<span class="other-chip"><span class="em">' + o[0] + '</span>' + o[1] + '</span>';
+    }).join('') + '</div>';
+  } else {
+    othersHtml = '<div class="solo-note">每一個「種」只包含一種生物；' + t.name + '就是一個獨立的種，不會和其他生物共用同一個種。</div>';
+  }
+  var extra;
+  if(state.step === 0){ extra = fiveKingdomHtml(taxon); }
+  else if(state.step === 6){ extra = binomialHtml(cr); }
+  else { extra = tipHtml(cr.levels[state.step - 1], taxon, r); }
+
+  infoCard.innerHTML = '<div class="info-inner' + (animate ? ' anim' : '') + '">' +
+    '<div class="info-top"><span class="step-pill" style="--rbg:' + r.bg + ';--rc:' + r.color + '">第 ' + (state.step + 1) + ' 層 / 共 7 層</span><span class="order-hint">由外往內，共同特徵越來越多</span></div>' +
+    '<div class="taxon-head" style="--rbg:' + r.bg + ';--rc:' + r.color + '"><div class="rank-tile">' + r.short + '</div><div><div class="taxon-name">' + t.name + '</div><div class="taxon-latin">' + t.latin + '</div></div></div>' +
+    '<div class="count-box" style="--rbg:' + r.bg + ';--rc:' + r.color + '"><div class="count-label">' + (isSpecies ? '這一層有幾種？' : '這一層約有多少種？') + '</div><div class="count-line"><span class="count-num' + longCls + '">' + t.countLabel + '</span><span class="count-note">' + t.countNote + '</span></div></div>' +
+    '<div class="features"><div class="sec-title">共同特徵</div><ul>' + t.features.map(function(f){ return '<li><span class="tick">✓</span><span>' + f + '</span></li>'; }).join('') + '</ul></div>' +
+    '<div class="others"><div class="sec-title">' + ((t.others && t.others.length) ? '同一層的其他生物<span class="sec-sub">也屬於「' + taxon + '」</span>' : '種是最基本的分類單位') + '</div>' + othersHtml + '</div>' +
+    '<div class="extra">' + extra + '</div>' +
+    '<div class="nav-row"><button type="button" class="btn ghost" id="prevBtn"' + (state.step === 0 ? ' disabled' : '') + '>← 上一步</button><button type="button" class="btn primary" id="nextBtn">' + (isSpecies ? '↺ 重新開始' : '下一步 →') + '</button></div>' +
+  '</div>';
+
+  var prevBtn = document.getElementById('prevBtn');
+  var nextBtn = document.getElementById('nextBtn');
+  prevBtn.addEventListener('click', stepPrev);
+  nextBtn.addEventListener('click', stepNext);
+}
+
+function setStep(i){
+  i = Math.max(0, Math.min(6, i));
+  if(i === state.step){ return; }
+  state.step = i;
+  updateRings();
+  renderInfo(true);
+}
+function stepNext(){ if(state.step < 6){ setStep(state.step + 1); } else { setStep(0); } }
+function stepPrev(){ if(state.step > 0){ setStep(state.step - 1); } }
+
+function setCreature(id){
+  if(!CREATURES[id] || id === state.cur){ return; }
+  state.cur = id;
+  renderCreatureTabs();
+  buildRings();
+  updateRings();
+  renderInfo();
+}
+
+function refreshRings(){
+  renderCreatureTabs();
+  buildRings();
+  updateRings();
+  renderInfo();
+}
+
+/* ============ 4. 親緣比較 ============ */
+function pickBlock(slot, selId, otherId, tagClass){
+  var sel = CREATURES[selId];
+  var buttons = CREATURE_IDS.map(function(id){
+    var c = CREATURES[id];
+    var on = id === selId;
+    var taken = id === otherId;
+    return '<button type="button" class="pick-btn' + (on ? ' is-sel' : '') + (taken ? ' is-taken' : '') + '" data-slot="' + slot + '" data-cid="' + id + '" style="--cc:' + c.color + ';--cbg:' + c.bg + '" ' + (taken ? 'disabled' : '') + ' aria-pressed="' + on + '">' + icon(c.icon) + '<span>' + c.label + '</span>' + (taken ? '<em>已選</em>' : '') + '</button>';
+  }).join('');
+  return '<div class="pick-block">' +
+    '<div class="pick-block-head"><span class="slot-tag ' + tagClass + '">生物 ' + slot + '</span><span class="slot-now">' + icon(sel.icon) + sel.label + '</span></div>' +
+    '<div class="pick-grid">' + buttons + '</div></div>';
+}
+
+function compareResultHtml(){
+  var A = CREATURES[state.cmpA], B = CREATURES[state.cmpB];
+  var d = 0;
+  while(d < 7 && A.levels[d] === B.levels[d]){ d++; }
+  if(d === 7){
+    return '<div class="slogan"><b>你選了同一種生物，請換一種再比較。</b></div>';
+  }
+  var r = RANKS[d];
+  var small, big, sub;
+  if(d === 0){
+    small = '共同的分類階層：只到「界」';
+    big = '從「界」就分開';
+    sub = A.label + '屬於' + A.levels[0] + '，' + B.label + '屬於' + B.levels[0] + '，親緣關係很遠。';
+  } else {
+    small = '共同的分類階層：' + RANKS.slice(0, d).map(function(x){ return x.short; }).join(' → ') + '（共 ' + d + ' 層）';
+    big = '從「' + r.short + '」開始分開';
+    sub = '同屬於' + A.levels[d - 1] + '，但' + A.label + '是' + A.levels[d] + '、' + B.label + '是' + B.levels[d] + '。';
+  }
+
+  var rows = '';
+  for(var i = 0; i < 7; i++){
+    var ri = RANKS[i];
+    var cls, mark;
+    if(i < d){ cls = 'same'; mark = '<span class="lmark same">✓ 相同</span>'; }
+    else if(i === d){ cls = 'split'; mark = '<span class="lmark split">分開</span>'; }
+    else { cls = 'below'; mark = '<span class="lmark below">不同</span>'; }
+    rows += '<div class="lrow ' + cls + '"><span class="lrank" style="--rc:' + ri.color + '">' + ri.short + '</span><span class="tx">' + A.levels[i] + '</span>' + mark + '<span class="tx">' + B.levels[i] + '</span></div>';
+  }
+
+  var leftPct = (d / 6 * 100).toFixed(3);
+  var stops = RANKS.map(function(rk, i){
+    var stCls = (i <= d ? ' passed' : '') + (i === d ? ' here' : '');
+    return '<div class="rstop' + stCls + '" style="left:' + (i / 6 * 100).toFixed(3) + '%;--rc:' + rk.color + '"><i></i><span>' + rk.short + '</span></div>';
+  }).join('');
+  var pinCls = d === 0 ? ' first' : (d === 6 ? ' last' : '');
+  var ruler = '<div class="ruler">' +
+    '<div class="ruler-caps"><span>← 親緣比較遠</span><span><b>親緣比較近</b> →</span></div>' +
+    '<div class="ruler-track">' +
+      '<div class="ruler-future" style="left:' + leftPct + '%"></div>' +
+      stops +
+      '<div class="rpin' + pinCls + '" style="left:' + leftPct + '%;--rc:' + r.color + '"><span class="bubble">' + r.short + '・從這裡分開</span><span class="stem"></span></div>' +
+    '</div></div>';
+
+  return '<div class="cmp-top">' +
+      '<div class="cmp-duo">' +
+        '<div class="duo-item">' + icon(A.icon) + '<div><b>' + A.label + '</b><small>' + A.sci + '</small></div></div>' +
+        '<div class="vs-badge">VS</div>' +
+        '<div class="duo-item">' + icon(B.icon) + '<div><b>' + B.label + '</b><small>' + B.sci + '</small></div></div>' +
+      '</div>' +
+      '<div class="cmp-verdict" style="--rc:' + r.color + ';--rbg:' + r.bg + '">' +
+        '<div class="verdict-small">' + small + '</div>' +
+        '<div class="verdict-big">' + big.replace('「' + r.short + '」', '<em>「' + r.short + '」</em>') + '</div>' +
+        '<div class="verdict-sub">' + sub + '</div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="ladder">' +
+      '<div class="ladder-head"><span>分類階層</span><span>' + A.label + '</span><span></span><span>' + B.label + '</span></div>' + rows +
+    '</div>' +
+    ruler +
+    '<div class="slogan"><span class="quote-ico">🔗</span><b>分開的階層越低，親緣越近。</b><small>分類階層越接近，親緣關係越接近。</small></div>';
+}
+
+function renderCompare(){
+  var html = '<section class="compare-card card">' +
+    '<aside class="pick-panel">' +
+      '<div class="pick-title">選兩種生物來比較</div>' +
+      '<div class="pick-hint">點選兩組生物（同一種不能重複選），按「交換」可對調。</div>' +
+      pickBlock('A', state.cmpA, state.cmpB, '') +
+      '<div class="swap-line"><button type="button" class="swap-btn" id="swapBtn">⇅ 交換 A、B</button></div>' +
+      pickBlock('B', state.cmpB, state.cmpA, 'b') +
+      '<div class="pick-rule">課本這樣說：<b>分類階層越接近，親緣關係越接近。</b></div>' +
+      '<div class="preset-box"><div class="preset-title">快速示範</div>' +
+        '<button type="button" class="preset-btn" data-a="cat" data-b="dog"><span>貓 × 狗</span><small>同目，不同科</small></button>' +
+        '<button type="button" class="preset-btn" data-a="cat" data-b="corn"><span>貓 × 玉米</span><small>不同界，很遠</small></button>' +
+        '<button type="button" class="preset-btn" data-a="corn" data-b="mushroom"><span>玉米 × 蘑菇</span><small>不同界，很遠</small></button>' +
+      '</div>' +
+    '</aside>' +
+    '<section class="compare-result">' + compareResultHtml() + '</section>' +
+  '</section>';
+  viewCompare.innerHTML = html;
+
+  Array.prototype.forEach.call(viewCompare.querySelectorAll('.pick-btn'), function(btn){
+    btn.addEventListener('click', function(){
+      if(btn.disabled){ return; }
+      var slot = btn.getAttribute('data-slot');
+      var cid = btn.getAttribute('data-cid');
+      if(slot === 'A'){ state.cmpA = cid; } else { state.cmpB = cid; }
+      renderCompare();
+    });
+  });
+  var swapBtn = document.getElementById('swapBtn');
+  if(swapBtn){
+    swapBtn.addEventListener('click', function(){
+      var tmp = state.cmpA; state.cmpA = state.cmpB; state.cmpB = tmp;
+      renderCompare();
+    });
+  }
+  Array.prototype.forEach.call(viewCompare.querySelectorAll('.preset-btn'), function(btn){
+    btn.addEventListener('click', function(){
+      state.cmpA = btn.getAttribute('data-a');
+      state.cmpB = btn.getAttribute('data-b');
+      renderCompare();
+    });
+  });
+}
+
+/* ============ 5. 種類數量 ============ */
+function renderNumbers(){
+  var isTrue = state.scale === 'true';
+  var kingRows = KINGDOMS.map(function(k){
+    var w;
+    if(isTrue){
+      w = Math.max(1, (k.value / 150) * 100);
+    } else {
+      w = k.schematic;
+    }
+    return '<div class="king-row">' +
+      '<div class="king-name"><span class="king-dot" style="background:' + k.color + '"></span><div><b>' + k.name + '</b><small>' + k.examples + '</small></div></div>' +
+      '<div class="king-track"><div class="king-bar" style="width:' + w.toFixed(2) + '%;background:' + k.color + '"></div></div>' +
+      '<div class="king-count">' + k.countLabel + '<small>' + k.countSub + '</small></div>' +
+    '</div>';
+  }).join('');
+
+  var note = isTrue
+    ? '真實比例：以動物界 150 萬種為 100%；原生生物界、原核生物界只剩一條細線。'
+    : '長條長度為示意比例：把每一界放大到看得見，只用來比較多寡，不是真實比例。';
+
+  var cr = CREATURES[state.cur];
+  var widths = [100, 78, 66, 54, 42, 31, 20];
+  var ladderRows = cr.levels.map(function(tx, i){
+    var r = RANKS[i];
+    var t = TAXA[tx];
+    return '<div class="lc-row" style="--rc:' + r.color + '">' +
+      '<div class="lc-rank">' + r.short + '</div>' +
+      '<div class="lc-taxon">' + tx + '</div>' +
+      '<div class="lc-track"><div class="lc-bar" style="width:' + widths[i] + '%"></div></div>' +
+      '<div class="lc-count">' + t.countLabel + '</div>' +
+    '</div>';
+  }).join('');
+
+  var miniChips = CREATURE_IDS.map(function(id){
+    var c = CREATURES[id];
+    var on = id === state.cur;
+    return '<button type="button" class="mini-c' + (on ? ' is-on' : '') + '" data-cid="' + id + '" style="--cc:' + c.color + ';--cbg:' + c.bg + '" aria-pressed="' + on + '">' + icon(c.icon) + '<span>' + c.label + '</span></button>';
+  }).join('');
+
+  viewNumbers.innerHTML = '<section class="num-card card">' +
+    '<div class="num-left">' +
+      '<div class="num-head">' +
+        '<div><div class="num-eyebrow">五界比一比</div><h2>哪一界的種類最多？</h2></div>' +
+        '<div class="seg-toggle" role="group" aria-label="長條比例切換">' +
+          '<button type="button" data-scale="schematic" class="' + (!isTrue ? 'is-on' : '') + '" aria-pressed="' + (!isTrue) + '">示意比例</button>' +
+          '<button type="button" data-scale="true" class="' + (isTrue ? 'is-on' : '') + '" aria-pressed="' + isTrue + '">真實比例</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="king-chart">' + kingRows + '</div>' +
+      '<div class="chart-note"><span class="cn-ico">i</span><span>' + note + '</span></div>' +
+      '<div class="num-callout"><b><span>💡</span>為什麼用示意比例？</b><p>從界到種，數量差距非常大；若照真實比例畫，下面幾層會細到看不見，所以本頁用示意長條，並直接標出「約多少種」。</p></div>' +
+      '<div class="virus-line"><span class="vl-ico">🦠</span>小註解：病毒沒有細胞構造，不屬於五界。</div>' +
+      '<div class="num-source">資料來源：Catalogue of Life 2025、Kew 2023、ASM Mammal Diversity Database 2024、IUCN 等；數量為已命名種類的約數，詳見右下角「資料依據」。</div>' +
+    '</div>' +
+    '<div class="num-right">' +
+      '<div class="num-head2"><div><div class="num-eyebrow">同一種生物，從界到種</div><h2>種類數量越來越少</h2></div><span class="schematic-pill">示意比例</span></div>' +
+      '<div class="mini-creatures">' + miniChips + '</div>' +
+      '<div class="ladder-chart">' + ladderRows + '</div>' +
+      '<div class="num-foot"><b>看圖想一想：</b>越往下一層，種類越少，生物的共同特徵越多、親緣關係越近。<br>長條長度為示意比例，不是真實比例；數量都是「已命名種類」的約數。</div>' +
+    '</div>' +
+  '</section>';
+
+  Array.prototype.forEach.call(viewNumbers.querySelectorAll('.seg-toggle button'), function(btn){
+    btn.addEventListener('click', function(){
+      state.scale = btn.getAttribute('data-scale');
+      renderNumbers();
+    });
+  });
+  Array.prototype.forEach.call(viewNumbers.querySelectorAll('.mini-c'), function(btn){
+    btn.addEventListener('click', function(){
+      var id = btn.getAttribute('data-cid');
+      if(id === state.cur){ return; }
+      state.cur = id;
+      renderNumbers();
+    });
+  });
+}
+
+/* ============ 6. 模式切換 / 全螢幕 / 鍵盤 ============ */
+function setMode(mode){
+  if(mode !== 'rings' && mode !== 'compare' && mode !== 'numbers'){ return; }
+  state.mode = mode;
+  tabs.forEach(function(t){
+    var on = t.getAttribute('data-mode') === mode;
+    t.classList.toggle('is-active', on);
+    t.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  viewRings.hidden = mode !== 'rings';
+  viewCompare.hidden = mode !== 'compare';
+  viewNumbers.hidden = mode !== 'numbers';
+  if(mode === 'rings'){ refreshRings(); }
+  else if(mode === 'compare'){ renderCompare(); }
+  else { renderNumbers(); }
+}
+
+function fsElement(){ return document.fullscreenElement || document.webkitFullscreenElement || null; }
+function syncFs(){
+  var on = !!fsElement();
+  fsBtn.classList.toggle('is-fs', on);
+  fsBtn.setAttribute('aria-label', on ? '離開全螢幕' : '進入全螢幕');
+  fsBtn.setAttribute('title', on ? '離開全螢幕' : '全螢幕');
+}
+fsBtn.addEventListener('click', function(){
+  try{
+    if(!fsElement()){
+      var root = document.documentElement;
+      var req = root.requestFullscreen || root.webkitRequestFullscreen;
+      if(req){ var p = req.call(root); if(p && p.catch){ p.catch(function(){}); } }
+    } else {
+      var ex = document.exitFullscreen || document.webkitExitFullscreen;
+      if(ex){ var p2 = ex.call(document); if(p2 && p2.catch){ p2.catch(function(){}); } }
+    }
+  }catch(err){}
+});
+document.addEventListener('fullscreenchange', syncFs);
+document.addEventListener('webkitfullscreenchange', syncFs);
+
+/* ============ 7. 資料依據視窗 ============ */
+function sourceTable(){
+  var rows = Object.keys(CREATURES).map(function(id){
+    var c = CREATURES[id];
+    var cells = c.levels.map(function(tx){
+      return '<td><div>' + tx + '</div><div class="sci">' + TAXA[tx].latin + '</div></td>';
+    }).join('');
+    return '<tr><td>' + c.label + '<div class="sci">' + c.sci + '</div></td>' + cells + '</tr>';
+  }).join('');
+  return '<table class="src-table"><colgroup><col style="width:98px">' + RANKS.map(function(){ return '<col>'; }).join('') + '</colgroup>' +
+    '<thead><tr><th>生物</th>' + RANKS.map(function(r){ return '<th>' + r.short + '</th>'; }).join('') + '</tr></thead><tbody>' + rows + '</tbody></table>';
+}
+
+function buildSourcesHtml(){
+  return '<h3>一、教材概念與用語</h3>' +
+    '<p>七個分類階層（界、門、綱、目、科、屬、種）、五界（原核生物界、原生生物界、菌物界、植物界、動物界）、二名法（屬名＋種小名），以及「分類階層越接近，親緣關係越接近」等說法，依國中自然科學課本「生物的分類」單元共同範圍整理。本頁先介紹課本常用的五界系統；現代分類另有調整，但不延伸到域、演化時間或分子證據。</p>' +
+    '<p><b>小註解：</b>病毒沒有細胞構造，也不能自行進行代謝，不屬於五界中的任何一界。</p>' +
+    '<h3>二、例子生物的七層分類</h3>' + sourceTable() +
+    '<p class="fine">名稱說明：家犬的學名常寫成 Canis familiaris，也有資料把它列為灰狼的亞種 Canis lupus familiaris；貓屬的家貓一般寫成 Felis catus；玉米的門、綱採用維管束植物門 Tracheophyta、單子葉植物綱 Liliopsida；「菌物界」對應學名 Fungi（真菌界）；洋菇的學名是 Agaricus bisporus。玉米屬的其他野生種中文名較少見，表中以「類玉米」與學名呈現。</p>' +
+    '<h3>三、七層數量與五界數量的依據（皆為約數）</h3>' +
+    '<ul>' +
+      '<li><b>動物界</b>：約 150 萬種。已命名動物常用的課本估計；IUCN／Our World in Data（2025）列出全球已描述物種約 217 萬種，其中動物約占四分之三。</li>' +
+      '<li><b>脊索動物門</b>：約 6.5 萬種。已描述現生脊索動物的常用估計。</li>' +
+      '<li><b>哺乳綱、食肉目、貓科、貓屬、犬科、犬屬</b>：哺乳綱約 6,800 種（ASM Mammal Diversity Database 2024 約 6,759 種）、食肉目約 290 種（約 291 種）、貓科約 40 種（IUCN SSC Cat Specialist Group 2017 認可 41 種：40 種野生＋家貓）、貓屬約 7 種、犬科約 37 種、犬屬約 7 種。皆取整為約數。</li>' +
+      '<li><b>植物界、維管束植物門、單子葉植物綱</b>：植物界約 40 萬種、維管束植物門約 38 萬種、單子葉植物綱約 7 萬種。依 Royal Botanic Gardens, Kew《State of the World\'s Plants and Fungi 2023》與 POWO（Plants of the World Online），取整為約數。</li>' +
+      '<li><b>禾本目、禾本科、玉米屬</b>：禾本目約 2.4 萬種（POWO／Wikipedia 整理約 23,700 種）、禾本科約 1.2 萬種（Soreng et al. 2022；New Phytologist 2024 約 11,800 種）、玉米屬約 5 種（POWO 接受的種）。</li>' +
+      '<li><b>菌物界、擔子菌門、擔子菌綱、傘菌目、蘑菇科、蘑菇屬</b>：菌物界已命名約 15 萬種（Kew 2023；估計實際約 250 萬種）、擔子菌門約 3 萬種（約 31,500 種）、擔子菌綱約 2–3 萬種（不同資料差異較大）、傘菌目約 2.5 萬種（逾 25,000 種已描述）、蘑菇科約 2,300 種（Catalogue of Life 2023，轉引自 Wikipedia「List of Agaricales families」）、蘑菇屬約 400 種。皆取整為約數。</li>' +
+      '<li><b>五界比較</b>：動物界約 150 萬、植物界約 40 萬、菌物界約 15 萬、原生生物界約略 5–10 萬、原核生物界約略 2 萬種。原生生物界與原核生物界的已命名種類估計差異很大，圖中分別以約 7.5 萬與 2 萬種示意；五界合計約 215 萬種，與 Catalogue of Life 2025 收錄約 220 多萬種現生物種為同一量級。</li>' +
+    '</ul>' +
+    '<h3>四、主要參考資料</h3>' +
+    '<ul>' +
+      '<li>Catalogue of Life 2025（2025 年收錄逾 220 萬種現生物種）<br><span class="src-url">https://www.catalogueoflife.org/2025/07/09/annual-release</span></li>' +
+      '<li>Royal Botanic Gardens, Kew：State of the World\'s Plants and Fungi 2023；Plants of the World Online（POWO）<br><span class="src-url">https://www.kew.org/</span></li>' +
+      '<li>American Society of Mammalogists：Mammal Diversity Database（2024）<br><span class="src-url">https://www.mammaldiversity.org/</span></li>' +
+      '<li>IUCN SSC Cat Specialist Group（2017）貓科分類修訂；IUCN Red List／Our World in Data（2025）已描述物種統計<br><span class="src-url">https://ourworldindata.org/how-many-species-are-there</span></li>' +
+      '<li>Soreng et al.（2022）禾本科分類；Grass Phylogeny Working Group III（2024）禾本科約 11,800 種</li>' +
+      '<li>Wikipedia 條目：Basidiomycota、Agaricomycetes、Agaricales、Agaricaceae、Agaricus、Poales、Monocotyledon、Chordata、Felidae、Felis、Canidae、Canis、Zea (plant) 等，及其所引用的分類文獻；另以 GBIF Backbone Taxonomy 交叉核對。</li>' +
+    '</ul>' +
+    '<p class="fine"><b>數量使用提醒：</b>所有數字都是「已命名種類」的約數，會隨新物種發表與分類修訂而改變；長條圖為示意比例（五界圖可切換真實比例），不可當作精確統計圖。例子生物的清單以國中常見生物為主，分類寫法取教學上常用且易理解者。</p>';
+}
+
+var lastFocus = null;
+function openSources(){
+  if(!modalBody.innerHTML){ modalBody.innerHTML = buildSourcesHtml(); }
+  lastFocus = document.activeElement;
+  modal.hidden = false;
+  modalBody.scrollTop = 0;
+  var btn = modal.querySelector('.modal-close');
+  if(btn){ btn.focus(); }
+}
+function closeSources(){
+  modal.hidden = true;
+  if(lastFocus && lastFocus.focus){ lastFocus.focus(); }
+}
+sourceBtn.addEventListener('click', openSources);
+Array.prototype.forEach.call(modal.querySelectorAll('[data-close]'), function(el){
+  el.addEventListener('click', closeSources);
+});
+
+/* ============ 8. 事件與初始化 ============ */
+tabs.forEach(function(t){
+  t.addEventListener('click', function(){ setMode(t.getAttribute('data-mode')); });
+});
+
+document.addEventListener('keydown', function(e){
+  if(!modal.hidden){
+    if(e.key === 'Escape'){ e.preventDefault(); closeSources(); }
+    return;
+  }
+  if(e.altKey || e.ctrlKey || e.metaKey){ return; }
+  if(e.key === '1'){ setMode('rings'); return; }
+  if(e.key === '2'){ setMode('compare'); return; }
+  if(e.key === '3'){ setMode('numbers'); return; }
+  if(state.mode === 'rings'){
+    if(e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown'){ e.preventDefault(); stepNext(); }
+    else if(e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp'){ e.preventDefault(); stepPrev(); }
+  }
+});
+
+window.addEventListener('resize', fit);
+window.addEventListener('orientationchange', fit);
+document.addEventListener('fullscreenchange', fit);
+document.addEventListener('webkitfullscreenchange', fit);
+
+function ringBandStepFromEvent(e){
+  var rect = ringStage.getBoundingClientRect();
+  var sc = rect.width / 922;
+  if(!sc){ return -1; }
+  var lx = (e.clientX - rect.left) / sc;
+  var ly = (e.clientY - rect.top) / sc;
+  var dist = Math.sqrt((lx - 461) * (lx - 461) + (ly - 404) * (ly - 404));
+  if(dist < 76 || dist > 300){ return -1; }
+  return Math.max(0, Math.min(6, Math.floor((300 - dist) / 32)));
+}
+ringStage.addEventListener('click', function(e){
+  var idx = ringBandStepFromEvent(e);
+  if(idx >= 0){ setStep(idx); }
+});
+ringStage.addEventListener('mousemove', function(e){
+  var idx = ringBandStepFromEvent(e);
+  ringStage.style.cursor = idx >= 0 ? 'pointer' : 'default';
+});
+ringStage.addEventListener('mouseleave', function(){ ringStage.style.cursor = 'default'; });
+
+fit();
+refreshRings();
+
+</script>
+<div id="ycd-lesson-donate-dock" class="ycd-lesson-donate-dock" data-ycd-dock>
+  <button type="button" id="ycdDonateBtn" class="ycd-donate-button ycd-donate-icon" data-ycd-donate="confirm" data-ycd-icon="thumbs-up" aria-label="小額贊助" aria-haspopup="dialog" aria-controls="ycdDonateConfirm">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" data-ycd-icon="thumbs-up">
+        <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/>
+      </svg>
+  </button>
+</div>
+
+<dialog id="ycdDonateConfirm" class="ycd-donate-confirm" role="alertdialog" aria-modal="true" aria-labelledby="ycdDonateConfirmTitle">
+  <p id="ycdDonateConfirmTitle" class="ycd-donate-confirm-title">是否要小額贊助？</p>
+  <div class="ycd-donate-confirm-actions">
+    <button type="button" class="ycd-donate-no" data-ycd-confirm-no>否</button>
+    <button type="button" class="ycd-donate-yes" data-ycd-confirm-yes>是</button>
+  </div>
+</dialog>
+
+<dialog id="ycdDonateDialog" class="ycd-donate-dialog" aria-labelledby="ycdDonateTitle">
+  <div class="ycd-donate-dialog-top">
+    <p class="ycd-donate-kicker">小額贊助</p>
+    <button type="button" class="ycd-donate-close" data-ycd-close aria-label="關閉小額贊助">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M6 6l12 12M18 6L6 18"/>
+      </svg>
+    </button>
+  </div>
+  <h2 id="ycdDonateTitle">支持科學教材繼續更新</h2>
+  <div class="ycd-donate-amounts" role="group" aria-label="贊助金額">
+    <a class="ycd-donate-amount" data-amount="100" href="https://p.ecpay.com.tw/668834C" target="_blank" rel="noopener noreferrer">NT$100</a>
+    <a class="ycd-donate-amount" data-amount="200" href="https://p.ecpay.com.tw/05E77E0" target="_blank" rel="noopener noreferrer">NT$200</a>
+    <a class="ycd-donate-amount" data-amount="500" href="https://p.ecpay.com.tw/6D768D0" target="_blank" rel="noopener noreferrer">NT$500</a>
+    <a class="ycd-donate-amount" data-amount="1000" href="https://p.ecpay.com.tw/62AE495" target="_blank" rel="noopener noreferrer">NT$1,000</a>
+    <a class="ycd-donate-amount" data-amount="2000" href="https://p.ecpay.com.tw/84588E0" target="_blank" rel="noopener noreferrer">NT$2,000</a>
+  </div>
+</dialog>
+
+<script id="ycd-lesson-donate-script">
+(function () {
+  'use strict';
+
+  var trigger = document.getElementById('ycdDonateBtn');
+  var confirmDialog = document.getElementById('ycdDonateConfirm');
+  var donateDialog = document.getElementById('ycdDonateDialog');
+  var dock = document.getElementById('ycd-lesson-donate-dock');
+  if (!trigger || !confirmDialog || !donateDialog) return;
+
+  function openDialog(dialog) {
+    if (typeof dialog.showModal === 'function') {
+      if (!dialog.open) dialog.showModal();
+    } else {
+      dialog.setAttribute('open', '');
+    }
+  }
+
+  function closeDialog(dialog) {
+    if (typeof dialog.close === 'function') {
+      if (dialog.open) dialog.close();
+    } else {
+      dialog.removeAttribute('open');
+    }
+  }
+
+  // 讚手勢按鈕：先開啟「是否要小額贊助？」詢問視窗。
+  trigger.addEventListener('click', function () {
+    openDialog(confirmDialog);
+  });
+
+  var yesButton = confirmDialog.querySelector('[data-ycd-confirm-yes]');
+  var noButton = confirmDialog.querySelector('[data-ycd-confirm-no]');
+
+  if (noButton) {
+    noButton.addEventListener('click', function () {
+      closeDialog(confirmDialog);
+    });
+  }
+
+  if (yesButton) {
+    yesButton.addEventListener('click', function () {
+      closeDialog(confirmDialog);
+      openDialog(donateDialog);
+    });
+  }
+
+  [confirmDialog, donateDialog].forEach(function (dialog) {
+    dialog.addEventListener('click', function (event) {
+      if (event.target === dialog) closeDialog(dialog);
+    });
+    Array.prototype.forEach.call(dialog.querySelectorAll('[data-ycd-close]'), function (button) {
+      button.addEventListener('click', function () {
+        closeDialog(dialog);
+      });
+    });
+  });
+
+  // 將圖示按鈕對齊在右上角全螢幕鍵的正下方；找不到時沿用 CSS 的 64px／右 10px。
+  function findFullscreenButton() {
+    var buttons = document.querySelectorAll('button, a, [role="button"]');
+    for (var i = 0; i < buttons.length; i += 1) {
+      var el = buttons[i];
+      if (el === trigger || (dock && dock.contains(el))) continue;
+      var id = el.id || '';
+      var cls = typeof el.className === 'string' ? el.className : '';
+      var label = (el.getAttribute('aria-label') || '') + ' ' + (el.getAttribute('title') || '');
+      if (el.hasAttribute('data-fullscreen') ||
+          /^(fs|fullscreen|full-screen|fullscreen-btn|fs-btn)$/i.test(id) ||
+          /fullscreen|full-screen/i.test(cls) ||
+          /全螢幕|全屏|fullscreen/i.test(label)) {
+        return el;
+      }
+    }
+    return null;
+  }
+
+  function placeBelowFullscreen() {
+    if (!dock) return;
+    var fullscreenButton = findFullscreenButton();
+    if (!fullscreenButton) return;
+    var rect = fullscreenButton.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return;
+    // 只跟隨位於右上角的全螢幕鍵，其餘版面維持固定在右上角。
+    if (rect.top >= window.innerHeight / 2 || rect.right <= window.innerWidth / 2) return;
+    dock.style.top = Math.round(rect.bottom + 10) + 'px';
+    dock.style.right = Math.max(0, Math.round(window.innerWidth - rect.right)) + 'px';
+  }
+
+  function schedulePlacement() {
+    if (typeof window.requestAnimationFrame === 'function') window.requestAnimationFrame(placeBelowFullscreen);
+    else placeBelowFullscreen();
+  }
+
+  placeBelowFullscreen();
+  window.addEventListener('resize', schedulePlacement);
+  window.addEventListener('orientationchange', schedulePlacement);
+  document.addEventListener('fullscreenchange', schedulePlacement);
+})();
+
+</script>
+<script id="ycd-donate-realign">
+(function () {
+  function kick() { try { window.dispatchEvent(new Event('resize')); } catch (e) {} }
+  window.addEventListener('load', function () { kick(); setTimeout(kick, 180); setTimeout(kick, 600); });
+  if (document.readyState === 'complete') { kick(); setTimeout(kick, 180); setTimeout(kick, 600); }
+})();
+</script>
+<script id="ycd-donate-desktop-left">
+(function () {
+  function place() {
+    if (window.matchMedia('(max-width: 900px)').matches) return;
+    var fs = document.querySelector('#fsBtn');
+    var dock = document.getElementById('ycd-lesson-donate-dock');
+    if (!fs || !dock) return;
+    var r = fs.getBoundingClientRect();
+    if (r.width <= 0) return;
+    dock.style.top = Math.round(r.top + (r.height - 44) / 2) + 'px';
+    dock.style.right = Math.round(window.innerWidth - r.left + 10) + 'px';
+  }
+  function later() { setTimeout(place, 60); setTimeout(place, 320); }
+  window.addEventListener('resize', later);
+  window.addEventListener('orientationchange', later);
+  document.addEventListener('fullscreenchange', later);
+  document.addEventListener('webkitfullscreenchange', later);
+  window.addEventListener('load', later);
+  [0, 120, 420, 950, 1700, 2600].forEach(function (t) { setTimeout(place, t); });
+})();
+</script>
+</body>
+</html>

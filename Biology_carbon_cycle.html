@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>跟著一顆碳走｜碳循環（國中生物）</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:#e7dfce;font-family:"Microsoft JhengHei","Microsoft JhengHei UI","PingFang TC","Noto Sans TC","Source Han Sans TC","Heiti TC",sans-serif;color:#1f2d36;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#viewport{position:fixed;inset:0;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;background:radial-gradient(1200px 720px at 18% -10%, #fcf9f2, #f4eddf 62%, #eee4cf);overflow:hidden}
+button{font-family:inherit;cursor:pointer;touch-action:manipulation;border:none;background:none;color:inherit}
+button:focus-visible{outline:4px solid #2f7fa3;outline-offset:2px}
+svg text{font-family:inherit}
+.is-hidden{display:none !important}
+
+/* ---------- header ---------- */
+#topbar{position:absolute;left:0;top:0;width:1600px;height:84px;display:flex;align-items:center;gap:14px;padding:0 26px 0 28px}
+#title{font-size:40px;font-weight:900;letter-spacing:1.5px;color:#1f2d36;white-space:nowrap;line-height:1}
+.hpill{font-size:23px;font-weight:800;padding:6px 16px;border-radius:999px;white-space:nowrap;line-height:1.3}
+.hpill.topic{background:#1f7fb0;color:#fff;letter-spacing:3px}
+.hpill.note{background:#fff7e4;color:#7a4a00;box-shadow:inset 0 0 0 2.5px #e2b45a}
+#topbar .spacer{flex:1}
+.tabs{display:flex;gap:4px;background:#e8dfcd;border-radius:999px;padding:4px}
+.tab{height:44px;padding:0 18px;border-radius:999px;font-size:22px;font-weight:800;color:#5f6d74;white-space:nowrap;transition:background .2s,color .2s}
+.tab.active{background:#fffdf8;color:#b0520d;box-shadow:0 2px 6px rgba(90,60,20,.18)}
+.tab:hover{color:#a4480a}
+.icon-btn{width:52px;height:52px;border-radius:14px;background:#fffdf8;box-shadow:inset 0 0 0 3px #d9cfbc, 0 2px 0 rgba(160,140,100,.2);display:flex;align-items:center;justify-content:center;color:#33454e;margin-left:6px;flex:none;padding:0}
+.icon-btn:hover{background:#fff6e8}
+.icon-btn:active{transform:translateY(2px);box-shadow:inset 0 0 0 3px #d9cfbc}
+.icon-btn svg{width:26px;height:26px;display:block}
+
+/* ---------- scenes ---------- */
+.scene{position:absolute;left:22px;top:86px;width:1100px;height:768px;display:block}
+.arrow{fill:none;stroke-linecap:round;stroke-linejoin:round;transition:stroke .25s ease, stroke-width .25s ease}
+.arrow.st-dim{stroke:#b6c1c5;stroke-width:4.5}
+.arrow.st-idle{stroke:#2f7fa3;stroke-width:5.5}
+.arrow.st-done{stroke:#dd8f45;stroke-width:5.5}
+.arrow.st-active{stroke:#f07818;stroke-width:7}
+.pill rect{fill:#fff;stroke:#cdd7db;stroke-width:2.5;transition:fill .25s,stroke .25s}
+.pill text{font-size:27px;font-weight:800;fill:#97a4a9;text-anchor:middle;letter-spacing:1px;transition:fill .25s}
+.pill.tag text{font-size:21px;letter-spacing:0}
+.pill.st-idle rect{stroke:#2f7fa3;fill:#f2fafd}
+.pill.st-idle text{fill:#1b5f80}
+.pill.st-done rect{stroke:#dd8f45;fill:#fff5e9}
+.pill.st-done text{fill:#a85810}
+.pill.st-active rect{stroke:#b8500a;fill:#f07818}
+.pill.st-active text{fill:#fff}
+.pill.st-active{animation:pillPop .5s cubic-bezier(.34,1.56,.64,1);transform-box:fill-box;transform-origin:center}
+@keyframes pillPop{0%{transform:scale(.86)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+.skyTitle{font-size:40px;font-weight:900;fill:#1b5e86;letter-spacing:2px}
+.skySub{font-size:24px;font-weight:700;fill:#265d7c}
+.molO{font-size:12px;font-weight:800;fill:#fff;text-anchor:middle}
+.molC{font-size:18px;font-weight:800;fill:#fff;text-anchor:middle}
+.plateText{font-size:26px;font-weight:800;text-anchor:middle}
+.soilNote{font-size:22px;font-weight:700;fill:#ffeccc;text-anchor:middle;letter-spacing:1px}
+.dotC{font-size:31px;font-weight:900;fill:#fff;text-anchor:middle}
+#dotInner{transform-box:fill-box;transform-origin:center}
+#carbonDot.rest #dotInner{animation:dotPulse 2.3s ease-in-out infinite}
+@keyframes dotPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+#pauseRing{opacity:0;transition:opacity .2s}
+#carbonDot.paused #pauseRing{opacity:1}
+#carbonDot.paused #dotInner{opacity:.8;animation:none}
+
+/* ---------- human scene ---------- */
+#ghWarm{opacity:0;transition:opacity .7s ease}
+#ghBlanket{opacity:0;transition:opacity .7s ease}
+#sceneHuman.on #ghWarm{opacity:.52}
+#sceneHuman.on #ghBlanket{opacity:.45}
+.ghTag{opacity:0;transform:scale(.7);transition:opacity .4s ease, transform .5s cubic-bezier(.34,1.56,.64,1);transform-box:fill-box;transform-origin:center}
+#sceneHuman.on .ghTag{opacity:1;transform:scale(1);transition-delay:.8s}
+.ghTagText{font-size:26px;font-weight:900;fill:#fff;text-anchor:middle;letter-spacing:1px}
+.hMol{opacity:0;transform:scale(.3);transition:opacity .22s ease, transform .4s cubic-bezier(.34,1.56,.64,1);transform-box:fill-box;transform-origin:center}
+.hMol.on{opacity:1;transform:scale(1)}
+.hChip{filter:drop-shadow(0 2px 2px rgba(90,40,0,.35))}
+.chipC{font-size:20px;font-weight:900;fill:#fff;text-anchor:middle}
+.molO2{font-size:14px;font-weight:800;fill:#fff;text-anchor:middle}
+.molC2{font-size:21px;font-weight:900;fill:#fff;text-anchor:middle}
+.pillTextWhite{font-size:27px;font-weight:900;fill:#fff;text-anchor:middle;letter-spacing:2px}
+.bldText{font-size:30px;font-weight:900;fill:#1f2d36;text-anchor:middle;letter-spacing:2px}
+.co2Tag rect{fill:#fff;stroke:#2f7fa3;stroke-width:2.5;transition:fill .35s, stroke .35s}
+.co2Tag text{font-size:22px;font-weight:800;fill:#1b5f80;text-anchor:middle;transition:fill .35s}
+#sceneHuman.on .co2Tag rect{stroke:#d9480f;fill:#fff3e6}
+#sceneHuman.on .co2Tag text{fill:#b3260c}
+.puff{transform-box:fill-box;transform-origin:center;opacity:0;animation:puffUp 2.8s linear infinite}
+@keyframes puffUp{0%{opacity:0;transform:translate(0,18px) scale(.45)}18%{opacity:1}70%{opacity:.85}100%{opacity:0;transform:translate(24px,-56px) scale(1.75)}}
+.pf1{animation-delay:0s}.pf2{animation-delay:.7s}.pf3{animation-delay:1.4s}.pf4{animation-delay:2.1s}.pf5{animation-delay:1.05s}
+.pf6{animation-delay:.3s;animation-duration:2.2s}.pf7{animation-delay:1.0s;animation-duration:2.2s}.pf8{animation-delay:1.7s;animation-duration:2.2s}.pf9{animation-delay:.9s;animation-duration:2.0s}
+.cp1{animation-delay:0s;animation-duration:2.2s}.cp2{animation-delay:1.1s;animation-duration:2.2s}.cp3{animation-delay:.55s;animation-duration:2.2s}
+#smokeMain{opacity:.62;transition:opacity .5s ease}
+#sceneHuman.on #smokeMain{opacity:1}
+#smokeExtra{opacity:0;transition:opacity .5s ease}
+#sceneHuman.on #smokeExtra{opacity:1}
+#carPuffs{opacity:.55;transition:opacity .5s ease}
+#sceneHuman.on #carPuffs{opacity:.95}
+
+/* ---------- panel & cards ---------- */
+#panel{position:absolute;left:1138px;top:86px;width:442px;height:768px;display:flex;flex-direction:column;gap:8px}
+#cyclePanel,#humanPanel{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+.card{background:#fffdf8;border-radius:22px;box-shadow:inset 0 0 0 2.5px #e6dcc8, 0 3px 0 rgba(150,125,85,.14);padding:14px 18px;position:relative}
+
+/* counter */
+.counter{flex:none;padding:12px 18px 12px}
+.counter-head{display:flex;align-items:center;justify-content:space-between;height:30px;margin-bottom:4px}
+.counter-title{font-size:27px;font-weight:900;color:#1f2d36;letter-spacing:1px}
+.total-badge{font-size:19px;font-weight:800;color:#1d6b3d;background:#e7f6ec;padding:3px 12px;border-radius:999px;box-shadow:inset 0 0 0 2px #a8dbba;white-space:nowrap}
+.bucket{margin-top:5px}
+.bucket-top{height:26px;display:flex;align-items:center;gap:6px}
+.bucket-name{font-size:22px;font-weight:800;line-height:26px}
+.b-env .bucket-name{color:#1b6a94}.b-bio .bucket-name{color:#1d6b3d}.b-fos .bucket-name{color:#7a4a12}
+.bucket-num{margin-left:auto;font-size:30px;font-weight:900;line-height:26px;min-width:30px;text-align:right;font-variant-numeric:tabular-nums;display:inline-block}
+.b-env .bucket-num{color:#1b6a94}.b-bio .bucket-num{color:#1d6b3d}.b-fos .bucket-num{color:#7a4a12}
+.bucket-unit{font-size:18px;font-weight:700;color:#7c8890}
+.chips-row{height:32px;position:relative}
+#chipLayer{position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none}
+.chip{position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;color:#fff;font-size:17px;font-weight:900;display:flex;align-items:center;justify-content:center;transition:transform .7s cubic-bezier(.3,1.25,.5,1), background-color .3s;box-shadow:inset 0 -2px 0 rgba(0,0,0,.16), 0 1px 2px rgba(0,0,0,.2);will-change:transform}
+.chip.noanim{transition:none}
+.chip-env{background:#2e86c1}.chip-bio{background:#2f9e5b}.chip-fos{background:#8a5a22;color:#ffe1a6}
+@keyframes numPop{0%{transform:scale(1)}45%{transform:scale(1.35)}100%{transform:scale(1)}}
+.bucket-num.pop{animation:numPop .45s ease}
+.counter-foot{margin-top:6px;height:24px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;color:#5c6a71;white-space:nowrap}
+.counter-foot .eq{padding:0 3px}.counter-foot .eq.env{color:#1b6a94}.counter-foot .eq.bio{color:#1d6b3d}.counter-foot .eq.fos{color:#7a4a12}
+.counter-foot b{color:#1f2d36;font-size:22px;padding:0 2px}
+.counter-foot .eqnote{margin-left:8px;font-size:18px;color:#1d6b3d;background:#e7f6ec;padding:1px 8px;border-radius:8px}
+
+/* narration */
+.narr{flex:1;min-height:0;display:flex;flex-direction:column;padding:13px 18px}
+.crumbs{display:flex;align-items:center;gap:5px;flex-wrap:nowrap;height:27px;flex:none}
+.crumb{font-size:19px;font-weight:800;padding:1px 10px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 2px #d6dde0;color:#8b989e;white-space:nowrap;line-height:23px}
+.crumb.done{background:#fff1df;box-shadow:inset 0 0 0 2px #efa55f;color:#a85a12}
+.crumb.current{background:#f07818;box-shadow:inset 0 0 0 2px #c85a0c;color:#fff}
+.crumb-sep{font-size:18px;font-weight:900;color:#9aa6ab;line-height:1}
+.narr-head{display:flex;align-items:center;gap:10px;margin-top:6px;height:38px;flex:none}
+.narr-badge{font-size:31px;font-weight:900;letter-spacing:1px;white-space:nowrap;line-height:38px}
+.narr-proc{font-size:21px;font-weight:800;padding:3px 13px;border-radius:999px;background:#fff3e3;color:#b0520d;box-shadow:inset 0 0 0 2.5px #f07818;white-space:nowrap;line-height:1.3}
+.narr-proc.start{background:#eef6fa;color:#33667e;box-shadow:inset 0 0 0 2.5px #9cc4d8}
+.narr-text{margin-top:6px;font-size:25px;line-height:1.42;font-weight:600;color:#22323b;letter-spacing:.3px}
+.narr-form{margin-top:auto;display:flex;align-items:center;gap:8px;flex:none;padding-top:4px}
+.form-label{font-size:20px;font-weight:800;color:#7c8890;white-space:nowrap}
+.form-pill{font-size:21px;font-weight:800;padding:2px 12px;border-radius:10px;white-space:nowrap;line-height:1.3}
+.form-co2{background:#e8f4fb;color:#165b82;box-shadow:inset 0 0 0 2px #a9d3ea}
+.form-organic{background:#e8f7ed;color:#1a663a;box-shadow:inset 0 0 0 2px #a5d9b7}
+.form-fossil{background:#f5ecdf;color:#74460f;box-shadow:inset 0 0 0 2px #d9bf96}
+.narr-foot{flex:none;min-height:24px;margin-top:5px}
+.start-hint{font-size:20px;font-weight:800;color:#c25c0a;line-height:24px}
+.summary{display:flex;align-items:center;gap:10px;background:#fff4e2;border-radius:14px;padding:7px 10px;box-shadow:inset 0 0 0 2px #f3c084}
+.summary span{font-size:18px;font-weight:800;line-height:1.32;color:#8a4308;flex:1}
+.btn-go{flex:none;font-size:19px;font-weight:900;color:#fff;background:#f07818;border-radius:10px;padding:9px 10px;white-space:nowrap;box-shadow:0 2px 0 #c05a0c;line-height:1.2}
+.btn-go:hover{background:#e56d10}
+.btn-go:active{transform:translateY(2px);box-shadow:none}
+
+/* routes */
+.routes{flex:none}
+.block-label{font-size:20px;font-weight:900;color:#33454e;height:24px;line-height:24px;margin-bottom:3px;white-space:nowrap}
+.block-label span{font-size:17px;font-weight:700;color:#7c8890;margin-left:6px}
+.route-btns{display:flex;gap:8px}
+.route-btn{flex:1;height:52px;border-radius:14px;background:#fffdf8;box-shadow:inset 0 0 0 2.5px #d9cfbc, 0 2px 0 rgba(150,125,85,.16);font-size:21px;font-weight:800;color:#3c4d56;display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;transition:background .2s;padding:0 4px}
+.route-btn:hover{background:#fff5e6}
+.route-btn:active{transform:translateY(2px);box-shadow:inset 0 0 0 2.5px #d9cfbc}
+.route-no{width:26px;height:26px;border-radius:50%;background:#e8dfcd;color:#5f6d74;font-size:16px;font-weight:900;display:flex;align-items:center;justify-content:center;flex:none}
+.route-btn.active{background:#fff1df;box-shadow:inset 0 0 0 3px #f07818, 0 2px 0 rgba(190,95,15,.25);color:#a4480a}
+.route-btn.active .route-no{background:#f07818;color:#fff}
+
+/* playback */
+.playback{flex:none;display:flex;gap:8px}
+.pbtn{flex:1;height:64px;border-radius:16px;background:#fffdf8;box-shadow:inset 0 0 0 2.5px #d9cfbc, 0 2px 0 rgba(150,125,85,.16);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:21px;font-weight:900;color:#33454e;transition:background .15s;padding:0}
+.pbtn svg{width:22px;height:22px;display:block}
+.pbtn:hover{background:#fff5e6}
+.pbtn:active{transform:translateY(2px);box-shadow:inset 0 0 0 2.5px #d9cfbc}
+.pbtn.primary{background:linear-gradient(#ff9a3c,#f07818);box-shadow:inset 0 0 0 2.5px #c85a0c, 0 3px 0 #b3510a;color:#fff}
+.pbtn.primary:hover{background:linear-gradient(#ffa64d,#f27f22)}
+.pbtn.primary:active{box-shadow:inset 0 0 0 2.5px #c85a0c;transform:translateY(3px)}
+.pbtn:disabled{opacity:.38;cursor:default;transform:none}
+.pbtn:disabled:hover{background:#fffdf8}
+.pbtn.primary:disabled{background:linear-gradient(#ff9a3c,#f07818)}
+.pbtn.pulse{animation:pulseBtn 1.6s ease-in-out infinite}
+@keyframes pulseBtn{0%,100%{box-shadow:inset 0 0 0 2.5px #c85a0c, 0 3px 0 #b3510a, 0 0 0 0 rgba(240,120,24,.55)}50%{box-shadow:inset 0 0 0 2.5px #c85a0c, 0 3px 0 #b3510a, 0 0 0 10px rgba(240,120,24,0)}}
+
+/* human page card */
+.human{flex:1;min-height:0;display:flex;flex-direction:column;padding:14px 18px}
+.human .narr-text{margin-top:6px;font-size:23px;line-height:1.4}
+.human-toggle{margin-top:10px;height:68px;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 2.5px #d9cfbc, 0 2px 0 rgba(150,125,85,.16);display:flex;align-items:center;gap:10px;padding:0 12px 0 16px;width:100%;flex:none;transition:background .25s, box-shadow .25s}
+.human-toggle:hover{background:#fff7ea}
+.ht-label{font-size:24px;font-weight:900;color:#2b3b44;white-space:nowrap}
+.ht-state{margin-left:auto;font-size:23px;font-weight:900;color:#7c8890;min-width:52px;text-align:right;white-space:nowrap}
+.ht-track{width:88px;height:48px;border-radius:999px;background:#c3cdd2;position:relative;flex:none;transition:background .25s}
+.ht-knob{position:absolute;top:5px;left:5px;width:38px;height:38px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.28);transition:transform .28s cubic-bezier(.34,1.4,.64,1)}
+.human-toggle.on{background:#fff3e4;box-shadow:inset 0 0 0 3px #f07818, 0 2px 0 rgba(190,95,15,.22)}
+.human-toggle.on .ht-state{color:#c2410c}
+.human-toggle.on .ht-track{background:#f07818}
+.human-toggle.on .ht-knob{transform:translateX(40px)}
+.trend{margin-top:10px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 4px;flex:none}
+.trend-chip{font-size:20px;font-weight:800;padding:3px 10px;border-radius:999px;background:#f3eee3;box-shadow:inset 0 0 0 2px #ddd2bd;color:#8a959a;white-space:nowrap;transition:background .35s ease, box-shadow .35s ease, color .35s ease}
+.trend-pair{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.trend-arrow{font-size:19px;font-weight:900;color:#b6c0c4;transition:color .35s ease}
+.human.on .trend-chip[data-t="1"]{background:#ffe9d1;box-shadow:inset 0 0 0 2px #f07818;color:#a4480a;transition-delay:.1s}
+.human.on .trend-chip[data-t="2"]{background:#ffe3c4;box-shadow:inset 0 0 0 2px #e2620f;color:#9c4208;transition-delay:.45s}
+.human.on .trend-chip[data-t="3"]{background:#fde0d8;box-shadow:inset 0 0 0 2px #d63a17;color:#b3260c;transition-delay:.85s}
+.human.on .trend-arrow{color:#f07818;transition-delay:.3s}
+.human-hint{margin-top:8px;font-size:20px;font-weight:800;color:#7c8890;line-height:1.38;transition:color .3s}
+.human.on .human-hint{color:#c2410c}
+.human-note{margin-top:10px;font-size:18px;font-weight:700;color:#5f6e75;line-height:1.45;background:#f3eee3;border-radius:12px;padding:8px 12px}
+.human-note b{color:#1d6b3d}
+
+/* footer */
+#signature{position:absolute;left:26px;bottom:9px;font-size:21px;font-weight:800;color:#6d6350;letter-spacing:1px}
+#keyhint{position:absolute;right:26px;bottom:11px;font-size:18px;font-weight:700;color:#8f8776;letter-spacing:.5px}
+
+
+/* ================= 手機版：跟著一顆碳走（≤900px） ================= */
+/* 桌機：讓頁籤列右側留出空位給放在全螢幕鍵左側的「讚」按鈕（見頁尾 ycd-donate-desktop-left） */
+@media (min-width:901px){
+  #topbar .tabs{margin-right:52px}
+}
+@media (max-width:900px){
+  html,body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto}
+  body{user-select:text;-webkit-user-select:text}
+  #viewport{position:relative;inset:auto;overflow:visible;min-height:100dvh}
+  #stage{position:relative;left:auto;top:auto;width:100%;height:auto;min-height:100dvh;transform:none!important;overflow:visible;background:radial-gradient(120% 120% at 18% -10%,#fcf9f2,#f4eddf 62%,#eee4cf);box-shadow:none;display:flex;flex-direction:column;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+
+  /* ---------- 標題與頁籤 ---------- */
+  #topbar{position:relative;left:auto;top:auto;width:100%;height:auto;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:calc(12px + env(safe-area-inset-top,0px)) 62px 0 14px}
+  #title{font-size:23px;letter-spacing:.5px}
+  .hpill{font-size:11.5px;padding:3px 9px;border-radius:999px}
+  .hpill.topic{letter-spacing:1px}
+  .hpill.note{display:none}
+  #topbar .spacer{display:none}
+  .tabs{margin-top:2px;padding:3px;gap:3px;border-radius:999px}
+  .tab{height:36px;padding:0 14px;font-size:13px;border-radius:999px}
+  .icon-btn{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:calc(10px + env(safe-area-inset-right,0px));width:44px;height:44px;border-radius:13px;margin:0;z-index:120}
+  .icon-btn svg{width:21px;height:21px}
+  #ycd-lesson-donate-dock{position:absolute!important;top:calc(64px + env(safe-area-inset-top,0px))!important;right:calc(10px + env(safe-area-inset-right,0px))!important}
+
+  /* ---------- 主圖：SVG 全寬等比顯示，放大圖內文字 ---------- */
+  #sceneWrap{display:block;width:100%}
+  .scene{position:relative;left:auto;top:auto;width:100%;height:auto;max-width:100%;display:block;flex:none;margin:56px 0 0}
+  #sceneCycle .skyTitle{font-size:48px}
+  #sceneCycle .skySub{font-size:30px}
+  #sceneCycle .pill{transform:scale(1.42);transform-box:fill-box;transform-origin:center}
+  #sceneCycle .pill.st-active{animation-name:pillPopM}
+  #sceneCycle .pill.tag text{font-size:24px}
+  #sceneCycle .burn-pill-g{transform:translate(84px,366px)}
+  #sceneCycle .plateText{font-size:33px}
+  #sceneCycle .soilNote{font-size:27px}
+  #sceneCycle .dotC{font-size:32px}
+  @keyframes pillPopM{0%{transform:scale(1.22)}60%{transform:scale(1.59)}100%{transform:scale(1.42)}}
+  #sceneHuman .ghTagText{font-size:30px}
+  #sceneHuman .co2Tag text{font-size:28px}
+  #sceneHuman .bldText{font-size:38px}
+  #sceneHuman .h-air rect{width:120px;height:54px;x:-60px;y:-27px;rx:27px}
+  #sceneHuman .h-air text{font-size:32px}
+  #sceneHuman .h-car-tag rect{width:118px;height:42px;x:-59px;y:-21px;rx:21px}
+  #sceneHuman .h-car-tag text{font-size:28px!important}
+  #sceneHuman .h-coal-tag rect{width:190px;height:48px;x:-95px;y:-24px;rx:24px}
+  #sceneHuman .h-coal-tag text{font-size:31px!important}
+  #sceneHuman .chipC{font-size:26px}
+
+  /* ---------- 下方卡片 ---------- */
+  #panel{position:static;left:auto;top:auto;width:auto;height:auto;padding:0 12px;margin-top:10px;gap:10px}
+  .card{padding:12px 14px;border-radius:18px}
+  .counter-head{height:auto;margin-bottom:2px}
+  .counter-title{font-size:19px}
+  .total-badge{font-size:11.5px;padding:3px 8px}
+  .bucket{margin-top:6px}
+  .bucket-top{height:24px}
+  .bucket-name{font-size:15px;line-height:24px}
+  .bucket-num{font-size:22px;line-height:24px;min-width:24px}
+  .bucket-unit{font-size:12px}
+  .chips-row{height:34px}
+  .counter-foot{height:auto;margin-top:6px;flex-wrap:wrap;gap:2px 4px;font-size:13px}
+  .counter-foot b{font-size:14.5px}
+  .counter-foot .eqnote{font-size:11px;margin-left:3px;padding:1px 6px}
+
+  #cyclePanel,#humanPanel{gap:10px}
+  .narr,.human{padding:12px 14px}
+  .crumbs{height:auto;gap:4px;flex-wrap:wrap}
+  .crumb{font-size:11.5px;padding:1px 8px;line-height:20px}
+  .crumb-sep{font-size:11.5px}
+  .narr-head{height:auto;margin-top:4px;gap:8px;flex-wrap:wrap}
+  .narr-badge{font-size:21px;line-height:1.2}
+  .narr-proc{font-size:12px;padding:2px 8px}
+  .narr-text,.human .narr-text{margin-top:6px;font-size:15px;line-height:1.68;letter-spacing:.01em}
+  .narr-form{margin-top:10px;flex-wrap:wrap;gap:6px}
+  .form-label{font-size:12px}
+  .form-pill{font-size:12.5px;padding:2px 8px;border-radius:8px}
+  .narr-foot{margin-top:4px;min-height:0}
+  .start-hint{font-size:12.5px;line-height:1.45}
+  .summary{padding:7px 8px;gap:6px;border-radius:11px}
+  .summary span{font-size:12px;line-height:1.45}
+  .btn-go{font-size:12px;padding:7px 8px;border-radius:8px}
+
+  .routes{gap:0}
+  .block-label{font-size:14px;height:auto;line-height:1.4;white-space:normal;margin-bottom:5px}
+  .block-label span{font-size:11.5px;display:block;margin-left:0}
+  .route-btns{gap:6px}
+  .route-btn{height:42px;border-radius:12px;font-size:12.5px;gap:4px;padding:0 4px}
+  .route-no{width:22px;height:22px;font-size:11px}
+  .playback{gap:6px}
+  .pbtn{height:52px;border-radius:13px;font-size:12.5px;gap:1px}
+  .pbtn svg{width:18px;height:18px}
+
+  .human-toggle{margin-top:8px;height:54px;padding:0 10px 0 12px;gap:8px;border-radius:15px}
+  .ht-label{font-size:15px}
+  .ht-state{font-size:14px;min-width:38px}
+  .ht-track{width:62px;height:34px}
+  .ht-knob{width:26px;height:26px;top:4px;left:4px}
+  .human-toggle.on .ht-knob{transform:translateX(28px)}
+  .trend{margin-top:8px;gap:4px}
+  .trend-chip{font-size:12px;padding:3px 8px}
+  .trend-arrow{font-size:12px}
+  .human-hint{margin-top:6px;font-size:13px}
+  .human-note{margin-top:8px;font-size:12px;padding:8px 10px;border-radius:10px;line-height:1.6}
+
+  #signature{position:static;left:auto;bottom:auto;padding:12px 14px 0;font-size:12.5px;text-align:right}
+  #keyhint{display:none}
+}
+
+</style>
+<style id="ycd-lesson-donate-style">
+/* 昱成自然｜教學 HTML 小額贊助圖示按鈕、是／否詢問與既定贊助彈窗
+   彈窗沿用 D:\DHS_workspace\shared\donate-button 的紙質配色、標題與五個綠界連結。 */
+.ycd-lesson-donate-dock {
+  position: fixed;
+  top: calc(64px + env(safe-area-inset-top));
+  right: calc(10px + env(safe-area-inset-right));
+  z-index: 2147483000;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  pointer-events: none;
+}
+.ycd-lesson-donate-dock > * { pointer-events: auto; }
+
+.ycd-donate-button.ycd-donate-icon {
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  border: 1.5px solid var(--line, #1d2832);
+  border-radius: 12px;
+  background: var(--paper, #fffaf0);
+  color: var(--ink, #19232d);
+  box-shadow: 3px 3px 0 var(--shadow, rgba(11, 22, 32, 0.18));
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+.ycd-donate-button.ycd-donate-icon:hover { background: var(--paper-2, #f4ead8); }
+.ycd-donate-button.ycd-donate-icon:active {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 var(--shadow, rgba(11, 22, 32, 0.18));
+}
+.ycd-donate-button.ycd-donate-icon svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ycd-donate-button.ycd-donate-icon:focus-visible,
+.ycd-donate-dialog button:focus-visible,
+.ycd-donate-dialog a:focus-visible,
+.ycd-donate-confirm button:focus-visible {
+  outline: 3px solid #1b7fd6;
+  outline-offset: 3px;
+}
+
+.ycd-donate-dialog,
+.ycd-donate-confirm {
+  box-sizing: border-box;
+  margin: auto;
+  border: 1.5px solid var(--line, #1d2832);
+  border-radius: 18px;
+  background: var(--paper, #fffaf0);
+  color: var(--ink, #19232d);
+  box-shadow: 8px 8px 0 rgba(11, 22, 32, 0.28);
+  overflow: auto;
+  font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", "Heiti TC", sans-serif;
+  color-scheme: light;
+}
+.ycd-donate-dialog *,
+.ycd-donate-confirm * { box-sizing: border-box; }
+.ycd-donate-dialog::backdrop,
+.ycd-donate-confirm::backdrop { background: rgba(7, 14, 22, 0.58); }
+
+.ycd-donate-dialog {
+  width: min(470px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 22px 24px 20px;
+}
+.ycd-donate-dialog-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+.ycd-donate-kicker {
+  margin: 0;
+  color: var(--ink-muted, #69737a);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+.ycd-donate-close {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1.5px solid var(--line, #1d2832);
+  border-radius: 10px;
+  background: var(--paper, #fffaf0);
+  color: var(--ink, #19232d);
+  box-shadow: 2px 2px 0 var(--shadow, rgba(11, 22, 32, 0.18));
+  cursor: pointer;
+}
+.ycd-donate-close:hover { background: var(--paper-2, #f4ead8); }
+.ycd-donate-close svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ycd-donate-dialog h2 {
+  margin: 0 0 14px;
+  padding: 0;
+  color: var(--ink, #19232d);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+}
+.ycd-donate-amounts {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin: 4px 0 14px;
+}
+.ycd-donate-amount {
+  min-height: 44px;
+  padding: 6px 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--line, #1d2832);
+  border-radius: 11px;
+  background: #fffdf8;
+  color: var(--ink, #19232d);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 var(--shadow, rgba(11, 22, 32, 0.18));
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+.ycd-donate-amount:hover { background: var(--paper-2, #f4ead8); }
+.ycd-donate-amount:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--shadow, rgba(11, 22, 32, 0.18));
+}
+
+.ycd-donate-confirm {
+  width: min(320px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 22px 24px 20px;
+  text-align: center;
+}
+.ycd-donate-confirm-title {
+  margin: 0 0 18px;
+  padding: 0;
+  color: var(--ink, #19232d);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+.ycd-donate-confirm-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.ycd-donate-confirm-actions button {
+  min-width: 92px;
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 1.5px solid var(--line, #1d2832);
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 2px 2px 0 var(--shadow, rgba(11, 22, 32, 0.18));
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+.ycd-donate-no {
+  background: #fffdf8;
+  color: var(--ink, #19232d);
+}
+.ycd-donate-no:hover { background: var(--paper-2, #f4ead8); }
+.ycd-donate-yes {
+  background: var(--ink, #19232d);
+  color: var(--paper, #fffaf0);
+}
+.ycd-donate-yes:hover { background: #2b3947; }
+.ycd-donate-confirm-actions button:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--shadow, rgba(11, 22, 32, 0.18));
+}
+
+@media (max-width: 520px) {
+  .ycd-donate-dialog {
+    width: min(470px, calc(100vw - 24px));
+    padding: 18px 18px 16px;
+  }
+  .ycd-donate-dialog h2 { font-size: 20px; }
+  .ycd-donate-amounts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ycd-donate-confirm {
+    width: min(300px, calc(100vw - 24px));
+    padding: 18px 18px 16px;
+  }
+  .ycd-donate-confirm-title { font-size: 18px; }
+}
+
+/* 元件固定使用 canonical 紙張色票，不受各頁 --ink / --paper 變數影響 */
+.ycd-lesson-donate-dock,.ycd-donate-dialog,.ycd-donate-confirm{--ink:#19232d;--paper:#fffaf0;--paper-2:#f4ead8;--line:#1d2832;--ink-muted:#69737a;--shadow:rgba(11,22,32,.18);}
+
+</style>
+</head>
+<body>
+<div id="viewport">
+<div id="stage">
+<header id="topbar">
+  <h1 id="title">跟著一顆碳走</h1>
+  <span class="hpill topic">碳循環</span>
+  <span class="hpill note">示意，只畫課本提到的路徑</span>
+  <span class="spacer"></span>
+  <div class="tabs" role="tablist" aria-label="頁面切換">
+    <button class="tab active" id="tabCycle" role="tab" aria-selected="true" type="button">跟著碳走</button>
+    <button class="tab" id="tabHuman" role="tab" aria-selected="false" type="button">人類活動</button>
+  </div>
+  <button id="btnFullscreen" class="icon-btn" type="button" aria-label="全螢幕" title="全螢幕">
+    <svg id="icExpand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5"/><path d="M20 9V4h-5"/><path d="M4 15v5h5"/><path d="M20 15v5h-5"/></svg>
+    <svg id="icCollapse" class="is-hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4"/><path d="M15 4v5h5"/><path d="M9 20v-5H4"/><path d="M15 20v-5h5"/></svg>
+  </button>
+</header>
+<svg id="sceneCycle" class="scene" viewBox="0 0 1100 768" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="碳循環示意圖：空氣、植物、動物、分解者與化石燃料">
+  <defs>
+    <clipPath id="sceneClip"><rect x="0" y="0" width="1100" height="768" rx="26"/></clipPath>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4f5fd"/><stop offset="1" stop-color="#cde9f7"/></linearGradient>
+    <linearGradient id="soilGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c99c6d"/><stop offset="1" stop-color="#96693f"/></linearGradient>
+    <radialGradient id="dotGrad" cx="0.34" cy="0.28" r="0.85"><stop offset="0" stop-color="#ffd987"/><stop offset="0.55" stop-color="#ff9a3c"/><stop offset="1" stop-color="#ee6717"/></radialGradient>
+    <filter id="dotShadow" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#7a3400" flood-opacity="0.4"/></filter>
+    <g id="co2Muted">
+      <circle cx="-27" cy="0" r="11" fill="#a3c9dc"/><circle cx="27" cy="0" r="11" fill="#a3c9dc"/><circle cx="0" cy="0" r="17" fill="#5f96b2"/>
+      <text x="-27" y="4.5" class="molO">O</text><text x="27" y="4.5" class="molO">O</text><text x="0" y="6" class="molC">C</text>
+    </g>
+    <marker id="ah-dim" viewBox="0 0 12 12" refX="9.2" refY="6" markerWidth="4.8" markerHeight="4.8" orient="auto" markerUnits="strokeWidth"><path d="M1.5 1.5 L10.5 6 L1.5 10.5 Z" fill="#b6c1c5" stroke="#b6c1c5" stroke-width="1.4" stroke-linejoin="round"/></marker>
+    <marker id="ah-idle" viewBox="0 0 12 12" refX="9.2" refY="6" markerWidth="4.8" markerHeight="4.8" orient="auto" markerUnits="strokeWidth"><path d="M1.5 1.5 L10.5 6 L1.5 10.5 Z" fill="#2f7fa3" stroke="#2f7fa3" stroke-width="1.4" stroke-linejoin="round"/></marker>
+    <marker id="ah-done" viewBox="0 0 12 12" refX="9.2" refY="6" markerWidth="4.8" markerHeight="4.8" orient="auto" markerUnits="strokeWidth"><path d="M1.5 1.5 L10.5 6 L1.5 10.5 Z" fill="#dd8f45" stroke="#dd8f45" stroke-width="1.4" stroke-linejoin="round"/></marker>
+    <marker id="ah-active" viewBox="0 0 12 12" refX="9.2" refY="6" markerWidth="4.8" markerHeight="4.8" orient="auto" markerUnits="strokeWidth"><path d="M1.5 1.5 L10.5 6 L1.5 10.5 Z" fill="#f07818" stroke="#f07818" stroke-width="1.4" stroke-linejoin="round"/></marker>
+  </defs>
+  <g clip-path="url(#sceneClip)">
+    <rect x="0" y="0" width="1100" height="768" fill="#faf6ee"/>
+    <!-- 空氣 -->
+    <rect x="14" y="8" width="1072" height="160" rx="26" fill="url(#skyGrad)" stroke="#9ed0e6" stroke-width="2.5"/>
+    <text x="38" y="58" class="skyTitle">空氣</text>
+    <text x="40" y="99" class="skySub">碳以二氧化碳（CO₂）的形式存在</text>
+    <use href="#co2Muted" x="630" y="54"/><use href="#co2Muted" x="762" y="52"/><use href="#co2Muted" x="895" y="56"/><use href="#co2Muted" x="1022" y="52"/>
+    <!-- 地面 -->
+    <rect x="0" y="556" width="1100" height="16" fill="#79c065"/>
+    <rect x="0" y="570" width="1100" height="198" fill="url(#soilGrad)"/>
+    <g fill="#b3885c" opacity="0.55">
+      <ellipse cx="62" cy="612" rx="12" ry="6"/><ellipse cx="650" cy="606" rx="10" ry="5"/><ellipse cx="985" cy="622" rx="13" ry="6"/><ellipse cx="560" cy="700" rx="11" ry="5"/><ellipse cx="1042" cy="714" rx="12" ry="6"/><ellipse cx="404" cy="760" rx="9" ry="4"/><ellipse cx="930" cy="744" rx="10" ry="5"/><ellipse cx="66" cy="742" rx="11" ry="5"/>
+    </g>
+    <!-- 化石燃料 -->
+    <g id="nodeFossil">
+      <ellipse cx="245" cy="628" rx="118" ry="32" fill="#2f2c33"/>
+      <circle cx="185" cy="620" r="24" fill="#443f4a"/>
+      <circle cx="240" cy="608" r="28" fill="#3a3540"/>
+      <circle cx="296" cy="622" r="22" fill="#474250"/>
+      <circle cx="258" cy="640" r="17" fill="#3a3540"/>
+      <circle cx="204" cy="640" r="15" fill="#3a3540"/>
+      <ellipse cx="232" cy="596" rx="11" ry="5" fill="#7b7583" opacity=".8"/>
+      <ellipse cx="179" cy="610" rx="7" ry="3.5" fill="#7b7583" opacity=".8"/>
+      <ellipse cx="291" cy="613" rx="6" ry="3.5" fill="#7b7583" opacity=".8"/>
+    </g>
+    <!-- 分解者 -->
+    <g id="nodeDecomposer">
+      <circle cx="656" cy="652" r="4.5" fill="#a9cf6a"/><circle cx="645" cy="664" r="3.5" fill="#a9cf6a"/><circle cx="668" cy="668" r="3" fill="#a9cf6a"/>
+      <circle cx="814" cy="652" r="4" fill="#a9cf6a"/><circle cx="778" cy="666" r="3.5" fill="#a9cf6a"/>
+      <g transform="rotate(-18 796 630)">
+        <path d="M778 632 Q 790 610 814 614 Q 812 640 788 642 Z" fill="#c99a4e" stroke="#9c6d2c" stroke-width="2.5"/>
+        <path d="M786 636 Q 794 624 806 620" stroke="#9c6d2c" stroke-width="2" fill="none"/>
+      </g>
+      <rect x="745" y="648" width="14" height="22" rx="4" fill="#f3e3cf"/>
+      <ellipse cx="752" cy="644" rx="27" ry="17" fill="#ea8a7a"/>
+      <circle cx="743" cy="640" r="4" fill="#fff" opacity=".85"/><circle cx="760" cy="644" r="3" fill="#fff" opacity=".85"/>
+      <rect x="689" y="632" width="22" height="38" rx="6" fill="#f3e3cf"/>
+      <ellipse cx="700" cy="624" rx="44" ry="27" fill="#e06c5f"/>
+      <circle cx="686" cy="615" r="6.5" fill="#fff" opacity=".9"/><circle cx="714" cy="618" r="4.5" fill="#fff" opacity=".9"/><circle cx="700" cy="632" r="3.8" fill="#fff" opacity=".9"/>
+    </g>
+    <!-- 植物 -->
+    <g id="nodePlant">
+      <rect x="170" y="452" width="40" height="108" rx="8" fill="#8a5a2b"/>
+      <path d="M190 500 L150 462 M190 488 L232 452" stroke="#8a5a2b" stroke-width="10" stroke-linecap="round" fill="none"/>
+      <circle cx="128" cy="430" r="50" fill="#3a9a5e"/>
+      <circle cx="252" cy="427" r="52" fill="#43a868"/>
+      <circle cx="190" cy="392" r="86" fill="#3fa65b"/>
+      <circle cx="166" cy="362" r="38" fill="#74cf8f" opacity="0.55"/>
+    </g>
+    <!-- 動物 -->
+    <g id="nodeAnimal">
+      <ellipse cx="606" cy="553" rx="80" ry="9" fill="#000" opacity="0.12"/>
+      <ellipse cx="640" cy="384" rx="12" ry="42" transform="rotate(-9 640 384)" fill="#f7f3ec" stroke="#cfc4b4" stroke-width="2.5"/>
+      <ellipse cx="672" cy="382" rx="12" ry="42" transform="rotate(7 672 382)" fill="#f7f3ec" stroke="#cfc4b4" stroke-width="2.5"/>
+      <ellipse cx="640" cy="388" rx="5.5" ry="27" transform="rotate(-9 640 388)" fill="#f4b8b0"/>
+      <ellipse cx="672" cy="386" rx="5.5" ry="27" transform="rotate(7 672 386)" fill="#f4b8b0"/>
+      <circle cx="538" cy="508" r="15" fill="#ffffff" stroke="#cfc4b4" stroke-width="2.5"/>
+      <ellipse cx="604" cy="506" rx="60" ry="50" fill="#f9f5ef" stroke="#cfc4b4" stroke-width="2.5"/>
+      <ellipse cx="600" cy="546" rx="30" ry="11" fill="#f9f5ef" stroke="#cfc4b4" stroke-width="2.5"/>
+      <ellipse cx="648" cy="534" rx="18" ry="14" fill="#efe7da" stroke="#cfc4b4" stroke-width="2.5"/>
+      <circle cx="664" cy="458" r="38" fill="#f9f5ef" stroke="#cfc4b4" stroke-width="2.5"/>
+      <ellipse cx="678" cy="474" rx="13" ry="8" fill="#f6c4bc" opacity="0.75"/>
+      <circle cx="679" cy="452" r="5" fill="#333"/>
+      <circle cx="677.4" cy="450.4" r="1.7" fill="#fff"/>
+      <ellipse cx="697" cy="463" rx="5" ry="4" fill="#e58a8a"/>
+      <path d="M697 467 q -5 8 -12 5" stroke="#b98b6a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    </g>
+    <!-- 名牌 -->
+    <g transform="translate(190,214)"><rect x="-112" y="-23" width="224" height="46" rx="23" fill="#fffdf8" stroke="#3fa65b" stroke-width="3.5"/><text y="9" class="plateText" fill="#1d6b3d">植物（生產者）</text></g>
+    <g transform="translate(630,214)"><rect x="-112" y="-23" width="224" height="46" rx="23" fill="#fffdf8" stroke="#d9832b" stroke-width="3.5"/><text y="9" class="plateText" fill="#a04f0c">動物（消費者）</text></g>
+    <g transform="translate(245,702)"><rect x="-88" y="-22" width="176" height="44" rx="22" fill="#2c2a33" stroke="#f0b429" stroke-width="3"/><text y="9" class="plateText" fill="#ffd98a">化石燃料</text></g>
+    <text x="245" y="754" class="soilNote">古代生物留下的碳</text>
+    <g transform="translate(720,702)"><rect x="-78" y="-22" width="156" height="44" rx="22" fill="#fffdf8" stroke="#8455c4" stroke-width="3.5"/><text y="9" class="plateText" fill="#5e3a94">分解者</text></g>
+    <text x="720" y="754" class="soilNote">分解動植物的遺體</text>
+    <!-- 箭頭 -->
+    <g id="arrows">
+      <path id="arr-photo" class="arrow" d="M 338 170 C 344 226, 318 278, 272 320"/>
+      <path id="arr-eat" class="arrow" d="M 298 474 C 372 480, 458 486, 534 492"/>
+      <path id="arr-breathe" class="arrow" d="M 700 440 C 726 380, 738 290, 742 172"/>
+      <path id="arr-remains" class="arrow" d="M 696 500 C 752 516, 790 548, 782 596"/>
+      <path id="arr-bury" class="arrow" d="M 584 552 C 540 598, 440 604, 352 616"/>
+      <path id="arr-burn" class="arrow" d="M 132 616 C 92 592, 70 520, 70 420 L 70 172"/>
+      <path id="arr-decompose" class="arrow" d="M 806 648 C 880 628, 948 548, 948 420 L 948 172"/>
+    </g>
+    <!-- 箭頭標籤 -->
+    <g transform="translate(328,276)"><g class="pill" data-pill="photo"><rect x="-75" y="-23" width="150" height="46" rx="23"/><text y="9.5">光合作用</text></g></g>
+    <g transform="translate(410,480)"><g class="pill" data-pill="eat"><rect x="-50" y="-22" width="100" height="44" rx="22"/><text y="9.5">攝食</text></g></g>
+    <g transform="translate(742,280)"><g class="pill" data-pill="breathe"><rect x="-75" y="-23" width="150" height="46" rx="23"/><text y="9.5">呼吸作用</text></g></g>
+    <g transform="translate(838,566)"><g class="pill tag" data-pill="remains"><rect x="-43" y="-17" width="86" height="34" rx="17"/><text y="7.5">遺體</text></g></g>
+    <g transform="translate(468,626)"><g class="pill tag" data-pill="bury"><rect x="-84" y="-17" width="168" height="34" rx="17"/><text y="7.5">遺體埋入地下</text></g></g>
+    <g transform="translate(948,400)"><g class="pill" data-pill="decompose"><rect x="-75" y="-23" width="150" height="46" rx="23"/><text y="9.5">分解作用</text></g></g>
+    <g class="burn-pill-g" transform="translate(70,366)"><g class="pill" data-pill="burn"><rect x="-52" y="-23" width="104" height="46" rx="23"/><text y="9.5">燃燒</text></g></g>
+    <path id="motionPath" d="" fill="none" stroke="none"/>
+    <!-- 碳點 -->
+    <g id="carbonDot" class="rest" transform="translate(468,134)">
+      <circle id="pauseRing" r="34" fill="none" stroke="#1f7fb0" stroke-width="3.5" stroke-dasharray="7 6" stroke-linecap="round"/>
+      <g id="dotInner">
+        <circle r="25" fill="url(#dotGrad)" stroke="#fff" stroke-width="4" filter="url(#dotShadow)"/>
+        <text y="10.5" class="dotC">C</text>
+      </g>
+    </g>
+  </g>
+</svg>
+<main id="sceneWrap">
+<svg id="sceneHuman" class="scene is-hidden" viewBox="0 0 1100 768" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="人類活動示意圖：燃燒化石燃料，把碳送回空氣中">
+  <defs>
+    <clipPath id="sceneClip2"><rect x="0" y="0" width="1100" height="768" rx="26"/></clipPath>
+    <linearGradient id="skyGrad2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4f5fd"/><stop offset="1" stop-color="#cde9f7"/></linearGradient>
+    <linearGradient id="warmGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a2b"/><stop offset="0.6" stop-color="#ffb35c"/><stop offset="1" stop-color="#ffd9a0"/></linearGradient>
+    <radialGradient id="dotGrad2" cx="0.34" cy="0.28" r="0.85"><stop offset="0" stop-color="#ffd987"/><stop offset="0.55" stop-color="#ff9a3c"/><stop offset="1" stop-color="#ee6717"/></radialGradient>
+    <g id="co2Air">
+      <circle cx="-34" cy="0" r="15" fill="#a3c9dc"/><circle cx="34" cy="0" r="15" fill="#a3c9dc"/><circle cx="0" cy="0" r="21" fill="#5f96b2"/>
+      <text x="-34" y="5" class="molO2">O</text><text x="34" y="5" class="molO2">O</text><text x="0" y="7" class="molC2">C</text>
+    </g>
+  </defs>
+  <g clip-path="url(#sceneClip2)">
+    <rect x="0" y="0" width="1100" height="768" fill="#faf6ee"/>
+    <!-- 空氣 -->
+    <rect x="14" y="8" width="1072" height="310" rx="28" fill="url(#skyGrad2)" stroke="#9ed0e6" stroke-width="2.5"/>
+    <rect id="ghWarm" x="14" y="8" width="1072" height="310" rx="28" fill="url(#warmGrad)"/>
+    <rect id="ghBlanket" x="34" y="24" width="1032" height="46" rx="23" fill="#fbbf24" stroke="#c2410c" stroke-width="3" stroke-dasharray="16 10"/>
+    <g class="h-air" transform="translate(82,44)"><rect x="-52" y="-22" width="104" height="44" rx="22" fill="#1f7fb0"/><text y="9.5" class="pillTextWhite">空氣</text></g>
+    <g transform="translate(550,284)"><g class="ghTag"><rect x="-128" y="-23" width="256" height="46" rx="23" fill="#d9480f" stroke="#fff" stroke-width="3"/><text y="9.5" class="ghTagText">溫室效應變強 ↑</text></g></g>
+    <use href="#co2Air" x="180" y="122"/><use href="#co2Air" x="385" y="112"/><use href="#co2Air" x="585" y="126"/><use href="#co2Air" x="790" y="112"/><use href="#co2Air" x="965" y="124"/>
+    <g id="hMolWrap0" transform="translate(292,206)" style="display:none"><g class="hMol"><circle cx="-34" cy="0" r="15" fill="#f6b26b"/><circle cx="34" cy="0" r="15" fill="#f6b26b"/><circle cx="0" cy="0" r="21" fill="#ef6f1a"/><text x="-34" y="5" class="molO2">O</text><text x="34" y="5" class="molO2">O</text><text x="0" y="7" class="molC2">C</text></g></g>
+    <g id="hMolWrap1" transform="translate(560,204)" style="display:none"><g class="hMol"><circle cx="-34" cy="0" r="15" fill="#f6b26b"/><circle cx="34" cy="0" r="15" fill="#f6b26b"/><circle cx="0" cy="0" r="21" fill="#ef6f1a"/><text x="-34" y="5" class="molO2">O</text><text x="34" y="5" class="molO2">O</text><text x="0" y="7" class="molC2">C</text></g></g>
+    <g id="hMolWrap2" transform="translate(802,208)" style="display:none"><g class="hMol"><circle cx="-34" cy="0" r="15" fill="#f6b26b"/><circle cx="34" cy="0" r="15" fill="#f6b26b"/><circle cx="0" cy="0" r="21" fill="#ef6f1a"/><text x="-34" y="5" class="molO2">O</text><text x="34" y="5" class="molO2">O</text><text x="0" y="7" class="molC2">C</text></g></g>
+    <!-- 地面 -->
+    <rect x="0" y="600" width="1100" height="14" fill="#79c065"/>
+    <rect x="0" y="614" width="1100" height="154" fill="url(#soilGrad)"/>
+    <g fill="#b3885c" opacity="0.55">
+      <ellipse cx="64" cy="650" rx="11" ry="5"/><ellipse cx="560" cy="656" rx="10" ry="5"/><ellipse cx="620" cy="742" rx="12" ry="6"/><ellipse cx="1010" cy="640" rx="12" ry="6"/><ellipse cx="960" cy="730" rx="10" ry="5"/><ellipse cx="760" cy="644" rx="8" ry="4"/>
+    </g>
+    <!-- 煙 -->
+    <g id="smokeMain">
+      <circle class="puff pf1" cx="321" cy="356" r="13" fill="#c9d9e0"/>
+      <circle class="puff pf2" cx="321" cy="356" r="13" fill="#c9d9e0"/>
+      <circle class="puff pf3" cx="321" cy="356" r="13" fill="#c9d9e0"/>
+      <circle class="puff pf4" cx="322" cy="360" r="12" fill="#c9d9e0"/>
+      <circle class="puff pf5" cx="214" cy="398" r="10" fill="#c9d9e0"/>
+    </g>
+    <g id="smokeExtra">
+      <circle class="puff pf6" cx="334" cy="352" r="15" fill="#f0aa62"/>
+      <circle class="puff pf7" cx="318" cy="358" r="14" fill="#f0aa62"/>
+      <circle class="puff pf8" cx="334" cy="352" r="15" fill="#f0aa62"/>
+      <circle class="puff pf9" cx="220" cy="398" r="12" fill="#f0aa62"/>
+    </g>
+    <g transform="translate(452,358)"><g class="co2Tag"><rect x="-62" y="-19" width="124" height="38" rx="19"/><text y="8">二氧化碳</text></g></g>
+    <!-- 發電廠 -->
+    <rect x="300" y="384" width="42" height="118" fill="#8093a0" stroke="#5a6a74" stroke-width="2.5"/>
+    <rect x="294" y="372" width="54" height="16" rx="3" fill="#c2410c"/>
+    <rect x="196" y="410" width="36" height="92" fill="#8093a0" stroke="#5a6a74" stroke-width="2.5"/>
+    <rect x="190" y="400" width="48" height="14" rx="3" fill="#c2410c"/>
+    <rect x="148" y="498" width="258" height="106" rx="6" fill="#a3b4be" stroke="#5a6a74" stroke-width="2.5"/>
+    <rect x="140" y="490" width="274" height="14" rx="4" fill="#5a6a74"/>
+    <rect x="172" y="516" width="32" height="24" rx="3" fill="#ffe9a8" stroke="#5a6a74" stroke-width="2"/>
+    <rect x="224" y="516" width="32" height="24" rx="3" fill="#ffe9a8" stroke="#5a6a74" stroke-width="2"/>
+    <rect x="276" y="516" width="32" height="24" rx="3" fill="#ffe9a8" stroke="#5a6a74" stroke-width="2"/>
+    <rect x="328" y="516" width="32" height="24" rx="3" fill="#ffe9a8" stroke="#5a6a74" stroke-width="2"/>
+    <text x="277" y="580" class="bldText">發電廠</text>
+    <!-- 汽機車 -->
+    <g id="carPuffs">
+      <circle class="puff cp1" cx="838" cy="584" r="10" fill="#c9d9e0"/>
+      <circle class="puff cp2" cx="838" cy="584" r="10" fill="#c9d9e0"/>
+      <circle class="puff cp3" cx="838" cy="584" r="11" fill="#f0aa62"/>
+    </g>
+    <g id="car">
+      <ellipse cx="748" cy="611" rx="92" ry="8" fill="#000" opacity=".15"/>
+      <path d="M 700 562 L 714 536 L 768 536 L 788 562 Z" fill="#4aa7b5" stroke="#256b76" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M 716 560 L 725 545 L 745 545 L 745 560 Z" fill="#d9f1f6"/>
+      <path d="M 752 545 L 766 545 L 777 560 L 752 560 Z" fill="#d9f1f6"/>
+      <rect x="662" y="560" width="168" height="34" rx="13" fill="#2f8f9d" stroke="#256b76" stroke-width="2.5"/>
+      <circle cx="694" cy="594" r="15" fill="#2b2f36"/><circle cx="694" cy="594" r="6.5" fill="#aab4bb"/>
+      <circle cx="798" cy="594" r="15" fill="#2b2f36"/><circle cx="798" cy="594" r="6.5" fill="#aab4bb"/>
+    </g>
+    <g class="h-car-tag" transform="translate(746,514)"><rect x="-44" y="-17" width="88" height="34" rx="17" fill="#fffdf8" stroke="#256b76" stroke-width="2.5"/><text y="7.5" style="font-size:21px;font-weight:800;fill:#1d5f69;text-anchor:middle">汽機車</text></g>
+    <!-- 化石燃料 -->
+    <g id="nodeCoal2">
+      <ellipse cx="280" cy="716" rx="176" ry="38" fill="#2f2c33"/>
+      <circle cx="188" cy="706" r="25" fill="#443f4a"/><circle cx="270" cy="696" r="29" fill="#3a3540"/><circle cx="352" cy="708" r="23" fill="#474250"/><circle cx="300" cy="732" r="18" fill="#3a3540"/><circle cx="232" cy="734" r="16" fill="#3a3540"/>
+      <ellipse cx="262" cy="683" rx="11" ry="5" fill="#7b7583" opacity=".8"/><ellipse cx="182" cy="694" rx="7" ry="3.5" fill="#7b7583" opacity=".8"/><ellipse cx="348" cy="698" rx="6" ry="3.5" fill="#7b7583" opacity=".8"/>
+    </g>
+    <g id="hChip0" class="hChip" transform="translate(198,716)"><circle r="19" fill="url(#dotGrad2)" stroke="#fff" stroke-width="3"/><text y="7" class="chipC">C</text></g>
+    <g id="hChip1" class="hChip" transform="translate(280,704)"><circle r="19" fill="url(#dotGrad2)" stroke="#fff" stroke-width="3"/><text y="7" class="chipC">C</text></g>
+    <g id="hChip2" class="hChip" transform="translate(362,718)"><circle r="19" fill="url(#dotGrad2)" stroke="#fff" stroke-width="3"/><text y="7" class="chipC">C</text></g>
+    <g class="h-coal-tag" transform="translate(280,642)"><rect x="-84" y="-21" width="168" height="42" rx="21" fill="#2c2a33" stroke="#f0b429" stroke-width="3"/><text y="8.5" style="font-size:25px;font-weight:900;fill:#ffd98a;text-anchor:middle;letter-spacing:1px">化石燃料</text></g>
+    <g fill="none" stroke="none">
+      <path id="hPath0" d="M 198 716 C 140 644, 150 548, 214 478 C 262 425, 318 386, 320 322 C 322 270, 292 250, 292 206"/>
+      <path id="hPath1" d="M 280 704 C 228 640, 256 548, 322 480 C 358 434, 344 380, 344 320 C 344 264, 440 228, 560 204"/>
+      <path id="hPath2" d="M 362 718 C 330 648, 362 550, 404 480 C 436 426, 356 388, 352 322 C 350 260, 560 236, 802 208"/>
+    </g>
+  </g>
+</svg>
+<aside id="panel">
+  <section class="card counter" id="counterCard" aria-label="碳在哪裡">
+    <div class="counter-head">
+      <span class="counter-title">碳在哪裡？</span>
+      <span class="total-badge">總量 12 顆・不變</span>
+    </div>
+    <div class="bucket b-env">
+      <div class="bucket-top"><span class="bucket-name">環境中的碳</span><span class="bucket-num" id="numEnv">5</span><span class="bucket-unit">顆</span></div>
+      <div class="chips-row" id="rowEnv"></div>
+    </div>
+    <div class="bucket b-bio">
+      <div class="bucket-top"><span class="bucket-name">生物體內的碳</span><span class="bucket-num" id="numBio">4</span><span class="bucket-unit">顆</span></div>
+      <div class="chips-row" id="rowBio"></div>
+    </div>
+    <div class="bucket b-fos">
+      <div class="bucket-top"><span class="bucket-name">化石燃料（地下）</span><span class="bucket-num" id="numFos">3</span><span class="bucket-unit">顆</span></div>
+      <div class="chips-row" id="rowFos"></div>
+    </div>
+    <div class="counter-foot" id="counterEq"></div>
+    <div id="chipLayer" aria-hidden="true"></div>
+  </section>
+
+  <div id="cyclePanel">
+    <section class="card narr" id="narrCard" aria-live="polite">
+      <div class="crumbs" id="crumbs"></div>
+      <div class="narr-head"><span class="narr-badge" id="narrBadge">空氣</span><span class="narr-proc" id="narrProc">起點</span></div>
+      <p class="narr-text" id="narrText"></p>
+      <div class="narr-form"><span class="form-label">碳的形態</span><span class="form-pill form-co2" id="narrForm">二氧化碳（CO₂）</span></div>
+      <div class="narr-foot" id="narrFoot"></div>
+    </section>
+    <div class="routes" id="routesBlock">
+      <div class="block-label">選擇路線<span>同一顆碳，可以走不同的路</span></div>
+      <div class="route-btns">
+        <button class="route-btn active" data-r="0" type="button" aria-pressed="true"><span class="route-no">A</span>呼吸作用</button>
+        <button class="route-btn" data-r="1" type="button" aria-pressed="false"><span class="route-no">B</span>分解者</button>
+        <button class="route-btn" data-r="2" type="button" aria-pressed="false"><span class="route-no">C</span>化石燃料</button>
+      </div>
+    </div>
+    <div class="playback" id="playbackBlock">
+      <button class="pbtn" id="btnPrev" type="button" aria-label="上一步"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5 L7.5 12 L14.5 19"/></svg><span>上一步</span></button>
+      <button class="pbtn primary" id="btnNext" type="button" aria-label="下一步"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 5 L16.5 12 L9.5 19"/></svg><span>下一步</span></button>
+      <button class="pbtn" id="btnPause" type="button" aria-label="暫停"><svg id="icPause" viewBox="0 0 24 24"><rect x="6" y="5" width="4.2" height="14" rx="1.4" fill="currentColor"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.4" fill="currentColor"/></svg><svg id="icPlay" class="is-hidden" viewBox="0 0 24 24"><path d="M8 5 L19 12 L8 19 Z" fill="currentColor"/></svg><span id="btnPauseLabel">暫停</span></button>
+      <button class="pbtn" id="btnReplay" type="button" aria-label="重播"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><polyline points="4.2,3.4 6.8,6.4 3.2,7.6"/></svg><span>重播</span></button>
+    </div>
+  </div>
+
+  <div id="humanPanel" class="is-hidden">
+    <section class="card human" id="humanCard">
+      <div class="crumbs"><span class="crumb done">跟著碳走</span><span class="crumb-sep">›</span><span class="crumb current">人類活動</span></div>
+      <div class="narr-head"><span class="narr-badge" style="color:#c2410c">人類活動</span><span class="narr-proc">燃燒化石燃料</span></div>
+      <p class="narr-text">化石燃料是古代生物留下的碳。人類大量燃燒它，把碳快速送回空氣中。</p>
+      <button class="human-toggle" id="humanToggle" type="button" role="switch" aria-checked="false">
+        <span class="ht-label">燃燒化石燃料</span>
+        <span class="ht-state" id="htState">一般</span>
+        <span class="ht-track"><span class="ht-knob"></span></span>
+      </button>
+      <div class="trend" id="trendRow">
+        <span class="trend-chip" data-t="1">燃燒化石燃料變多</span>
+        <span class="trend-pair"><span class="trend-arrow">→</span><span class="trend-chip" data-t="2">回到空氣的碳變多</span></span>
+        <span class="trend-pair"><span class="trend-arrow">→</span><span class="trend-chip" data-t="3">溫室效應變強</span></span>
+      </div>
+      <p class="human-hint" id="humanHint">把開關打開，看看燃燒變多會怎樣。</p>
+      <p class="human-note"><b>小提醒：</b>節省能源、減少燃燒化石燃料，就能少把地下的碳送回空氣，溫室效應也不會越來越強。</p>
+    </section>
+  </div>
+</aside>
+
+<div id="signature">作者：昱成自然</div>
+<div id="keyhint">鍵盤也能操作：← 上一步　→ 下一步　空白鍵 開始／暫停　R 重播　1／2／3 換路線</div>
+</main>
+</div>
+</div>
+<script>
+(function(){
+'use strict';
+var $ = function(s, r){ return (r || document).querySelector(s); };
+var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+/* ---------- 16:9 舞台縮放 ---------- */
+var stage = $('#stage');
+var scale = 1;
+function fit(){
+  if(window.matchMedia('(max-width: 900px)').matches){
+    scale = 1;
+    stage.style.transform = 'none';
+    return;
+  }
+  var w = window.innerWidth, h = window.innerHeight;
+  scale = Math.min(w / 1600, h / 900) || 1;
+  var x = (w - 1600 * scale) / 2, y = (h - 900 * scale) / 2;
+  stage.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + scale + ')';
+}
+window.addEventListener('resize', fit);
+
+/* ---------- 資料 ---------- */
+var BASE = { env: 5, bio: 4, fos: 3 };
+var TOTAL = 12;
+var FORMS = {
+  co2: { label: '二氧化碳（CO₂）', cls: 'form-co2' },
+  organic: { label: '有機物（如葡萄糖）', cls: 'form-organic' },
+  fossil: { label: '化石燃料裡的碳', cls: 'form-fossil' }
+};
+var NODE_COLOR = { '空氣': '#1b6a94', '植物': '#1d6b3d', '動物': '#a04f0c', '分解者': '#5e3a94', '化石燃料': '#7a4a12', '動植物': '#1b6a94' };
+var FLOWS = ['photo', 'eat', 'breathe', 'remains', 'decompose', 'bury', 'burn'];
+var REST = {
+  start: { x: 468, y: 134 },
+  photo: { x: 212, y: 390 },
+  eat: { x: 604, y: 498 },
+  breathe: { x: 742, y: 134 },
+  remains: { x: 724, y: 650 },
+  decompose: { x: 948, y: 134 },
+  bury: { x: 262, y: 644 },
+  burn: { x: 70, y: 134 }
+};
+var MOTION = {
+  photo: 'M 468 134 Q 396 140 338 170 C 344 226, 318 278, 272 320 Q 240 356 212 390',
+  eat: 'M 212 390 Q 262 440 298 474 C 372 480, 458 486, 534 492 Q 572 496 604 498',
+  breathe: 'M 604 498 Q 664 476 700 440 C 726 380, 738 290, 742 172 L 742 134',
+  remains: 'M 604 498 Q 664 496 696 500 C 752 516, 790 548, 782 596 Q 760 634 724 650',
+  decompose: 'M 724 650 Q 772 662 806 648 C 880 628, 948 548, 948 420 L 948 134',
+  bury: 'M 604 498 Q 606 526 584 552 C 540 598, 440 604, 352 616 Q 310 648 262 644',
+  burn: 'M 262 644 Q 186 642 132 616 C 92 592, 70 520, 70 420 L 70 134'
+};
+var INTRO = { node: '空氣', badge: '空氣', process: '起點', text: '空氣中的碳，以二氧化碳（CO₂）的形式存在。', form: 'co2' };
+var ROUTES = [
+  {
+    id: 'A', nodes: ['空氣', '植物', '動物', '空氣'],
+    summary: '碳回到空氣了！它沒有消失，只是換了形式和地方。',
+    steps: [
+      { flow: 'photo', node: '植物', badge: '植物（生產者）', process: '光合作用', form: 'organic',
+        text: '植物進行光合作用，把空氣中的二氧化碳變成有機物（如葡萄糖），碳就進入植物體內。',
+        d: { env: -1, bio: 1, fos: 0 } },
+      { flow: 'eat', node: '動物', badge: '動物（消費者）', process: '攝食', form: 'organic',
+        text: '動物吃下植物，碳隨著食物進入動物體內，還是同一顆碳。',
+        d: { env: 0, bio: 0, fos: 0 } },
+      { flow: 'breathe', node: '空氣', badge: '動植物', process: '呼吸作用', form: 'co2',
+        text: '動物進行呼吸作用，把碳以二氧化碳的形式放回空氣；植物也會呼吸喔！',
+        d: { env: 1, bio: -1, fos: 0 } }
+    ]
+  },
+  {
+    id: 'B', nodes: ['空氣', '植物', '動物', '分解者', '空氣'],
+    summary: '碳回到空氣了！經過分解者，它還是同一顆碳。',
+    steps: [
+      { flow: 'photo', node: '植物', badge: '植物（生產者）', process: '光合作用', form: 'organic',
+        text: '植物進行光合作用，把空氣中的二氧化碳變成有機物（如葡萄糖），碳就進入植物體內。',
+        d: { env: -1, bio: 1, fos: 0 } },
+      { flow: 'eat', node: '動物', badge: '動物（消費者）', process: '攝食', form: 'organic',
+        text: '動物吃下植物，碳隨著食物進入動物體內，還是同一顆碳。',
+        d: { env: 0, bio: 0, fos: 0 } },
+      { flow: 'remains', node: '分解者', badge: '分解者', process: '遺體', form: 'organic',
+        text: '動物死亡後留下遺體，碳還留在遺體裡，等著分解者來分解。',
+        d: { env: 0, bio: 0, fos: 0 } },
+      { flow: 'decompose', node: '空氣', badge: '空氣', process: '分解作用', form: 'co2',
+        text: '分解者把遺體分解，碳以二氧化碳的形式回到空氣中。',
+        d: { env: 1, bio: -1, fos: 0 } }
+    ]
+  },
+  {
+    id: 'C', nodes: ['空氣', '植物', '動物', '化石燃料', '空氣'],
+    summary: '碳回到空氣了！從地下被燒回空氣，總量仍然不變。',
+    steps: [
+      { flow: 'photo', node: '植物', badge: '植物（生產者）', process: '光合作用', form: 'organic',
+        text: '植物進行光合作用，把空氣中的二氧化碳變成有機物（如葡萄糖），碳就進入植物體內。',
+        d: { env: -1, bio: 1, fos: 0 } },
+      { flow: 'eat', node: '動物', badge: '動物（消費者）', process: '攝食', form: 'organic',
+        text: '動物吃下植物，碳隨著食物進入動物體內，還是同一顆碳。',
+        d: { env: 0, bio: 0, fos: 0 } },
+      { flow: 'bury', node: '化石燃料', badge: '化石燃料', process: '遺體埋入地下', form: 'fossil',
+        text: '動植物的遺體被埋入地下，經過很久很久，變成化石燃料，碳就被存了起來。',
+        d: { env: 0, bio: -1, fos: 1 } },
+      { flow: 'burn', node: '空氣', badge: '空氣', process: '燃燒', form: 'co2',
+        text: '人類把化石燃料燃燒，碳以二氧化碳的形式回到空氣中。',
+        d: { env: 1, bio: 0, fos: -1 } }
+    ]
+  }
+];
+
+var state = { page: 'cycle', route: 0, step: 0, anim: null, humanOn: false };
+var el = {
+  sceneCycle: $('#sceneCycle'), sceneHuman: $('#sceneHuman'),
+  cyclePanel: $('#cyclePanel'), humanPanel: $('#humanPanel'),
+  crumbs: $('#crumbs'), badge: $('#narrBadge'), proc: $('#narrProc'), text: $('#narrText'), form: $('#narrForm'), foot: $('#narrFoot'),
+  btnPrev: $('#btnPrev'), btnNext: $('#btnNext'), btnPause: $('#btnPause'), btnReplay: $('#btnReplay'), pauseLabel: $('#btnPauseLabel'),
+  icPause: $('#icPause'), icPlay: $('#icPlay'),
+  card: $('#counterCard'), chipLayer: $('#chipLayer'),
+  numEnv: $('#numEnv'), numBio: $('#numBio'), numFos: $('#numFos'), eq: $('#counterEq'),
+  dot: $('#carbonDot'), motion: $('#motionPath'),
+  tabCycle: $('#tabCycle'), tabHuman: $('#tabHuman'),
+  humanCard: $('#humanCard'), humanToggle: $('#humanToggle'), htState: $('#htState'), humanHint: $('#humanHint')
+};
+
+/* ---------- 「碳在哪裡？」計數器 ---------- */
+var CHIP_STEP = 38;
+var chips = [], buckets = { env: [], bio: [], fos: [] }, slotCoords = null;
+
+function initCounter(){
+  var cardRect = el.card.getBoundingClientRect();
+  function mk(row, n){
+    var rr = row.getBoundingClientRect();
+    var x0 = (rr.left - cardRect.left) / scale, y0 = (rr.top - cardRect.top) / scale;
+    var arr = [];
+    for(var i = 0; i < n; i++) arr.push({ x: x0 + i * CHIP_STEP, y: y0 });
+    return arr;
+  }
+  slotCoords = { env: mk($('#rowEnv'), 8), bio: mk($('#rowBio'), 5), fos: mk($('#rowFos'), 4) };
+  for(var i = 0; i < TOTAL; i++){
+    var c = document.createElement('div');
+    c.className = 'chip'; c.textContent = 'C';
+    el.chipLayer.appendChild(c); chips.push(c);
+  }
+  rebuildBuckets(BASE);
+  renderBuckets(false);
+}
+function rebuildBuckets(c){
+  var id = 0; buckets = { env: [], bio: [], fos: [] };
+  ['env', 'bio', 'fos'].forEach(function(b){ for(var i = 0; i < c[b]; i++) buckets[b].push(id++); });
+}
+function setNum(node, v){
+  if(node.textContent === String(v)) return;
+  node.textContent = String(v);
+  node.classList.remove('pop'); void node.offsetWidth; node.classList.add('pop');
+}
+function updateCounterText(){
+  var c = { env: buckets.env.length, bio: buckets.bio.length, fos: buckets.fos.length };
+  setNum(el.numEnv, c.env); setNum(el.numBio, c.bio); setNum(el.numFos, c.fos);
+  el.eq.innerHTML = '<span class="eq env">' + c.env + '</span> ＋ <span class="eq bio">' + c.bio + '</span> ＋ <span class="eq fos">' + c.fos + '</span> ＝ <b>' + TOTAL + '</b><span class="eqnote">總量不變</span>';
+}
+function renderBuckets(animate){
+  ['env', 'bio', 'fos'].forEach(function(b){
+    buckets[b].forEach(function(id, j){
+      var chip = chips[id], p = slotCoords[b][j];
+      chip.className = 'chip chip-' + b + (animate ? '' : ' noanim');
+      chip.style.transform = 'translate(' + p.x + 'px,' + p.y + 'px)';
+    });
+  });
+  updateCounterText();
+}
+function moveOne(from, to, animate){
+  if(!buckets[from].length) return;
+  var id = buckets[from].pop();
+  buckets[to].push(id);
+  renderBuckets(animate);
+}
+function applyCounts(target, animate){
+  if(!animate){ rebuildBuckets(target); renderBuckets(false); return; }
+  var guard = 0;
+  while(guard++ < 6){
+    var cur = { env: buckets.env.length, bio: buckets.bio.length, fos: buckets.fos.length };
+    var plus = null, minus = null;
+    ['env', 'bio', 'fos'].forEach(function(b){
+      if(cur[b] < target[b] && !plus) plus = b;
+      if(cur[b] > target[b] && !minus) minus = b;
+    });
+    if(!plus || !minus) break;
+    moveOne(minus, plus, true);
+  }
+}
+
+/* ---------- 跟著碳走 ---------- */
+function curRoute(){ return ROUTES[state.route]; }
+function countsForStep(routeIdx, step){
+  var r = ROUTES[routeIdx], c = { env: BASE.env, bio: BASE.bio, fos: BASE.fos };
+  for(var i = 0; i < step; i++){ var d = r.steps[i].d; c.env += d.env; c.bio += d.bio; c.fos += d.fos; }
+  return c;
+}
+function setDot(x, y){ el.dot.setAttribute('transform', 'translate(' + x.toFixed(2) + ',' + y.toFixed(2) + ')'); }
+
+function paintFlows(completed, activeIdx){
+  var flows = curRoute().steps.map(function(s){ return s.flow; });
+  FLOWS.forEach(function(f){
+    var idx = flows.indexOf(f);
+    var st = 'dim';
+    if(idx > -1 && idx === activeIdx) st = 'active';
+    else if(idx > -1 && idx < completed) st = 'done';
+    else if(idx > -1) st = 'idle';
+    var path = document.getElementById('arr-' + f);
+    if(path){ path.setAttribute('class', 'arrow st-' + st); path.setAttribute('marker-end', 'url(#ah-' + st + ')'); }
+    var pill = document.querySelector('[data-pill="' + f + '"]');
+    if(pill) pill.setAttribute('class', pill.dataset.base + ' st-' + st);
+  });
+}
+
+function narrate(displayStep){
+  var r = curRoute(), n = r.steps.length;
+  var html = '';
+  r.nodes.forEach(function(nd, i){
+    if(i) html += '<span class="crumb-sep">›</span>';
+    var cls = i < displayStep ? 'done' : (i === displayStep ? 'current' : 'upcoming');
+    html += '<span class="crumb ' + cls + '">' + nd + '</span>';
+  });
+  el.crumbs.innerHTML = html;
+  var info = displayStep === 0 ? INTRO : r.steps[displayStep - 1];
+  el.badge.textContent = info.badge;
+  el.badge.style.color = NODE_COLOR[info.node] || '#1f2d36';
+  el.proc.textContent = info.process;
+  el.proc.className = 'narr-proc' + (displayStep === 0 ? ' start' : '');
+  el.text.textContent = info.text;
+  el.form.textContent = FORMS[info.form].label;
+  el.form.className = 'form-pill ' + FORMS[info.form].cls;
+  if(displayStep === 0){
+    el.foot.innerHTML = '<div class="start-hint">按「下一步」，跟著這顆碳出發！</div>';
+  } else if(displayStep === n){
+    el.foot.innerHTML = '<div class="summary"><span>' + r.summary + '</span><button class="btn-go" id="btnGoHuman" type="button">前往人類活動 →</button></div>';
+    $('#btnGoHuman').addEventListener('click', function(){ setPage('human'); });
+  } else {
+    el.foot.innerHTML = '';
+  }
+}
+
+function setControls(){
+  var n = curRoute().steps.length, animating = !!state.anim;
+  el.btnPrev.disabled = !animating && state.step === 0;
+  el.btnNext.disabled = !animating && state.step >= n;
+  el.btnPause.disabled = !animating;
+  el.btnReplay.disabled = !animating && state.step === 0;
+  var paused = !!(animating && state.anim.paused);
+  el.pauseLabel.textContent = paused ? '繼續' : '暫停';
+  el.icPause.classList.toggle('is-hidden', paused);
+  el.icPlay.classList.toggle('is-hidden', !paused);
+  el.btnNext.classList.toggle('pulse', !animating && state.step === 0);
+  el.btnNext.setAttribute('aria-label', animating ? '跳到終點' : '下一步');
+}
+
+function snapAll(){
+  var r = curRoute();
+  var pos = state.step === 0 ? REST.start : REST[r.steps[state.step - 1].flow];
+  setDot(pos.x, pos.y);
+  el.dot.setAttribute('class', 'rest');
+  paintFlows(state.step, -1);
+  applyCounts(countsForStep(state.route, state.step), false);
+  narrate(state.step);
+  setControls();
+}
+function cancelAnim(){
+  state.anim = null;
+  el.dot.classList.remove('moving', 'paused');
+}
+function startTransition(){
+  if(state.anim){ finishAnim(); return; }
+  var r = curRoute();
+  if(state.step >= r.steps.length) return;
+  var idx = state.step, tr = r.steps[idx];
+  el.motion.setAttribute('d', MOTION[tr.flow]);
+  var len = el.motion.getTotalLength();
+  state.anim = { idx: idx, len: len, dur: Math.max(1050, Math.min(1900, len * 2.4)), elapsed: 0, paused: false, last: 0 };
+  el.dot.setAttribute('class', 'moving');
+  paintFlows(state.step, idx);
+  narrate(idx + 1);
+  setControls();
+  requestAnimationFrame(tick);
+}
+function tick(ts){
+  var a = state.anim;
+  if(!a) return;
+  if(a.paused){ a.last = ts; requestAnimationFrame(tick); return; }
+  if(!a.last) a.last = ts;
+  a.elapsed += Math.min(80, ts - a.last); a.last = ts;
+  var p = Math.min(1, a.elapsed / a.dur);
+  var pe = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+  var pt = el.motion.getPointAtLength(pe * a.len);
+  setDot(pt.x, pt.y);
+  if(p >= 1) finishAnim(); else requestAnimationFrame(tick);
+}
+function finishAnim(){
+  var a = state.anim; if(!a) return;
+  var tr = curRoute().steps[a.idx];
+  state.anim = null;
+  var pos = REST[tr.flow]; setDot(pos.x, pos.y);
+  el.dot.setAttribute('class', 'rest');
+  state.step = a.idx + 1;
+  paintFlows(state.step, -1);
+  applyCounts(countsForStep(state.route, state.step), true);
+  narrate(state.step);
+  setControls();
+}
+function togglePause(){
+  var a = state.anim; if(!a) return;
+  a.paused = !a.paused;
+  el.dot.classList.toggle('paused', a.paused);
+  setControls();
+}
+function goPrev(){
+  if(state.anim){ cancelAnim(); snapAll(); return; }
+  if(state.step > 0){ state.step -= 1; snapAll(); }
+}
+function replay(){
+  cancelAnim();
+  state.step = 0; snapAll();
+}
+function setRoute(i){
+  if(i === state.route) return;
+  cancelAnim();
+  state.route = i; state.step = 0;
+  $$('.route-btn').forEach(function(b){
+    var on = (+b.dataset.r === i);
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  snapAll();
+}
+
+/* ---------- 人類活動頁 ---------- */
+var H = {
+  slots: [{ x: 292, y: 206 }, { x: 560, y: 204 }, { x: 802, y: 208 }],
+  paths: [
+    'M 198 716 C 140 644, 150 548, 214 478 C 262 425, 318 386, 320 322 C 322 270, 292 250, 292 206',
+    'M 280 704 C 228 640, 256 548, 322 480 C 358 434, 344 380, 344 320 C 344 264, 440 228, 560 204',
+    'M 362 718 C 330 648, 362 550, 404 480 C 436 426, 356 388, 352 322 C 350 260, 560 236, 802 208'
+  ]
+};
+var tokens = [];
+function initHuman(){
+  tokens = [];
+  for(var i = 0; i < 3; i++){
+    var p = document.getElementById('hPath' + i);
+    var chip = document.getElementById('hChip' + i);
+    var molWrap = document.getElementById('hMolWrap' + i);
+    tokens.push({ i: i, p: 0, len: p.getTotalLength(), path: p, chip: chip, molWrap: molWrap, molInner: molWrap.querySelector('.hMol'), arrived: false, cancel: null });
+  }
+  tokens.forEach(placeToken);
+}
+function placeToken(tok){
+  if(tok.p >= 0.9995){
+    tok.chip.style.display = 'none';
+    tok.molWrap.style.display = '';
+    tok.molInner.classList.add('on');
+  } else {
+    tok.molWrap.style.display = 'none';
+    tok.molInner.classList.remove('on');
+    tok.chip.style.display = '';
+    var pt = tok.path.getPointAtLength(tok.p * tok.len);
+    tok.chip.setAttribute('transform', 'translate(' + pt.x.toFixed(2) + ',' + pt.y.toFixed(2) + ')');
+  }
+}
+function tweenToken(tok, to, delay, dur, onDone){
+  if(tok.cancel) tok.cancel();
+  var rafId = null, cancelled = false;
+  var from = tok.p, start = performance.now() + delay;
+  tok.cancel = function(){ cancelled = true; if(rafId) cancelAnimationFrame(rafId); };
+  function step(now){
+    if(cancelled) return;
+    if(now < start){ rafId = requestAnimationFrame(step); return; }
+    var raw = Math.min(1, (now - start) / dur);
+    var pe = raw < 0.5 ? 2 * raw * raw : 1 - Math.pow(-2 * raw + 2, 2) / 2;
+    tok.p = from + (to - from) * pe;
+    if(raw >= 1) tok.p = to;
+    placeToken(tok);
+    if(raw < 1){ rafId = requestAnimationFrame(step); }
+    else { tok.cancel = null; if(onDone) onDone(); }
+  }
+  rafId = requestAnimationFrame(step);
+}
+function setHuman(on, instant){
+  state.humanOn = on;
+  el.humanCard.classList.toggle('on', on);
+  el.sceneHuman.classList.toggle('on', on);
+  el.humanToggle.classList.toggle('on', on);
+  el.humanToggle.setAttribute('aria-checked', on ? 'true' : 'false');
+  el.htState.textContent = on ? '變多' : '一般';
+  el.humanHint.textContent = on ? '空氣中的二氧化碳變多，溫室效應變強，地球會變得更熱。' : '把開關打開，看看燃燒變多會怎樣。';
+  if(instant){
+    tokens.forEach(function(tok){ if(tok.cancel){ tok.cancel(); tok.cancel = null; } });
+    tokens.forEach(function(tok){ tok.p = on ? 1 : 0; tok.arrived = on; placeToken(tok); });
+    applyCounts({ env: BASE.env + (on ? 3 : 0), bio: BASE.bio, fos: BASE.fos - (on ? 3 : 0) }, false);
+    return;
+  }
+  var list = on ? [2, 1, 0] : [0, 1, 2];
+  list.forEach(function(ti, k){
+    var tok = tokens[ti], target = on ? 1 : 0;
+    tweenToken(tok, target, k * 330, 1250, function(){
+      if(target === 1){
+        if(!tok.arrived){ tok.arrived = true; moveOne('fos', 'env', true); }
+      } else {
+        if(tok.arrived){ tok.arrived = false; moveOne('env', 'fos', true); }
+      }
+    });
+  });
+}
+
+/* ---------- 頁面切換 ---------- */
+function setPage(p){
+  if(p === state.page) return;
+  cancelAnim();
+  if(p === 'human'){
+    state.step = 0; snapAll();
+    setHuman(false, true);
+    state.page = 'human';
+    el.sceneCycle.classList.add('is-hidden'); el.sceneHuman.classList.remove('is-hidden');
+    el.cyclePanel.classList.add('is-hidden'); el.humanPanel.classList.remove('is-hidden');
+    el.tabCycle.classList.remove('active'); el.tabCycle.setAttribute('aria-selected', 'false');
+    el.tabHuman.classList.add('active'); el.tabHuman.setAttribute('aria-selected', 'true');
+  } else {
+    setHuman(false, true);
+    state.page = 'cycle';
+    state.step = 0;
+    el.sceneHuman.classList.add('is-hidden'); el.sceneCycle.classList.remove('is-hidden');
+    el.humanPanel.classList.add('is-hidden'); el.cyclePanel.classList.remove('is-hidden');
+    el.tabHuman.classList.remove('active'); el.tabHuman.setAttribute('aria-selected', 'false');
+    el.tabCycle.classList.add('active'); el.tabCycle.setAttribute('aria-selected', 'true');
+    snapAll();
+  }
+}
+
+/* ---------- 全螢幕 ---------- */
+var fsBtn = $('#btnFullscreen'), icExpand = $('#icExpand'), icCollapse = $('#icCollapse');
+function isFull(){ return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+function toggleFullscreen(){
+  var root = document.documentElement;
+  try{
+    if(!isFull()){
+      var req = root.requestFullscreen || root.webkitRequestFullscreen;
+      if(req){ var pr = req.call(root); if(pr && pr.catch) pr.catch(function(){}); }
+    } else {
+      var exit = document.exitFullscreen || document.webkitExitFullscreen;
+      if(exit){ var pr2 = exit.call(document); if(pr2 && pr2.catch) pr2.catch(function(){}); }
+    }
+  }catch(err){ /* 忽略：不支援全螢幕時維持原樣 */ }
+}
+fsBtn.addEventListener('click', toggleFullscreen);
+['fullscreenchange', 'webkitfullscreenchange'].forEach(function(ev){
+  document.addEventListener(ev, function(){
+    var f = isFull();
+    icExpand.classList.toggle('is-hidden', f);
+    icCollapse.classList.toggle('is-hidden', !f);
+    fsBtn.setAttribute('aria-label', f ? '離開全螢幕' : '全螢幕');
+    fsBtn.setAttribute('title', f ? '離開全螢幕' : '全螢幕');
+    fit();
+  });
+});
+
+/* ---------- 事件 ---------- */
+el.btnPrev.addEventListener('click', goPrev);
+el.btnNext.addEventListener('click', startTransition);
+el.btnPause.addEventListener('click', togglePause);
+el.btnReplay.addEventListener('click', replay);
+$$('.route-btn').forEach(function(b){ b.addEventListener('click', function(){ setRoute(+b.dataset.r); }); });
+el.tabCycle.addEventListener('click', function(){ setPage('cycle'); });
+el.tabHuman.addEventListener('click', function(){ setPage('human'); });
+el.humanToggle.addEventListener('click', function(){ if(state.page === 'human') setHuman(!state.humanOn, false); });
+document.addEventListener('click', function(e){
+  var b = e.target && e.target.closest ? e.target.closest('button') : null;
+  if(b) b.blur();
+});
+document.addEventListener('keydown', function(e){
+  if(e.altKey || e.ctrlKey || e.metaKey) return;
+  var onButton = !!(e.target && e.target.closest && e.target.closest('button'));
+  if(state.page === 'human'){
+    if(e.key === ' ' && !onButton){ e.preventDefault(); setHuman(!state.humanOn, false); }
+    return;
+  }
+  if(e.key === 'ArrowRight' || e.key === 'PageDown'){ e.preventDefault(); startTransition(); }
+  else if(e.key === 'ArrowLeft' || e.key === 'PageUp'){ e.preventDefault(); goPrev(); }
+  else if(e.key === ' '){ if(!onButton){ e.preventDefault(); if(state.anim) togglePause(); else startTransition(); } }
+  else if(e.key === 'r' || e.key === 'R'){ e.preventDefault(); replay(); }
+  else if(e.key === '1' || e.key === '2' || e.key === '3'){ e.preventDefault(); setRoute(+e.key - 1); }
+});
+
+/* ---------- 初始化 ---------- */
+fit();
+FLOWS.forEach(function(f){
+  var p = document.querySelector('[data-pill="' + f + '"]');
+  if(p) p.dataset.base = p.getAttribute('class');
+});
+initCounter();
+initHuman();
+snapAll();
+
+window.CarbonApp = {
+  snapshot: function(){
+    return {
+      page: state.page, route: state.route, step: state.step,
+      animating: !!state.anim, paused: !!(state.anim && state.anim.paused),
+      counts: { env: buckets.env.length, bio: buckets.bio.length, fos: buckets.fos.length },
+      total: buckets.env.length + buckets.bio.length + buckets.fos.length,
+      humanOn: state.humanOn,
+      dot: el.dot.getAttribute('transform'),
+      narration: { badge: el.badge.textContent, proc: el.proc.textContent, text: el.text.textContent, form: el.form.textContent },
+      tokens: tokens.map(function(t){ return { p: +t.p.toFixed(3), arrived: t.arrived, len: Math.round(t.len) }; })
+    };
+  },
+  goNext: startTransition, goPrev: goPrev, replay: replay, togglePause: togglePause,
+  setRoute: setRoute, setPage: setPage, setHuman: setHuman
+};
+})();
+</script>
+<div id="ycd-lesson-donate-dock" class="ycd-lesson-donate-dock" data-ycd-dock>
+  <button type="button" id="ycdDonateBtn" class="ycd-donate-button ycd-donate-icon" data-ycd-donate="confirm" data-ycd-icon="thumbs-up" aria-label="小額贊助" aria-haspopup="dialog" aria-controls="ycdDonateConfirm">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" data-ycd-icon="thumbs-up">
+        <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/>
+      </svg>
+  </button>
+</div>
+
+<dialog id="ycdDonateConfirm" class="ycd-donate-confirm" role="alertdialog" aria-modal="true" aria-labelledby="ycdDonateConfirmTitle">
+  <p id="ycdDonateConfirmTitle" class="ycd-donate-confirm-title">是否要小額贊助？</p>
+  <div class="ycd-donate-confirm-actions">
+    <button type="button" class="ycd-donate-no" data-ycd-confirm-no>否</button>
+    <button type="button" class="ycd-donate-yes" data-ycd-confirm-yes>是</button>
+  </div>
+</dialog>
+
+<dialog id="ycdDonateDialog" class="ycd-donate-dialog" aria-labelledby="ycdDonateTitle">
+  <div class="ycd-donate-dialog-top">
+    <p class="ycd-donate-kicker">小額贊助</p>
+    <button type="button" class="ycd-donate-close" data-ycd-close aria-label="關閉小額贊助">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M6 6l12 12M18 6L6 18"/>
+      </svg>
+    </button>
+  </div>
+  <h2 id="ycdDonateTitle">支持科學教材繼續更新</h2>
+  <div class="ycd-donate-amounts" role="group" aria-label="贊助金額">
+    <a class="ycd-donate-amount" data-amount="100" href="https://p.ecpay.com.tw/668834C" target="_blank" rel="noopener noreferrer">NT$100</a>
+    <a class="ycd-donate-amount" data-amount="200" href="https://p.ecpay.com.tw/05E77E0" target="_blank" rel="noopener noreferrer">NT$200</a>
+    <a class="ycd-donate-amount" data-amount="500" href="https://p.ecpay.com.tw/6D768D0" target="_blank" rel="noopener noreferrer">NT$500</a>
+    <a class="ycd-donate-amount" data-amount="1000" href="https://p.ecpay.com.tw/62AE495" target="_blank" rel="noopener noreferrer">NT$1,000</a>
+    <a class="ycd-donate-amount" data-amount="2000" href="https://p.ecpay.com.tw/84588E0" target="_blank" rel="noopener noreferrer">NT$2,000</a>
+  </div>
+</dialog>
+
+<script id="ycd-lesson-donate-script">
+(function () {
+  'use strict';
+
+  var trigger = document.getElementById('ycdDonateBtn');
+  var confirmDialog = document.getElementById('ycdDonateConfirm');
+  var donateDialog = document.getElementById('ycdDonateDialog');
+  var dock = document.getElementById('ycd-lesson-donate-dock');
+  if (!trigger || !confirmDialog || !donateDialog) return;
+
+  function openDialog(dialog) {
+    if (typeof dialog.showModal === 'function') {
+      if (!dialog.open) dialog.showModal();
+    } else {
+      dialog.setAttribute('open', '');
+    }
+  }
+
+  function closeDialog(dialog) {
+    if (typeof dialog.close === 'function') {
+      if (dialog.open) dialog.close();
+    } else {
+      dialog.removeAttribute('open');
+    }
+  }
+
+  // 讚手勢按鈕：先開啟「是否要小額贊助？」詢問視窗。
+  trigger.addEventListener('click', function () {
+    openDialog(confirmDialog);
+  });
+
+  var yesButton = confirmDialog.querySelector('[data-ycd-confirm-yes]');
+  var noButton = confirmDialog.querySelector('[data-ycd-confirm-no]');
+
+  if (noButton) {
+    noButton.addEventListener('click', function () {
+      closeDialog(confirmDialog);
+    });
+  }
+
+  if (yesButton) {
+    yesButton.addEventListener('click', function () {
+      closeDialog(confirmDialog);
+      openDialog(donateDialog);
+    });
+  }
+
+  [confirmDialog, donateDialog].forEach(function (dialog) {
+    dialog.addEventListener('click', function (event) {
+      if (event.target === dialog) closeDialog(dialog);
+    });
+    Array.prototype.forEach.call(dialog.querySelectorAll('[data-ycd-close]'), function (button) {
+      button.addEventListener('click', function () {
+        closeDialog(dialog);
+      });
+    });
+  });
+
+  // 將圖示按鈕對齊在右上角全螢幕鍵的正下方；找不到時沿用 CSS 的 64px／右 10px。
+  function findFullscreenButton() {
+    var buttons = document.querySelectorAll('button, a, [role="button"]');
+    for (var i = 0; i < buttons.length; i += 1) {
+      var el = buttons[i];
+      if (el === trigger || (dock && dock.contains(el))) continue;
+      var id = el.id || '';
+      var cls = typeof el.className === 'string' ? el.className : '';
+      var label = (el.getAttribute('aria-label') || '') + ' ' + (el.getAttribute('title') || '');
+      if (el.hasAttribute('data-fullscreen') ||
+          /^(fs|fullscreen|full-screen|fullscreen-btn|fs-btn)$/i.test(id) ||
+          /fullscreen|full-screen/i.test(cls) ||
+          /全螢幕|全屏|fullscreen/i.test(label)) {
+        return el;
+      }
+    }
+    return null;
+  }
+
+  function placeBelowFullscreen() {
+    if (!dock) return;
+    var fullscreenButton = findFullscreenButton();
+    if (!fullscreenButton) return;
+    var rect = fullscreenButton.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return;
+    // 只跟隨位於右上角的全螢幕鍵，其餘版面維持固定在右上角。
+    if (rect.top >= window.innerHeight / 2 || rect.right <= window.innerWidth / 2) return;
+    dock.style.top = Math.round(rect.bottom + 10) + 'px';
+    dock.style.right = Math.max(0, Math.round(window.innerWidth - rect.right)) + 'px';
+  }
+
+  function schedulePlacement() {
+    if (typeof window.requestAnimationFrame === 'function') window.requestAnimationFrame(placeBelowFullscreen);
+    else placeBelowFullscreen();
+  }
+
+  placeBelowFullscreen();
+  window.addEventListener('resize', schedulePlacement);
+  window.addEventListener('orientationchange', schedulePlacement);
+  document.addEventListener('fullscreenchange', schedulePlacement);
+})();
+
+</script>
+<script id="ycd-donate-realign">
+(function () {
+  function kick() { try { window.dispatchEvent(new Event('resize')); } catch (e) {} }
+  window.addEventListener('load', function () { kick(); setTimeout(kick, 180); setTimeout(kick, 600); });
+  if (document.readyState === 'complete') { kick(); setTimeout(kick, 180); setTimeout(kick, 600); }
+})();
+</script>
+<script id="ycd-donate-desktop-left">
+(function () {
+  function place() {
+    if (window.matchMedia('(max-width: 900px)').matches) return;
+    var fs = document.querySelector('#btnFullscreen');
+    var dock = document.getElementById('ycd-lesson-donate-dock');
+    if (!fs || !dock) return;
+    var r = fs.getBoundingClientRect();
+    if (r.width <= 0) return;
+    dock.style.top = Math.round(r.top + (r.height - 44) / 2) + 'px';
+    dock.style.right = Math.round(window.innerWidth - r.left + 10) + 'px';
+  }
+  function later() { setTimeout(place, 60); setTimeout(place, 320); }
+  window.addEventListener('resize', later);
+  window.addEventListener('orientationchange', later);
+  document.addEventListener('fullscreenchange', later);
+  document.addEventListener('webkitfullscreenchange', later);
+  window.addEventListener('load', later);
+  [0, 120, 420, 950, 1700, 2600].forEach(function (t) { setTimeout(place, t); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,2895 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>基因轉殖與生物複製｜國中自然互動教學</title>
+<style>
+/* ===== 基本設定 ===== */
+*{box-sizing:border-box;}
+html,body{height:100%;margin:0;}
+body{
+  font-family:"Microsoft JhengHei","微軟正黑體","Noto Sans TC","PingFang TC","Heiti TC","Source Han Sans TC",sans-serif;
+  color:var(--ink);
+  background:#F1EBDD;
+  overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+button{font-family:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
+button:focus-visible{outline:4px solid #E2A63A;outline-offset:3px;}
+h1,h2,h3,h4,p,ul{margin:0;}
+ul{padding:0;list-style:none;}
+[hidden]{display:none !important;}
+svg text{font-family:inherit;}
+.svg-defs{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none;}
+
+:root{
+  --paper:#F4EFE3;
+  --card:#FFFDF8;
+  --card-2:#FBF6EA;
+  --ink:#152F2A;
+  --ink-2:#314B45;
+  --muted:#5F736C;
+  --line:#DCD3BF;
+  --line-2:#EAE3D2;
+  --teal:#0C6B5E;
+  --teal-dark:#095348;
+  --teal-bright:#118A78;
+  --teal-soft:#D8F0EA;
+  --teal-wash:#EEF8F5;
+  --coral:#D8435F;
+  --coral-dark:#98223D;
+  --coral-soft:#FBDDE3;
+  --coral-wash:#FFF3F1;
+  --blue:#2C6FD6;
+  --blue-dark:#1A4CA0;
+  --blue-soft:#DDEAFB;
+  --amber:#C9820F;
+  --amber-dark:#744400;
+  --amber-soft:#FBEBCF;
+  --purple:#5E45D8;
+  --purple-dark:#3F2CAD;
+  --purple-soft:#E7E1FD;
+  --green:#17805F;
+  --green-dark:#0E5A42;
+  --green-soft:#D8F2E6;
+  --gold:#E2A63A;
+  --serif:"Georgia","Cambria","Times New Roman",serif;
+  --pad-x:clamp(18px,1.75vw,34px);
+  --gap:clamp(10px,1vw,18px);
+  --art-h:clamp(200px,28.8vh,356px);
+}
+
+/* 來源顏色：全頁統一 */
+[data-color="human"],[data-color="a"]{--src:var(--coral);--src-soft:var(--coral-soft);--src-dark:var(--coral-dark);}
+[data-color="ecoli"]{--src:#0C8577;--src-soft:var(--teal-soft);--src-dark:var(--teal-dark);}
+[data-color="b"]{--src:var(--blue);--src-soft:var(--blue-soft);--src-dark:var(--blue-dark);}
+[data-color="c"]{--src:var(--amber);--src-soft:var(--amber-soft);--src-dark:var(--amber-dark);}
+[data-color="product"]{--src:var(--purple);--src-soft:var(--purple-soft);--src-dark:var(--purple-dark);}
+[data-color="combo-ge"]{--src:linear-gradient(90deg,var(--coral) 0 50%,#0C8577 50% 100%);--src-soft:#E7F5F1;--src-dark:#2A544C;}
+[data-color="combo-ab"]{--src:linear-gradient(90deg,var(--coral) 0 50%,var(--blue) 50% 100%);--src-soft:#E8F1FD;--src-dark:#284A76;}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;background:var(--src);}
+
+/* ===== 版面外框 ===== */
+.app{
+  position:relative;
+  height:100vh;height:100dvh;
+  display:flex;flex-direction:column;overflow:hidden;
+  background:
+    radial-gradient(1100px 480px at 4% -12%, rgba(247,190,201,.5), rgba(247,190,201,0) 62%),
+    radial-gradient(1100px 480px at 98% -12%, rgba(168,224,212,.55), rgba(168,224,212,0) 62%),
+    linear-gradient(180deg,#F8F4E9 0%,#F1EBDD 100%);
+}
+.app::before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background-image:radial-gradient(rgba(21,47,42,.06) 1.1px, transparent 1.1px);
+  background-size:28px 28px;opacity:.5;
+}
+.app::after{
+  content:"";position:absolute;top:0;left:0;right:0;height:6px;z-index:6;pointer-events:none;
+  background:linear-gradient(90deg,#D8435F 0 34%,#E2A63A 34% 50%,#2C6FD6 50% 64%,#0E8B7A 64% 100%);
+}
+.topbar,.main,.footer{position:relative;z-index:1;}
+
+/* ===== 頂部列 ===== */
+.topbar{
+  flex:0 0 auto;height:clamp(66px,7.6vh,86px);
+  display:flex;align-items:center;gap:clamp(10px,1vw,18px);
+  padding:4px var(--pad-x) 0;
+  background:rgba(255,252,245,.9);
+  border-bottom:1.5px solid var(--line);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.brand{display:flex;align-items:center;gap:clamp(9px,.9vw,14px);flex:0 0 auto;min-width:0;}
+.brand-mark{
+  width:clamp(44px,2.9vw,54px);aspect-ratio:1;border-radius:clamp(13px,.95vw,16px);flex:none;
+  background:linear-gradient(145deg,#12806F,#0A554B);
+  display:grid;place-items:center;
+  box-shadow:0 5px 12px rgba(12,107,94,.3);
+}
+.brand-mark svg{width:84%;height:84%;display:block;}
+.brand-text h1{font-size:clamp(24px,1.72vw,33px);font-weight:900;letter-spacing:.02em;line-height:1.15;white-space:nowrap;}
+.brand-text p{font-size:clamp(13px,.84vw,16px);color:var(--muted);font-weight:700;letter-spacing:.12em;margin-top:2px;white-space:nowrap;}
+
+.mode-tabs{
+  margin:0 auto;display:flex;align-items:center;gap:5px;padding:6px;flex-wrap:nowrap;flex:0 1 auto;
+  background:#EDE7D8;border:1.5px solid #DDD4BF;border-radius:19px;
+}
+.mode-tab{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  height:clamp(44px,6.4vh,56px);padding:0 clamp(14px,1.15vw,22px);
+  border:0;background:transparent;border-radius:14px;
+  font-size:clamp(18px,1.22vw,23.5px);font-weight:900;color:var(--ink-2);white-space:nowrap;
+  letter-spacing:.02em;
+  transition:background .18s ease,color .18s ease,box-shadow .18s ease;
+  user-select:none;-webkit-user-select:none;
+}
+.mode-tab svg{width:1.22em;height:1.22em;flex:none;}
+.mode-tab:hover{background:rgba(255,255,255,.72);color:var(--ink);}
+.mode-tab.is-active{
+  background:linear-gradient(150deg,#12806F,#0A554B);color:#fff;
+  box-shadow:0 6px 14px rgba(12,107,94,.3);
+}
+.mode-tab.is-active:hover{background:linear-gradient(150deg,#12806F,#0A554B);color:#fff;}
+
+.fs-btn{
+  flex:0 0 auto;width:clamp(46px,3vw,56px);height:clamp(46px,3vw,56px);
+  border-radius:16px;border:1.5px solid var(--line);background:var(--card);
+  display:grid;place-items:center;color:var(--ink);
+  box-shadow:0 3px 8px rgba(21,47,42,.07);
+  transition:background .15s,border-color .15s,color .15s;
+}
+.fs-btn:hover{background:var(--teal-soft);border-color:#9CCFC5;color:var(--teal-dark);}
+.fs-btn svg{width:54%;height:54%;display:block;}
+.fs-btn .icon-compress{display:none;}
+.fs-btn.is-fs .icon-expand{display:none;}
+.fs-btn.is-fs .icon-compress{display:block;}
+
+/* ===== 主內容 ===== */
+.main{flex:1 1 auto;min-height:0;position:relative;overflow:hidden;}
+.view{position:absolute;inset:0;}
+.view-tech{padding:clamp(8px,1.3vh,16px) var(--pad-x) clamp(8px,1.1vh,14px);}
+
+.stage{width:100%;height:100%;display:flex;flex-direction:column;gap:clamp(7px,1vh,12px);}
+.stage-body{position:relative;flex:1 1 auto;min-height:0;}
+
+/* 圖例列 */
+.legend{
+  flex:0 0 auto;display:flex;align-items:center;gap:6px 12px;
+  min-height:clamp(40px,5.4vh,54px);padding:4px clamp(12px,1vw,18px);
+  background:rgba(255,253,248,.92);border:1.5px solid var(--line);border-radius:15px;
+  box-shadow:0 3px 10px rgba(21,47,42,.05);
+}
+.legend-main{display:flex;align-items:center;flex-wrap:nowrap;gap:clamp(9px,1vw,18px);min-width:0;flex:1 1 auto;}
+.legend-title{font-size:clamp(13.5px,.84vw,16.5px);font-weight:900;color:var(--muted);white-space:nowrap;flex:none;letter-spacing:.08em;}
+.legend-item{display:inline-flex;align-items:center;gap:7px;font-size:clamp(16px,1.06vw,20.5px);font-weight:800;color:var(--ink);white-space:nowrap;}
+.legend-item .dot{width:clamp(11px,.8vw,14px);height:clamp(11px,.8vw,14px);box-shadow:0 0 0 2px #fff,0 0 0 3px rgba(21,47,42,.16);}
+.legend-right{display:flex;align-items:center;gap:7px;flex:0 0 auto;}
+.hint-pill,.demo-pill{
+  display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+  font-size:clamp(13px,.86vw,16.5px);font-weight:900;padding:5px 11px;border-radius:999px;line-height:1.25;
+}
+.hint-pill{background:#FFF1D2;color:#744400;border:1.5px solid #E9C27E;}
+.hint-pill svg{width:1.2em;height:1.2em;flex:none;}
+.demo-pill{background:#F3EEE0;color:var(--ink-2);border:1.5px solid #DDD4BF;}
+
+/* 流程卡片 */
+.flow-grid{
+  position:absolute;inset:0;
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:var(--gap);align-items:stretch;
+}
+.step-card{
+  position:relative;min-width:0;min-height:0;
+  background:var(--card);border:2px solid #E3DAC6;border-radius:clamp(18px,1.45vw,26px);
+  padding:clamp(12px,1.2vw,22px);display:flex;flex-direction:column;
+  box-shadow:0 8px 22px rgba(21,47,42,.07),0 1px 0 rgba(21,47,42,.03);
+  transition:border-color .2s,box-shadow .2s,background .2s;
+}
+.step-card.is-active{
+  border-color:var(--teal);
+  box-shadow:0 0 0 4px rgba(12,107,94,.13),0 14px 30px rgba(21,47,42,.13);
+  background:#FFFEFB;
+}
+.step-card.is-done{border-color:#BFDACD;background:linear-gradient(180deg,#FFFEFB 0%,#F8FCF9 100%);}
+.step-card.is-locked{background:rgba(255,253,248,.55);border-style:dashed;border-color:#D5CCB8;box-shadow:none;}
+.step-card.is-pop{animation:popIn .38s cubic-bezier(.2,.8,.2,1);}
+@keyframes popIn{0%{transform:translateY(10px) scale(.985);opacity:.55;}100%{transform:none;opacity:1;}}
+
+.step-head{display:flex;align-items:center;gap:clamp(7px,.62vw,11px);flex:0 0 auto;min-height:clamp(34px,2.5vw,46px);}
+.step-num{
+  width:clamp(32px,2.3vw,44px);height:clamp(32px,2.3vw,44px);border-radius:50%;flex:none;
+  display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:clamp(17px,1.24vw,24px);
+  background:#F0EADA;color:var(--muted);line-height:1;
+}
+.is-active .step-num{background:var(--teal);color:#fff;box-shadow:0 4px 10px rgba(12,107,94,.3);}
+.is-done .step-num{background:var(--green);color:#fff;}
+.step-title{font-size:clamp(24px,1.62vw,32px);font-weight:900;letter-spacing:.05em;line-height:1.1;white-space:nowrap;}
+.is-locked .step-title{color:#78908A;}
+.step-state{
+  margin-left:auto;display:inline-flex;align-items:center;gap:4px;
+  font-size:clamp(13px,.86vw,16.5px);font-weight:900;padding:4px 10px;border-radius:999px;white-space:nowrap;line-height:1.2;
+}
+.step-state svg{width:1.1em;height:1.1em;flex:none;}
+.is-active .step-state{background:var(--teal-soft);color:var(--teal-dark);}
+.is-done .step-state{background:var(--green-soft);color:var(--green-dark);}
+.is-locked .step-state{background:#F1ECDE;color:#72877F;}
+.live-dot{width:clamp(7px,.52vw,10px);height:clamp(7px,.52vw,10px);border-radius:50%;background:var(--teal);animation:livePulse 1.4s ease-in-out infinite;flex:none;}
+@keyframes livePulse{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(1.45);opacity:.45;}}
+
+.art{
+  position:relative;flex:0 0 auto;height:var(--art-h);margin-top:clamp(6px,.9vh,10px);
+  border-radius:clamp(14px,1.15vw,20px);border:1.5px solid rgba(21,47,42,.11);overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.art-gene{background:linear-gradient(158deg,#FFEFEA 0%,#FBF6EA 52%,#E6F5F0 100%);}
+.art-clone{background:linear-gradient(158deg,#ECF4FF 0%,#FBF6EA 52%,#FFF2DC 100%);}
+.is-active .art{border-color:rgba(12,107,94,.38);}
+.art svg{width:100%;height:100%;display:block;padding:1.5% 2%;}
+.art-tag{
+  position:absolute;left:clamp(7px,.6vw,10px);bottom:clamp(6px,.55vw,9px);z-index:2;pointer-events:none;
+  font-size:clamp(12.5px,.84vw,15.5px);font-weight:800;color:var(--ink-2);
+  background:rgba(255,253,248,.94);border:1.5px solid var(--line);border-radius:999px;padding:2px 9px;line-height:1.45;letter-spacing:.08em;
+}
+.svg-hit{cursor:pointer;}
+.svg-hit.is-selected{filter:drop-shadow(0 0 5px rgba(12,107,94,.9));}
+
+.step-copy{display:flex;flex-direction:column;gap:clamp(3px,.5vh,6px);margin-top:clamp(6px,.9vh,10px);min-height:0;}
+.step-lead{font-size:clamp(18.5px,1.3vw,25px);line-height:1.4;font-weight:800;color:var(--ink);letter-spacing:.01em;text-wrap:balance;}
+.step-detail{font-size:clamp(15.5px,1.02vw,19.5px);line-height:1.5;color:var(--ink-2);font-weight:700;letter-spacing:.01em;text-wrap:balance;}
+.step-note{
+  background:linear-gradient(135deg,#FFF2D8,#FFFCF4);border:1.5px solid #EBD2A2;border-left:5px solid var(--amber);
+  border-radius:12px;padding:clamp(4px,.65vh,8px) clamp(8px,.75vw,12px);
+}
+.note-head{font-size:clamp(12.5px,.8vw,15.5px);font-weight:900;color:var(--amber-dark);letter-spacing:.1em;margin-bottom:1px;}
+.step-note p{font-size:clamp(15px,.98vw,19px);line-height:1.44;font-weight:700;color:#49381C;text-wrap:balance;}
+.step-note b{color:var(--amber-dark);font-weight:900;white-space:nowrap;}
+
+.hl{font-weight:900;border-bottom:2.5px solid currentColor;white-space:nowrap;}
+.hl-human,.hl-a{color:var(--coral-dark);}
+.hl-ecoli{color:var(--teal-dark);}
+.hl-b{color:var(--blue-dark);}
+.hl-c{color:var(--amber-dark);}
+.hl-product{color:var(--purple-dark);}
+
+.mat-list{margin-top:auto;padding-top:clamp(6px,.9vh,10px);display:flex;flex-wrap:wrap;gap:clamp(5px,.5vw,8px);align-content:flex-end;}
+.mat-chip{
+  display:inline-flex;align-items:center;gap:clamp(5px,.4vw,7px);height:clamp(42px,4.8vh,54px);max-width:100%;
+  padding:0 clamp(10px,.8vw,14px) 0 clamp(5px,.4vw,7px);
+  border:1.5px solid #DDD3BE;border-radius:clamp(12px,.95vw,15px);background:var(--card-2);
+  font-size:clamp(16px,1.04vw,20px);font-weight:800;color:var(--ink);line-height:1.15;
+  transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease,background .15s ease;
+  user-select:none;-webkit-user-select:none;
+}
+.mat-chip .dot{display:none;}
+.chip-glyph{
+  width:clamp(28px,2vw,36px);height:clamp(28px,2vw,36px);border-radius:calc(clamp(12px,.95vw,15px) - 5px);flex:none;
+  background:var(--src-soft);display:grid;place-items:center;border:1px solid rgba(21,47,42,.08);
+}
+.chip-glyph svg{width:88%;height:88%;display:block;}
+.mat-chip:hover{border-color:#9DB8AF;background:#fff;box-shadow:0 4px 10px rgba(21,47,42,.11);transform:translateY(-1px);}
+.mat-chip:active{transform:translateY(0) scale(.98);}
+.mat-chip.is-selected{border-color:var(--ink);background:#fff;box-shadow:0 0 0 3px rgba(21,47,42,.13);}
+.chip-name{white-space:nowrap;}
+
+.locked-body{
+  flex:1;margin-top:clamp(8px,1vh,12px);border:2px dashed #DCD3BF;border-radius:clamp(14px,1.15vw,20px);background:rgba(249,245,235,.7);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(6px,.9vh,10px);text-align:center;padding:10px;color:var(--muted);
+}
+.locked-ic{
+  width:clamp(58px,4.2vw,80px);height:clamp(58px,4.2vw,80px);border-radius:50%;background:#F0EADA;border:1.5px solid #DCD3BF;
+  display:grid;place-items:center;color:#8AA098;
+}
+.locked-ic svg{width:48%;height:48%;}
+.locked-body p{font-size:clamp(18px,1.2vw,24px);font-weight:900;color:#5D726B;line-height:1.35;}
+.locked-body > span:last-child{font-size:clamp(14.5px,.94vw,18px);font-weight:700;}
+
+.flow-arrow{
+  --arrow:clamp(30px,2.05vw,40px);
+  position:absolute;top:50%;right:calc((var(--gap) + var(--arrow)) / -2);transform:translateY(-50%);
+  width:var(--arrow);height:var(--arrow);border-radius:50%;z-index:4;
+  display:grid;place-items:center;background:#F4EFE2;border:2px solid #D8CFBB;color:#9DB2AB;
+  box-shadow:0 2px 6px rgba(21,47,42,.08);pointer-events:none;
+}
+.flow-arrow svg{width:60%;height:60%;}
+.flow-arrow.is-on{background:var(--teal);border-color:var(--teal);color:#fff;box-shadow:0 5px 12px rgba(12,107,94,.3);}
+
+/* ===== 底部控制列 ===== */
+.dock{
+  flex:0 0 auto;display:flex;align-items:center;gap:clamp(8px,.8vw,14px);
+  min-height:clamp(58px,8vh,84px);padding:clamp(4px,.6vh,8px) clamp(8px,.6vw,10px) clamp(4px,.6vh,8px) clamp(12px,1vw,18px);
+  background:rgba(255,253,248,.95);border:1.5px solid var(--line);border-radius:clamp(16px,1.25vw,22px);
+  box-shadow:0 8px 22px rgba(21,47,42,.08);
+}
+.controls{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:clamp(8px,.8vw,14px);}
+.progress-text{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1 1 auto;}
+.progress-main{font-size:clamp(20px,1.38vw,26.5px);font-weight:900;color:var(--ink);white-space:nowrap;line-height:1.3;letter-spacing:.01em;}
+.progress-sub{font-size:clamp(14px,.94vw,18px);font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.35;}
+.control-btns{display:flex;align-items:center;gap:clamp(6px,.55vw,10px);flex:none;}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  height:clamp(48px,6.4vh,62px);padding:0 clamp(14px,1.1vw,22px);
+  border-radius:clamp(13px,1vw,16px);border:2px solid transparent;
+  font-size:clamp(18px,1.2vw,23px);font-weight:900;letter-spacing:.03em;white-space:nowrap;
+  transition:transform .12s ease,box-shadow .15s ease,background .15s ease,opacity .15s ease;
+  user-select:none;-webkit-user-select:none;
+}
+.btn svg{width:1.15em;height:1.15em;flex:none;}
+.btn:active:not(:disabled){transform:translateY(1px) scale(.99);}
+.btn-primary{background:linear-gradient(150deg,#12806F,#0A554B);color:#fff;box-shadow:0 6px 16px rgba(12,107,94,.32);}
+.btn-primary:hover:not(:disabled){box-shadow:0 9px 20px rgba(12,107,94,.4);}
+.btn-soft{background:#fff;color:var(--teal-dark);border-color:#B3D6CC;box-shadow:0 2px 6px rgba(21,47,42,.06);}
+.btn-soft:hover:not(:disabled){background:var(--teal-soft);}
+.btn-ghost{background:transparent;color:var(--ink-2);border-color:#D5CCB8;}
+.btn-ghost:hover{background:#fff;color:var(--ink);}
+.btn:disabled{opacity:.5;cursor:default;box-shadow:none;}
+
+.dock-tools{
+  flex:0 0 auto;display:flex;align-items:center;gap:5px;padding:5px;
+  background:#EDE7D8;border-radius:16px;
+}
+.side-tab{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  height:clamp(42px,5.6vh,54px);padding:0 clamp(10px,.85vw,16px);border:0;border-radius:12px;background:transparent;
+  color:var(--ink-2);font-size:clamp(16.5px,1.1vw,21px);font-weight:900;white-space:nowrap;
+  transition:background .15s,color .15s,box-shadow .15s;
+}
+.side-tab > svg{width:1.2em;height:1.2em;flex:none;}
+.side-tab:hover{background:rgba(255,255,255,.66);}
+.side-tab.is-active{background:#fff;color:var(--teal-dark);box-shadow:0 3px 9px rgba(21,47,42,.14);}
+.tab-inner{display:inline-flex;align-items:center;justify-content:center;gap:7px;}
+.tab-inner > svg{width:1.2em;height:1.2em;flex:none;}
+.lock-mini{display:none;width:1.1em;height:1.1em;color:#8CA39C;}
+.lock-mini svg{width:100%;height:100%;display:block;}
+.side-tab.is-locked .lock-mini{display:inline-flex;}
+.side-tab.is-locked.is-active{color:var(--ink-2);}
+.side-tab.is-ready:not(.is-active){background:#FFF1D2;color:var(--amber-dark);box-shadow:inset 0 0 0 1.5px #E9C27E;}
+
+/* ===== 抽屜面板 ===== */
+.side-panel{
+  position:absolute;top:0;right:0;bottom:0;z-index:5;
+  width:clamp(400px,30.5vw,580px);
+  background:var(--card);border:2px solid #E0D7C2;border-radius:clamp(18px,1.45vw,26px);
+  box-shadow:-20px 0 48px rgba(21,47,42,.22),0 12px 30px rgba(21,47,42,.12);
+  display:flex;flex-direction:column;overflow:hidden;
+  transform:translateX(calc(100% + 48px));visibility:hidden;
+  transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s linear .3s;
+}
+.side-panel.is-open{transform:none;visibility:visible;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s;}
+.side-panel::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:linear-gradient(180deg,var(--teal-bright),#0A574C);
+}
+.side-panel[data-side="verify"]::before{background:linear-gradient(180deg,#1E9C78,var(--green-dark));}
+.side-head{
+  flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:clamp(10px,1.4vh,18px) clamp(14px,1.15vw,22px) clamp(6px,.8vh,10px) clamp(18px,1.4vw,28px);
+}
+.side-title{display:flex;align-items:center;gap:clamp(8px,.75vw,12px);min-width:0;}
+.side-ic{
+  width:clamp(36px,2.55vw,50px);height:clamp(36px,2.55vw,50px);border-radius:12px;flex:none;
+  background:var(--teal-soft);color:var(--teal-dark);display:grid;place-items:center;
+}
+.side-panel[data-side="verify"] .side-ic{background:var(--green-soft);color:var(--green-dark);}
+.side-ic svg{width:58%;height:58%;}
+.side-kicker{display:block;font-size:clamp(12px,.78vw,15px);font-weight:900;letter-spacing:.14em;color:var(--muted);line-height:1.2;}
+.side-h{font-size:clamp(19px,1.38vw,28px);font-weight:900;line-height:1.22;letter-spacing:.02em;white-space:nowrap;}
+.side-close{
+  width:clamp(38px,2.65vw,52px);height:clamp(38px,2.65vw,52px);border-radius:50%;flex:none;
+  border:1.5px solid #DDD3BE;background:#FAF5EA;display:grid;place-items:center;color:var(--ink-2);
+  transition:background .15s,border-color .15s;
+}
+.side-close:hover{background:#fff;border-color:#B5C8C1;color:var(--ink);}
+.side-close svg{width:48%;height:48%;}
+.side-body{
+  flex:1 1 auto;min-height:0;overflow-y:auto;
+  padding:0 clamp(14px,1.15vw,22px) clamp(12px,1.6vh,18px) clamp(18px,1.4vw,28px);
+  scrollbar-width:thin;scrollbar-color:#D5CCB8 transparent;
+}
+.side-body::-webkit-scrollbar{width:6px;}
+.side-body::-webkit-scrollbar-thumb{background:#D5CCB8;border-radius:99px;}
+
+.kicker{display:inline-block;font-size:clamp(12px,.78vw,15px);font-weight:900;letter-spacing:.14em;color:var(--muted);}
+
+/* 材料追蹤 */
+.trace-empty{display:flex;flex-direction:column;align-items:flex-start;gap:clamp(7px,1vh,11px);min-height:100%;}
+.trace-empty-icon{
+  width:clamp(68px,5vw,96px);height:clamp(68px,5vw,96px);border-radius:24px;flex:none;
+  background:linear-gradient(145deg,#DDF3ED,#F8FCFA);border:1.5px solid #BFDDD3;display:grid;place-items:center;color:var(--teal);
+}
+.trace-empty-icon svg{width:54%;height:54%;}
+.trace-empty h3{font-size:clamp(24px,1.68vw,34px);font-weight:900;line-height:1.3;}
+.trace-empty > p{font-size:clamp(17px,1.1vw,22px);line-height:1.55;color:var(--ink-2);font-weight:600;text-wrap:balance;}
+.mini-def{
+  margin-top:auto;background:linear-gradient(150deg,#F7F3E8,#EDF7F4);border:1.5px solid #D3E6DE;border-radius:16px;
+  padding:clamp(10px,1vw,18px);display:flex;flex-direction:column;gap:clamp(4px,.6vh,7px);
+}
+.mini-def-title{font-size:clamp(14px,.92vw,18px);font-weight:900;color:var(--teal-dark);letter-spacing:.06em;}
+.mini-def p{font-size:clamp(16px,1.04vw,21px);line-height:1.55;color:var(--ink-2);font-weight:600;}
+.mini-def b{color:var(--ink);font-weight:900;}
+
+.trace-card{display:flex;flex-direction:column;gap:clamp(6px,.9vh,12px);animation:sideIn .22s ease;min-height:100%;}
+@keyframes sideIn{from{opacity:0;transform:translateY(5px);}to{opacity:1;transform:none;}}
+.trace-head{display:flex;align-items:center;gap:clamp(10px,.9vw,14px);}
+.trace-glyph{
+  width:clamp(84px,6vw,116px);height:clamp(84px,6vw,116px);border-radius:22px;flex:none;
+  background:var(--src-soft);border:1.5px solid rgba(21,47,42,.1);display:grid;place-items:center;
+}
+.trace-glyph svg{width:84%;height:84%;display:block;}
+.trace-title .kicker{display:block;margin-bottom:1px;}
+.trace-title h3{font-size:clamp(27px,1.85vw,37px);font-weight:900;line-height:1.2;}
+.info-block{background:#F8F4EA;border:1.5px solid #E2DAC8;border-radius:15px;padding:clamp(8px,.9vh,13px) clamp(10px,.85vw,15px);}
+.info-label{display:flex;align-items:center;gap:5px;font-size:clamp(13px,.84vw,16.5px);font-weight:900;letter-spacing:.12em;color:var(--muted);margin-bottom:5px;}
+.info-label svg{width:1.2em;height:1.2em;flex:none;}
+.source-line{display:flex;align-items:flex-start;gap:8px;font-size:clamp(21px,1.42vw,28px);font-weight:900;line-height:1.4;color:var(--ink);}
+.source-line .dot{width:clamp(11px,.8vw,14px);height:clamp(11px,.8vw,14px);margin-top:.42em;box-shadow:0 0 0 2px #fff,0 0 0 3px rgba(21,47,42,.15);}
+.role-block{background:linear-gradient(145deg,#FFF5DF,#FFFCF5);border-color:#EBD3A4;}
+.role-block .info-label{color:var(--amber-dark);}
+.role-text{font-size:clamp(21px,1.42vw,28px);font-weight:800;line-height:1.45;color:var(--ink);}
+.trace-note{background:#F4EFE3;border-left:5px solid #93C3B6;border-radius:0 13px 13px 0;padding:clamp(8px,.9vh,12px) clamp(10px,.9vw,15px);}
+.trace-note p{font-size:clamp(17px,1.14vw,22.5px);line-height:1.58;color:var(--ink-2);font-weight:600;text-wrap:balance;}
+
+/* 結果驗證 */
+.verify-wrap{display:flex;flex-direction:column;gap:clamp(6px,.9vh,11px);animation:sideIn .22s ease;min-height:100%;}
+.offspring-card{
+  display:flex;align-items:center;gap:clamp(9px,.8vw,13px);background:linear-gradient(135deg,#E9F7F2,#FBFEFD);
+  border:1.5px solid #C4E2D8;border-radius:15px;padding:clamp(6px,.8vh,11px) clamp(10px,.85vw,14px);
+}
+.offspring-badge{
+  flex:none;width:clamp(42px,2.8vw,54px);height:clamp(42px,2.8vw,54px);border-radius:50%;
+  background:linear-gradient(150deg,#12806F,#0A554B);color:#fff;display:grid;place-items:center;font-weight:900;font-size:clamp(14px,.9vw,17px);line-height:1.1;
+}
+.offspring-text b{display:block;font-size:clamp(20px,1.4vw,28px);font-weight:900;line-height:1.22;}
+.offspring-text span{display:block;font-size:clamp(15px,.99vw,19px);color:var(--ink-2);font-weight:700;margin-top:1px;line-height:1.32;}
+.verify-q{font-size:clamp(19px,1.32vw,26px);font-weight:900;line-height:1.38;color:var(--ink);text-wrap:balance;}
+.verify-options{display:flex;flex-direction:column;gap:clamp(4px,.6vh,8px);}
+.verify-opt{
+  display:flex;align-items:center;gap:clamp(8px,.7vw,11px);width:100%;text-align:left;
+  padding:clamp(5px,.55vh,9px) clamp(8px,.7vw,12px);min-height:clamp(56px,7.5vh,80px);
+  border-radius:14px;border:2px solid #DDD3BE;background:#fff;
+  transition:border-color .15s,background .15s,box-shadow .15s,transform .12s;
+}
+.verify-opt:hover:not(:disabled){border-color:#8FBAAF;background:#F8FCFA;box-shadow:0 4px 11px rgba(21,47,42,.1);}
+.verify-opt:active:not(:disabled){transform:scale(.995);}
+.opt-mark{
+  flex:none;width:clamp(36px,2.45vw,48px);height:clamp(36px,2.45vw,48px);border-radius:50%;
+  background:var(--src-soft);color:var(--src-dark);border:2px solid var(--src);
+  display:grid;place-items:center;font-family:var(--serif);font-size:clamp(16px,1.1vw,22px);font-weight:700;
+}
+.opt-body{min-width:0;flex:1;display:flex;flex-direction:column;gap:1px;}
+.opt-label{font-size:clamp(19px,1.3vw,26px);font-weight:900;line-height:1.22;}
+.opt-sub{font-size:clamp(14.5px,.98vw,19px);color:var(--ink-2);font-weight:700;line-height:1.3;}
+.opt-check{display:none;margin-left:auto;color:var(--green-dark);width:clamp(24px,1.7vw,32px);height:clamp(24px,1.7vw,32px);flex:none;}
+.opt-check svg{width:100%;height:100%;display:block;}
+.verify-opt.is-correct{border-color:var(--green);background:var(--green-soft);box-shadow:0 0 0 3px rgba(23,128,95,.13);}
+.verify-opt.is-correct .opt-check{display:inline-flex;}
+.verify-opt.is-wrong{border-color:#E39AA9;background:#FFF3F5;}
+.verify-opt:disabled{cursor:default;}
+.verify-opt.is-dim:not(.is-correct){opacity:.55;}
+.feedback{display:flex;align-items:flex-start;gap:8px;border-radius:13px;padding:clamp(7px,.8vh,11px) clamp(10px,.85vw,14px);font-size:clamp(15.5px,1.04vw,20.5px);line-height:1.52;font-weight:700;}
+.feedback > span{text-wrap:balance;}
+.feedback svg{width:1.2em;height:1.2em;flex:none;margin-top:.2em;}
+.feedback.is-wrong{background:#FFF0F2;border:1.5px solid #F0BEC8;color:#78222F;}
+.feedback.is-hint{background:#F6F2E7;border:1.5px dashed #D8CFBB;color:var(--ink-2);}
+.verify-solved{
+  background:linear-gradient(145deg,#E3F6EE,#F6FDF9);border:1.5px solid #B2DCCB;border-radius:15px;
+  padding:clamp(7px,.9vh,12px) clamp(10px,.85vw,14px);
+  display:flex;flex-direction:column;gap:clamp(5px,.7vh,9px);animation:sideIn .22s ease;
+}
+.solved-title{display:flex;align-items:center;gap:6px;font-size:clamp(17px,1.16vw,23px);font-weight:900;color:var(--green-dark);line-height:1.25;}
+.solved-title svg{width:1.25em;height:1.25em;flex:none;}
+.chain{display:flex;align-items:stretch;gap:3px;}
+.chain-node{
+  flex:1 1 0;min-width:0;background:#fff;border:1.5px solid #C4DFD4;border-radius:11px;padding:clamp(4px,.55vh,7px) 4px;
+  text-align:center;display:flex;flex-direction:column;justify-content:center;gap:1px;
+}
+.chain-node b{font-size:clamp(14px,.96vw,19px);font-weight:900;line-height:1.22;color:var(--ink);white-space:nowrap;letter-spacing:-.01em;}
+.chain-node span{font-size:clamp(11.5px,.78vw,15.5px);font-weight:800;color:var(--muted);line-height:1.2;}
+.chain-arrow{flex:none;display:grid;place-items:center;color:#3A8A77;width:clamp(14px,1vw,18px);}
+.chain-arrow svg{width:clamp(14px,1vw,18px);height:clamp(14px,1vw,18px);display:block;}
+.conclusion{font-size:clamp(15.5px,1.06vw,21.5px);line-height:1.5;font-weight:700;color:#164A3A;text-wrap:balance;}
+
+.verify-locked{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:clamp(8px,1.1vh,12px);padding:12px 6px;}
+.lock-badge{width:clamp(62px,4.6vw,86px);height:clamp(62px,4.6vw,86px);border-radius:24px;background:#F4EFE3;border:1.5px solid #D8CFBB;display:grid;place-items:center;color:#7C948C;}
+.lock-badge svg{width:50%;height:50%;}
+.verify-locked h3{font-size:clamp(24px,1.6vw,32px);font-weight:900;}
+.verify-locked p{font-size:clamp(16.5px,1.08vw,21px);line-height:1.58;color:var(--ink-2);font-weight:600;text-wrap:balance;}
+.verify-progress{
+  margin-top:4px;display:inline-flex;align-items:center;gap:6px;background:#F4EFE3;border:1.5px solid #D8CFBB;
+  border-radius:999px;padding:7px 14px;font-size:clamp(15px,.98vw,19px);font-weight:900;color:var(--teal-dark);
+}
+
+/* ===== 底部列 ===== */
+.footer{
+  flex:0 0 auto;height:clamp(32px,3.7vh,42px);padding:0 var(--pad-x);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  color:var(--muted);font-size:clamp(14px,.9vw,17.5px);font-weight:700;letter-spacing:.03em;
+  border-top:1.5px solid rgba(220,211,191,.85);background:rgba(255,252,245,.7);
+}
+.footer .author{color:var(--ink-2);font-weight:900;white-space:nowrap;}
+.footer-note{white-space:nowrap;font-size:clamp(13px,.84vw,16px);}
+
+/* ===== 並排對照 ===== */
+.view-compare{padding:clamp(8px,1.3vh,16px) var(--pad-x) clamp(8px,1.1vh,14px);}
+.compare-layout{width:100%;height:100%;display:flex;flex-direction:column;gap:clamp(7px,1vh,12px);}
+.compare-head{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:clamp(42px,5.6vh,56px);}
+.compare-title{display:flex;align-items:center;gap:clamp(9px,.85vw,14px);min-width:0;}
+.compare-title .kicker{
+  white-space:nowrap;padding:5px 13px;background:var(--teal);color:#fff;border-radius:999px;letter-spacing:.1em;
+  font-size:clamp(13px,.86vw,17px);flex:none;
+}
+.compare-title h2{font-size:clamp(20px,1.36vw,27px);font-weight:900;line-height:1.3;letter-spacing:.01em;}
+.compare-hints{display:flex;align-items:center;gap:7px;flex:none;}
+
+.compare-board{
+  flex:1 1 auto;min-height:0;display:grid;
+  grid-template-columns:clamp(142px,10.6vw,200px) repeat(4,minmax(0,1fr));
+  grid-template-rows:auto minmax(0,1fr) minmax(0,1fr);
+  gap:clamp(7px,.72vw,12px);
+}
+.cmp-corner{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  font-size:clamp(14px,.9vw,17.5px);font-weight:900;color:var(--muted);
+  background:rgba(255,253,248,.6);border:1.5px dashed #D3C9B4;border-radius:13px;padding:6px;
+}
+.cmp-corner svg{width:1.2em;height:1.2em;flex:none;}
+.cmp-colhead{
+  display:flex;align-items:center;justify-content:center;gap:clamp(6px,.55vw,9px);padding:clamp(5px,.8vh,9px) 8px;min-width:0;white-space:nowrap;
+  border-radius:14px;background:var(--card);border:1.5px solid var(--line);
+}
+.cmp-colhead .ch-num{
+  width:clamp(26px,1.75vw,34px);height:clamp(26px,1.75vw,34px);border-radius:50%;background:var(--teal-soft);color:var(--teal-dark);
+  display:grid;place-items:center;font-family:var(--serif);font-size:clamp(14px,.9vw,18px);font-weight:700;flex:none;
+}
+.cmp-colhead .ch-name{font-size:clamp(21px,1.44vw,28px);font-weight:900;}
+.cmp-colhead .ch-sub{font-size:clamp(13.5px,.88vw,17px);font-weight:700;color:var(--muted);overflow:hidden;text-overflow:ellipsis;}
+.cmp-colhead.is-key{background:linear-gradient(135deg,#FFF0D4,#FFFBF2);border-color:#E7BF78;}
+.cmp-colhead.is-key .ch-num{background:var(--amber);color:#fff;}
+.cmp-colhead.is-key .ch-name{color:var(--amber-dark);}
+.cmp-colhead.is-key .ch-sub{color:var(--amber-dark);font-weight:900;}
+
+.cmp-rowlabel{
+  position:relative;border-radius:clamp(16px,1.25vw,22px);border:1.5px solid var(--line);overflow:hidden;min-height:0;
+  padding:clamp(11px,1vw,18px);padding-top:clamp(14px,1.2vw,22px);display:flex;flex-direction:column;align-items:flex-start;gap:5px;
+}
+.cmp-rowlabel::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;background:var(--bar);}
+.cmp-rowlabel.row-gene{--bar:linear-gradient(90deg,var(--coral),#0C8577);background:linear-gradient(160deg,#FFF1EE 0%,#EAF7F3 100%);}
+.cmp-rowlabel.row-clone{--bar:linear-gradient(90deg,var(--coral) 0 33%,var(--blue) 33% 66%,var(--amber) 66% 100%);background:linear-gradient(160deg,#EDF4FF 0%,#FFF6E4 100%);}
+.rl-kicker{font-size:clamp(12.5px,.8vw,15.5px);font-weight:900;letter-spacing:.14em;color:var(--muted);margin-top:4px;}
+.cmp-rowlabel h3{font-size:clamp(24px,1.6vw,32px);font-weight:900;line-height:1.2;letter-spacing:.02em;}
+.rl-ex{font-size:clamp(15px,.96vw,19px);font-weight:800;color:var(--ink-2);line-height:1.42;}
+.rl-tags{margin-top:auto;display:flex;flex-direction:column;gap:5px;width:100%;}
+.rl-tags span{display:flex;align-items:flex-start;gap:6px;font-size:clamp(14px,.9vw,17.5px);font-weight:800;color:var(--ink-2);line-height:1.3;white-space:nowrap;}
+.rl-tags .dot{width:clamp(9px,.68vw,12px);height:clamp(9px,.68vw,12px);margin-top:.3em;box-shadow:0 0 0 2px #fff,0 0 0 3px rgba(21,47,42,.13);}
+.demo-tag{
+  align-self:flex-start;font-size:clamp(12.5px,.8vw,15.5px);font-weight:900;padding:2px 9px;border-radius:999px;
+  background:rgba(255,253,248,.9);border:1.5px solid var(--line);color:var(--ink-2);line-height:1.5;
+}
+
+.cmp-cell{
+  min-height:0;min-width:0;overflow:hidden;background:var(--card);border:1.5px solid var(--line);border-radius:clamp(14px,1.15vw,20px);
+  padding:clamp(7px,.8vw,12px);display:flex;flex-direction:column;gap:4px;
+  box-shadow:0 4px 11px rgba(21,47,42,.05);
+}
+.cmp-cell.is-keycol{border-color:#E5C17D;background:linear-gradient(180deg,#FFFCF5 0%,#FFFFFF 65%);}
+.cmp-art{
+  flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;
+  border-radius:clamp(10px,.85vw,14px);border:1.5px solid #E4ECDD;background:linear-gradient(155deg,#F7FBF9,#F1F7F3);overflow:hidden;
+}
+.cmp-cell[data-tech="clone"] .cmp-art{background:linear-gradient(155deg,#F3F8FF,#FFF8EC);border-color:#E6ECF6;}
+.cmp-art svg{width:100%;height:100%;display:block;padding:1% 2%;}
+.cmp-text{font-size:clamp(16.5px,1.08vw,21px);line-height:1.4;font-weight:800;color:var(--ink);margin-top:2px;letter-spacing:.01em;min-height:2.8em;text-wrap:balance;}
+.cmp-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto;padding-top:4px;}
+.chip-sm{
+  height:clamp(32px,4vh,42px) !important;padding:0 clamp(8px,.6vw,12px) !important;
+  font-size:clamp(14px,.94vw,18px) !important;gap:6px !important;border-radius:10px !important;
+}
+.chip-sm .chip-glyph{display:none !important;}
+.chip-sm .dot{display:inline-block !important;width:9px !important;height:9px !important;}
+
+.cmp-bar{
+  flex:0 0 auto;min-height:clamp(48px,6.6vh,64px);display:flex;align-items:center;gap:clamp(9px,.8vw,13px);
+  padding:clamp(6px,.8vh,10px) clamp(12px,1vw,18px);background:var(--card);border:1.5px solid var(--line);border-radius:clamp(14px,1.2vw,18px);
+  box-shadow:0 4px 12px rgba(21,47,42,.06);
+}
+.bar-tag{
+  flex:none;display:inline-flex;align-items:center;height:clamp(32px,4.2vh,40px);padding:0 clamp(10px,.85vw,14px);border-radius:999px;
+  background:linear-gradient(135deg,#FFF0D4,#FFE9C2);color:var(--amber-dark);border:1.5px solid #E7BF78;
+  font-size:clamp(14px,.94vw,18px);font-weight:900;letter-spacing:.08em;white-space:nowrap;
+}
+.bar-tag-mat{background:var(--teal-soft);color:var(--teal-dark);border-color:#A2D2C7;}
+.bar-text{font-size:clamp(17.5px,1.18vw,23px);font-weight:700;line-height:1.4;color:var(--ink);min-width:0;}
+.bar-text b{font-weight:900;color:var(--teal-dark);background:linear-gradient(transparent 62%,#C6EBE2 62%);padding:0 2px;}
+.bar-mat{
+  flex:1 1 auto;min-width:0;display:flex;align-items:center;flex-wrap:wrap;gap:2px 4px;
+  font-size:clamp(16.5px,1.1vw,21.5px);font-weight:700;line-height:1.4;color:var(--ink-2);
+}
+.bar-mat b{color:var(--ink);font-weight:900;}
+.bar-mat .dot{box-shadow:0 0 0 2px #fff,0 0 0 3px rgba(21,47,42,.15);}
+.bar-mat .sep{color:#A9BDB6;margin:0 2px;}
+.bar-clear{
+  flex:none;display:inline-flex;align-items:center;gap:4px;height:clamp(36px,4.6vh,44px);padding:0 clamp(10px,.85vw,14px);border-radius:999px;
+  border:1.5px solid #DDD3BE;background:#FAF5EA;font-size:clamp(14.5px,.94vw,18px);font-weight:800;color:var(--ink-2);
+}
+.bar-clear:hover{background:#fff;border-color:#A9C4BB;}
+.bar-clear svg{width:1em;height:1em;flex:none;}
+
+/* ===== 延伸頁 ===== */
+.view-extra{overflow-y:auto;padding:clamp(10px,1.3vh,18px) var(--pad-x);}
+.extra-wrap{width:100%;max-width:1780px;margin:0 auto;height:100%;display:flex;flex-direction:column;gap:clamp(8px,1.1vh,15px);}
+.extra-head{flex:0 0 auto;}
+.extra-title-row{display:flex;align-items:center;gap:clamp(9px,.85vw,14px);}
+.extra-title .kicker{
+  background:var(--teal);color:#fff;border-radius:999px;padding:5px 13px;letter-spacing:.1em;font-size:clamp(13px,.86vw,16.5px);
+}
+.extra-title h2{font-size:clamp(30px,2.02vw,40px);font-weight:900;line-height:1.2;letter-spacing:.02em;}
+.extra-title p{font-size:clamp(16.5px,1.08vw,21px);color:var(--ink-2);font-weight:600;line-height:1.5;margin-top:5px;}
+.extra-grid{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1vw,18px);}
+.app-card{
+  position:relative;overflow:hidden;background:var(--card);border:1.5px solid var(--line);border-radius:clamp(18px,1.45vw,26px);
+  padding:clamp(14px,1.2vw,24px);padding-top:clamp(18px,1.5vw,30px);
+  box-shadow:0 8px 22px rgba(21,47,42,.07);display:flex;flex-direction:column;gap:clamp(8px,1vh,14px);min-height:0;
+}
+.app-card::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;background:var(--accent);}
+.app-card.gene-card{--accent:linear-gradient(90deg,var(--coral),#0C8577);}
+.app-card.clone-card{--accent:linear-gradient(90deg,var(--coral) 0 33%,var(--blue) 33% 66%,var(--amber) 66% 100%);}
+.app-card-head{display:flex;align-items:center;gap:clamp(10px,.9vw,14px);flex:0 0 auto;}
+.app-card-icon{
+  width:clamp(52px,3.5vw,72px);height:clamp(52px,3.5vw,72px);border-radius:18px;flex:none;display:grid;place-items:center;
+  background:#FAF5EA;border:1.5px solid #E2DAC8;
+}
+.app-card-icon svg{width:78%;height:78%;display:block;}
+.app-card h3{font-size:clamp(23px,1.56vw,31px);font-weight:900;line-height:1.2;letter-spacing:.02em;}
+.app-items{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-evenly;gap:clamp(8px,1.2vh,16px);min-height:0;}
+.app-item{display:flex;gap:clamp(9px,.8vw,14px);align-items:flex-start;}
+.item-badge{
+  flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:clamp(78px,5.4vw,104px);height:clamp(32px,4.2vh,42px);padding:0 10px;border-radius:10px;
+  font-size:clamp(15px,.98vw,19.5px);font-weight:900;letter-spacing:.05em;white-space:nowrap;margin-top:2px;
+}
+.badge-med{background:var(--coral-soft);color:var(--coral-dark);border:1.5px solid #F0B5C2;}
+.badge-agri{background:var(--green-soft);color:var(--green-dark);border:1.5px solid #AEDCC9;}
+.badge-use{background:var(--blue-soft);color:var(--blue-dark);border:1.5px solid #B1D0F2;}
+.badge-issue{background:var(--amber-soft);color:var(--amber-dark);border:1.5px solid #E3BE80;}
+.app-item-text{min-width:0;}
+.app-item h4{font-size:clamp(19px,1.3vw,26px);font-weight:900;line-height:1.32;margin:0 0 2px;}
+.app-item p{font-size:clamp(16px,1.06vw,21px);line-height:1.55;color:var(--ink-2);font-weight:600;text-wrap:balance;}
+.think-card{
+  flex:0 0 auto;background:linear-gradient(160deg,#F3FBF8 0%,#FFFDF7 100%);border:1.5px solid #CDE2D9;border-radius:clamp(18px,1.45vw,26px);
+  padding:clamp(14px,1.2vw,24px);box-shadow:0 8px 22px rgba(21,47,42,.07);
+}
+.think-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:clamp(6px,.9vh,12px);}
+.think-head h3{font-size:clamp(23px,1.56vw,31px);font-weight:900;display:flex;align-items:center;gap:8px;line-height:1.2;}
+.think-head h3 svg{width:1.15em;height:1.15em;flex:none;color:var(--amber);}
+.open-pill{
+  flex:none;font-size:clamp(14.5px,.94vw,18.5px);font-weight:900;color:var(--teal-dark);background:#fff;
+  border:1.5px solid #B2D8CB;border-radius:999px;padding:5px 13px;white-space:nowrap;
+}
+.questions{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,.9vw,14px);}
+.question{
+  display:flex;gap:clamp(8px,.7vw,12px);align-items:flex-start;background:rgba(255,253,248,.92);
+  border:1.5px solid #E0D8C6;border-radius:15px;padding:clamp(9px,1.15vh,15px) clamp(10px,.9vw,16px);
+}
+.q-num{
+  flex:none;width:clamp(32px,2.25vw,42px);height:clamp(32px,2.25vw,42px);border-radius:50%;background:var(--teal);color:#fff;
+  display:grid;place-items:center;font-family:var(--serif);font-size:clamp(16px,1.1vw,21px);font-weight:700;
+}
+.question p{font-size:clamp(16px,1.05vw,20.5px);line-height:1.55;font-weight:700;color:var(--ink);text-wrap:balance;}
+.think-foot{display:flex;align-items:flex-start;gap:7px;margin-top:clamp(6px,.9vh,12px);font-size:clamp(14.5px,.94vw,18px);line-height:1.5;color:var(--muted);font-weight:700;}
+.think-foot svg{width:1.2em;height:1.2em;flex:none;margin-top:.15em;color:var(--teal);}
+
+/* 插圖小動畫（僅在進行中的卡片） */
+@keyframes driftA{0%,100%{transform:translate(0,0);}50%{transform:translate(2px,-3px);}}
+@keyframes driftB{0%,100%{transform:translate(0,0);}50%{transform:translate(-2px,3px);}}
+@keyframes driftC{0%,100%{transform:translate(0,0);}50%{transform:translate(2px,2px);}}
+.is-active .drift-0{animation:driftA 2.8s ease-in-out infinite;}
+.is-active .drift-1{animation:driftB 3.2s ease-in-out infinite;}
+.is-active .drift-2{animation:driftC 3.6s ease-in-out infinite;}
+.verify-solved:focus{outline:none;}
+
+/* 減少動態效果 */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;}
+}
+
+
+/* ================= 手機版：基因轉殖與生物複製（≤900px） ================= */
+@media (max-width:900px){
+  html,body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto}
+  body{overflow:visible;background:#F1EBDD}
+  .app{height:auto;min-height:100dvh;overflow:visible;display:flex;flex-direction:column}
+
+  /* ---------- 頂部列：品牌＋2×2 模式切換 ---------- */
+  .topbar{height:auto;flex-wrap:wrap;align-items:center;gap:8px;padding:calc(12px + env(safe-area-inset-top,0px)) 58px 8px 12px;background:transparent;border-bottom:1.5px solid var(--line);backdrop-filter:none;-webkit-backdrop-filter:none}
+  .brand{gap:8px;flex:1 1 auto}
+  .brand-mark{width:36px;height:36px;border-radius:12px}
+  .brand-text h1{font-size:19px;letter-spacing:.01em;white-space:normal;line-height:1.2}
+  .brand-text p{font-size:10.5px;letter-spacing:.08em;margin-top:2px;white-space:normal}
+  .mode-tabs{margin:0;width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:5px;border-radius:15px;flex:0 0 100%}
+  .mode-tab{height:38px;padding:0 6px;font-size:12.5px;gap:5px;border-radius:11px;letter-spacing:0;min-width:0}
+  .mode-tab svg{width:16px;height:16px}
+  .fs-btn{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:calc(10px + env(safe-area-inset-right,0px));width:44px;height:44px;border-radius:13px;z-index:200}
+  .fs-btn svg{width:21px;height:21px}
+  #ycd-lesson-donate-dock{position:absolute!important;top:calc(66px + env(safe-area-inset-top,0px))!important;right:calc(10px + env(safe-area-inset-right,0px))!important}
+
+  /* ---------- 主內容：不再固定 100vh ---------- */
+  .main{flex:0 0 auto;min-height:0;overflow:visible}
+  .view{position:relative;inset:auto}
+  .view-tech{padding:10px 12px 0}
+  .stage{width:100%;height:auto;gap:10px;position:relative}
+
+  /* 讓流程卡片、控制列、側面板一起參與排序：已完成 → 進行中 → 控制列 → 待解鎖 → 說明 */
+  .stage-body{display:contents}
+  .flow-grid{display:contents}
+  .legend-slot{order:0}
+  .step-card{order:1}
+  .step-card.is-active{order:2}
+  .dock{order:3}
+  .step-card.is-locked{order:4}
+  .side-panel{order:5}
+
+  .legend{flex-wrap:wrap;gap:6px 10px;padding:8px 10px;min-height:0;border-radius:13px}
+  .legend-main{flex-wrap:wrap;gap:5px 10px;flex:1 1 100%}
+  .legend-title{font-size:11.5px}
+  .legend-item{font-size:12px;gap:5px}
+  .legend-item .dot{width:9px;height:9px}
+  .legend-right{flex-wrap:wrap;gap:5px}
+  .hint-pill,.demo-pill{font-size:10.5px;padding:3px 8px;gap:4px}
+
+  /* ---------- 流程卡片 ---------- */
+  .step-card{flex:none;min-height:0;width:100%;padding:12px;border-radius:18px;border-width:1.5px;display:flex;flex-direction:column}
+  .step-head{min-height:0;gap:8px}
+  .step-num{width:30px;height:30px;font-size:15px}
+  .step-title{font-size:20px;letter-spacing:.03em;white-space:normal;line-height:1.25}
+  .step-state{font-size:10.5px;padding:3px 7px;gap:3px}
+  .step-state svg{width:12px;height:12px}
+  .live-dot{width:7px;height:7px}
+  .art{height:auto;aspect-ratio:360/280;margin-top:8px;border-radius:14px}
+  .art svg{padding:1% 2%}
+  .art-tag{font-size:10px;padding:2px 7px;left:6px;bottom:6px}
+  .step-copy{margin-top:8px;gap:5px}
+  .step-lead{font-size:15px;line-height:1.55}
+  .step-detail{font-size:13px;line-height:1.65}
+  .step-note{padding:7px 9px;border-left-width:4px;border-radius:11px}
+  .note-head{font-size:10.5px;letter-spacing:.06em}
+  .step-note p{font-size:12.5px;line-height:1.6}
+  .mat-list{margin-top:8px;padding-top:6px;gap:5px}
+  .mat-chip{height:36px;padding:0 8px 0 4px;gap:5px;font-size:12px;border-radius:11px}
+  .chip-glyph{width:26px;height:26px;border-radius:8px}
+  .flow-arrow{display:none}
+  .locked-body{flex:none;min-height:0;margin-top:8px;padding:9px 10px;gap:6px;border-radius:13px;flex-direction:row;flex-wrap:wrap;justify-content:flex-start;text-align:left;align-items:center}
+  .locked-ic{width:28px;height:28px;border-radius:9px}
+  .locked-ic svg{width:48%;height:48%}
+  .locked-body p{font-size:12.5px;line-height:1.35}
+  .locked-body > span:last-child{font-size:11px;line-height:1.4}
+
+  /* ---------- 控制列（排在進行中卡片正下方） ---------- */
+  .dock{flex:none;display:flex;flex-direction:column;align-items:stretch;gap:8px;min-height:0;padding:10px;border-radius:16px}
+  .controls{flex-direction:column;align-items:stretch;gap:8px}
+  .progress-text{gap:2px}
+  .progress-main{font-size:15px;white-space:normal;line-height:1.35}
+  .progress-sub{font-size:11.5px;white-space:normal;line-height:1.5}
+  .control-btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%}
+  .btn{height:40px;padding:0 6px;font-size:12px;border-radius:12px;gap:4px;letter-spacing:.01em}
+  .btn svg{width:15px;height:15px}
+  .dock-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:4px;border-radius:13px;width:100%}
+  .side-tab{height:36px;padding:0 6px;font-size:12px;gap:5px;border-radius:10px}
+  .side-tab > svg{width:15px;height:15px}
+  .tab-inner{gap:5px}
+  .tab-inner > svg{width:15px;height:15px}
+
+  /* ---------- 材料追蹤／結果驗證：改為下方區塊，不覆蓋流程卡片 ---------- */
+  .side-panel{position:static;inset:auto;transform:none!important;visibility:visible;display:none;width:100%;height:auto;border-radius:18px;overflow:visible;box-shadow:0 8px 22px rgba(21,47,42,.12);flex:none}
+  .side-panel.is-open{display:flex}
+  .side-panel::before{display:none}
+  .side-head{padding:10px 12px;gap:8px}
+  .side-title{gap:8px}
+  .side-ic{width:34px;height:34px;border-radius:11px}
+  .side-kicker{font-size:10px}
+  .side-h{font-size:17px;white-space:normal;line-height:1.3}
+  .side-close{width:34px;height:34px}
+  .side-body{flex:none;overflow:visible;padding:0 12px 12px}
+  .trace-empty,.trace-card,.verify-wrap{min-height:0;gap:8px}
+  .trace-empty-icon{width:54px;height:54px;border-radius:17px}
+  .trace-empty h3{font-size:19px}
+  .trace-empty > p{font-size:13px;line-height:1.65}
+  .mini-def{padding:10px;border-radius:13px;gap:4px}
+  .mini-def-title{font-size:12px}
+  .mini-def p{font-size:12.5px;line-height:1.65}
+  .trace-head{gap:8px}
+  .trace-glyph{width:64px;height:64px;border-radius:16px}
+  .trace-title h3{font-size:21px}
+  .info-block{padding:8px 10px;border-radius:12px}
+  .info-label{font-size:10.5px;margin-bottom:4px}
+  .source-line{font-size:15px;line-height:1.5;gap:6px}
+  .role-text{font-size:15px;line-height:1.6}
+  .trace-note{padding:8px 10px;border-radius:0 11px 11px 0}
+  .trace-note p{font-size:13px;line-height:1.65}
+  .offspring-card{padding:8px 10px;gap:8px;border-radius:12px}
+  .offspring-badge{width:40px;height:40px;font-size:12px}
+  .offspring-text b{font-size:16px}
+  .offspring-text span{font-size:12px}
+  .verify-q{font-size:15px;line-height:1.55}
+  .verify-options{gap:6px}
+  .verify-opt{min-height:52px;padding:6px 8px;gap:7px;border-radius:12px}
+  .opt-mark{width:32px;height:32px;font-size:14px}
+  .opt-label{font-size:14.5px}
+  .opt-sub{font-size:11.5px;line-height:1.4}
+  .opt-check{width:22px;height:22px}
+  .feedback{padding:7px 9px;font-size:12.5px;line-height:1.6;border-radius:11px}
+  .verify-solved{padding:8px 10px;border-radius:12px;gap:6px}
+  .solved-title{font-size:13.5px}
+  .chain-node{padding:4px 3px;border-radius:8px}
+  .chain-node b{font-size:11px}
+  .chain-node span{font-size:9.5px}
+  .chain-arrow{width:11px}
+  .chain-arrow svg{width:11px;height:11px}
+  .conclusion{font-size:12.5px;line-height:1.65}
+  .verify-locked{min-height:0;padding:12px 6px;gap:8px}
+  .lock-badge{width:52px;height:52px;border-radius:16px}
+  .verify-locked h3{font-size:18px}
+  .verify-locked p{font-size:13px;line-height:1.65}
+  .verify-progress{font-size:12px;padding:5px 10px}
+
+  /* ---------- 並排對照：可水平滑動的表格，左側列標題固定 ---------- */
+  .view-compare{padding:10px 12px 0;overflow:visible}
+  .compare-layout{height:auto;gap:10px;width:100%}
+  .compare-head{flex-direction:column;align-items:flex-start;gap:6px;min-height:0}
+  .compare-title{flex-wrap:wrap;gap:6px}
+  .compare-title .kicker{font-size:10.5px;padding:3px 8px;letter-spacing:.06em}
+  .compare-title h2{font-size:16px;line-height:1.45}
+  .compare-hints{flex-wrap:wrap;gap:5px}
+  .compare-board{display:grid;grid-template-columns:88px repeat(4,172px);grid-template-rows:auto auto auto;gap:8px;overflow-x:auto;overflow-y:visible;padding:0 2px 8px;flex:none;align-items:stretch;-webkit-overflow-scrolling:touch}
+  .cmp-corner{min-height:42px;font-size:10.5px;padding:4px;border-radius:11px;gap:3px;flex-wrap:wrap;text-align:center;position:sticky;left:0;z-index:4;background:#FAF7F0}
+  .cmp-colhead{flex-wrap:wrap;padding:6px 4px;gap:2px 4px;border-radius:11px;white-space:normal;text-align:center;justify-content:center}
+  .cmp-colhead .ch-num{width:21px;height:21px;font-size:10.5px}
+  .cmp-colhead .ch-name{font-size:13px}
+  .cmp-colhead .ch-sub{font-size:9.5px;white-space:normal;overflow:visible;text-overflow:clip;line-height:1.3;flex-basis:100%}
+  .cmp-rowlabel{padding:9px 7px;border-radius:13px;gap:4px;position:sticky;left:0;z-index:3}
+  .cmp-rowlabel::before{height:5px}
+  .rl-kicker{font-size:9.5px;margin-top:1px;letter-spacing:.06em}
+  .cmp-rowlabel h3{font-size:15px}
+  .rl-ex{font-size:11px;line-height:1.45}
+  .rl-tags{gap:3px}
+  .rl-tags span{font-size:9.5px;white-space:normal;line-height:1.4;gap:4px}
+  .rl-tags .dot{width:7px;height:7px;margin-top:.25em}
+  .demo-tag{font-size:9px;padding:1px 5px}
+  .cmp-cell{padding:7px;border-radius:12px;min-height:238px;gap:4px}
+  .cmp-art{min-height:104px;border-radius:9px}
+  .cmp-art svg{padding:1% 2%}
+  .cmp-text{font-size:11.5px;line-height:1.5;min-height:3.9em}
+  .cmp-chips{gap:4px;padding-top:2px}
+  .chip-sm{height:28px!important;padding:0 5px!important;font-size:10px!important;gap:4px!important;border-radius:8px!important}
+  .chip-sm .dot{width:7px!important;height:7px!important}
+  .cmp-bar{flex-direction:column;align-items:flex-start;gap:6px;min-height:0;padding:9px 10px;border-radius:14px}
+  .bar-tag{height:26px;font-size:10.5px;padding:0 8px}
+  .bar-text{font-size:12.5px;line-height:1.65}
+  .bar-mat{font-size:12px;line-height:1.65;gap:2px 4px}
+  .bar-clear{height:30px;font-size:11px;padding:0 8px}
+
+  /* ---------- 應用與想一想 ---------- */
+  .view-extra{overflow:visible;padding:10px 12px 0}
+  .extra-wrap{height:auto;max-width:none;gap:10px}
+  .extra-title-row{flex-wrap:wrap;gap:6px}
+  .extra-title .kicker{font-size:10.5px;padding:3px 8px;letter-spacing:.06em}
+  .extra-title h2{font-size:21px;line-height:1.3}
+  .extra-title p{font-size:12.5px;line-height:1.65;margin-top:4px}
+  .extra-grid{grid-template-columns:1fr;gap:10px;flex:none}
+  .app-card{padding:14px 12px 12px;border-radius:18px;gap:10px;min-height:0}
+  .app-card::before{height:5px}
+  .app-card-head{gap:8px}
+  .app-card-icon{width:42px;height:42px;border-radius:12px}
+  .app-card h3{font-size:17px;line-height:1.3}
+  .app-items{gap:10px;justify-content:flex-start}
+  .app-item{flex-direction:column;gap:5px;align-items:flex-start}
+  .item-badge{min-width:0;height:26px;padding:0 8px;font-size:11px;border-radius:8px;margin-top:0}
+  .app-item h4{font-size:15px;line-height:1.4;margin-bottom:2px}
+  .app-item p{font-size:12.5px;line-height:1.7}
+  .think-card{padding:12px;border-radius:18px}
+  .think-head{flex-wrap:wrap;gap:6px;margin-bottom:8px;justify-content:flex-start}
+  .think-head h3{font-size:18px;gap:6px}
+  .open-pill{font-size:10.5px;padding:3px 8px;white-space:normal;line-height:1.4}
+  .questions{grid-template-columns:1fr;gap:8px}
+  .question{padding:9px 10px;gap:8px;border-radius:13px}
+  .q-num{width:26px;height:26px;font-size:12px;flex:0 0 26px}
+  .question p{font-size:12.5px;line-height:1.68}
+  .think-foot{font-size:11.5px;line-height:1.65;gap:6px;margin-top:10px}
+
+  .footer{height:auto;min-height:0;padding:12px 14px calc(14px + env(safe-area-inset-bottom,0px));font-size:11.5px;gap:6px;flex-wrap:wrap}
+  .footer-note{font-size:10.5px;white-space:normal}
+}
+
+</style>
+<style id="ycd-lesson-donate-style">
+/* 昱成自然｜教學 HTML 小額贊助圖示按鈕、是／否詢問與既定贊助彈窗
+   彈窗沿用 D:\DHS_workspace\shared\donate-button 的紙質配色、標題與五個綠界連結。 */
+.ycd-lesson-donate-dock {
+  position: fixed;
+  top: calc(64px + env(safe-area-inset-top));
+  right: calc(10px + env(safe-area-inset-right));
+  z-index: 2147483000;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  pointer-events: none;
+}
+.ycd-lesson-donate-dock > * { pointer-events: auto; }
+
+.ycd-donate-button.ycd-donate-icon {
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  border: 1.5px solid var(--line, #1d2832);
+  border-radius: 12px;
+  background: var(--paper, #fffaf0);
+  color: var(--ink, #19232d);
+  box-shadow: 3px 3px 0 var(--shadow, rgba(11, 22, 32, 0.18));
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+.ycd-donate-button.ycd-donate-icon:hover { background: var(--paper-2, #f4ead8); }
+.ycd-donate-button.ycd-donate-icon:active {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 var(--shadow, rgba(11, 22, 32, 0.18));
+}
+.ycd-donate-button.ycd-donate-icon svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ycd-donate-button.ycd-donate-icon:focus-visible,
+.ycd-donate-dialog button:focus-visible,
+.ycd-donate-dialog a:focus-visible,
+.ycd-donate-confirm button:focus-visible {
+  outline: 3px solid #1b7fd6;
+  outline-offset: 3px;
+}
+
+.ycd-donate-dialog,
+.ycd-donate-confirm {
+  box-sizing: border-box;
+  margin: auto;
+  border: 1.5px solid var(--line, #1d2832);
+  border-radius: 18px;
+  background: var(--paper, #fffaf0);
+  color: var(--ink, #19232d);
+  box-shadow: 8px 8px 0 rgba(11, 22, 32, 0.28);
+  overflow: auto;
+  font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", "Heiti TC", sans-serif;
+  color-scheme: light;
+}
+.ycd-donate-dialog *,
+.ycd-donate-confirm * { box-sizing: border-box; }
+.ycd-donate-dialog::backdrop,
+.ycd-donate-confirm::backdrop { background: rgba(7, 14, 22, 0.58); }
+
+.ycd-donate-dialog {
+  width: min(470px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 22px 24px 20px;
+}
+.ycd-donate-dialog-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+.ycd-donate-kicker {
+  margin: 0;
+  color: var(--ink-muted, #69737a);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+.ycd-donate-close {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1.5px solid var(--line, #1d2832);
+  border-radius: 10px;
+  background: var(--paper, #fffaf0);
+  color: var(--ink, #19232d);
+  box-shadow: 2px 2px 0 var(--shadow, rgba(11, 22, 32, 0.18));
+  cursor: pointer;
+}
+.ycd-donate-close:hover { background: var(--paper-2, #f4ead8); }
+.ycd-donate-close svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ycd-donate-dialog h2 {
+  margin: 0 0 14px;
+  padding: 0;
+  color: var(--ink, #19232d);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+}
+.ycd-donate-amounts {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin: 4px 0 14px;
+}
+.ycd-donate-amount {
+  min-height: 44px;
+  padding: 6px 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--line, #1d2832);
+  border-radius: 11px;
+  background: #fffdf8;
+  color: var(--ink, #19232d);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 var(--shadow, rgba(11, 22, 32, 0.18));
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+.ycd-donate-amount:hover { background: var(--paper-2, #f4ead8); }
+.ycd-donate-amount:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--shadow, rgba(11, 22, 32, 0.18));
+}
+
+.ycd-donate-confirm {
+  width: min(320px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 22px 24px 20px;
+  text-align: center;
+}
+.ycd-donate-confirm-title {
+  margin: 0 0 18px;
+  padding: 0;
+  color: var(--ink, #19232d);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+.ycd-donate-confirm-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.ycd-donate-confirm-actions button {
+  min-width: 92px;
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 1.5px solid var(--line, #1d2832);
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 2px 2px 0 var(--shadow, rgba(11, 22, 32, 0.18));
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+.ycd-donate-no {
+  background: #fffdf8;
+  color: var(--ink, #19232d);
+}
+.ycd-donate-no:hover { background: var(--paper-2, #f4ead8); }
+.ycd-donate-yes {
+  background: var(--ink, #19232d);
+  color: var(--paper, #fffaf0);
+}
+.ycd-donate-yes:hover { background: #2b3947; }
+.ycd-donate-confirm-actions button:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--shadow, rgba(11, 22, 32, 0.18));
+}
+
+@media (max-width: 520px) {
+  .ycd-donate-dialog {
+    width: min(470px, calc(100vw - 24px));
+    padding: 18px 18px 16px;
+  }
+  .ycd-donate-dialog h2 { font-size: 20px; }
+  .ycd-donate-amounts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ycd-donate-confirm {
+    width: min(300px, calc(100vw - 24px));
+    padding: 18px 18px 16px;
+  }
+  .ycd-donate-confirm-title { font-size: 18px; }
+}
+
+/* 元件固定使用 canonical 紙張色票，不受各頁 --ink / --paper 變數影響 */
+.ycd-lesson-donate-dock,.ycd-donate-dialog,.ycd-donate-confirm{--ink:#19232d;--paper:#fffaf0;--paper-2:#f4ead8;--line:#1d2832;--ink-muted:#69737a;--shadow:rgba(11,22,32,.18);}
+
+</style>
+</head>
+<body>
+<svg class="svg-defs" aria-hidden="true" focusable="false" width="0" height="0">
+  <defs>
+    <marker id="arw-ink" markerWidth="14" markerHeight="14" refX="10" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L14 7 L0 14 Z" fill="#16332D"/></marker>
+    <marker id="arw-teal" markerWidth="14" markerHeight="14" refX="10" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L14 7 L0 14 Z" fill="#0C8577"/></marker>
+    <marker id="arw-coral" markerWidth="14" markerHeight="14" refX="10" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L14 7 L0 14 Z" fill="#D8435F"/></marker>
+    <marker id="arw-blue" markerWidth="14" markerHeight="14" refX="10" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L14 7 L0 14 Z" fill="#2C6FD6"/></marker>
+    <marker id="arw-amber" markerWidth="14" markerHeight="14" refX="10" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L14 7 L0 14 Z" fill="#C9820F"/></marker>
+    <marker id="arw-purple" markerWidth="14" markerHeight="14" refX="10" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L14 7 L0 14 Z" fill="#5E45D8"/></marker>
+    <marker id="arw-green" markerWidth="14" markerHeight="14" refX="10" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L14 7 L0 14 Z" fill="#17805F"/></marker>
+  </defs>
+</svg>
+
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none">
+          <path d="M17 12 C 31 18, 17 30, 31 36" stroke="#fff" stroke-width="3.8" stroke-linecap="round"/>
+          <path d="M31 12 C 17 18, 31 30, 17 36" stroke="#fff" stroke-width="3.8" stroke-linecap="round" stroke-opacity=".62"/>
+          <path d="M20 17h8M19.5 24h9M20 31h8" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-opacity=".88"/>
+          <circle cx="35.5" cy="12.5" r="4.8" fill="#FFC857" stroke="#0B554B" stroke-width="2.2"/>
+        </svg>
+      </span>
+      <div class="brand-text">
+        <h1>基因轉殖與生物複製</h1>
+        <p>國中自然｜互動教學</p>
+      </div>
+    </div>
+
+    <nav class="mode-tabs" role="tablist" aria-label="選擇學習模式">
+      <button type="button" class="mode-tab is-active" id="tab-gene" role="tab" aria-selected="true" aria-controls="view-gene" data-mode="gene" tabindex="0">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3c0 6 10 6 10 12s-10 6-10 6"/><path d="M17 3c0 6-10 6-10 12s10 6 10 6"/><path d="M8.6 7.5h6.8M8.6 16.5h6.8M9.4 12h5.2"/></svg>
+        <span>基因轉殖</span>
+      </button>
+      <button type="button" class="mode-tab" id="tab-clone" role="tab" aria-selected="false" aria-controls="view-clone" data-mode="clone" tabindex="-1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><circle cx="12" cy="12" r="3.2"/><path d="M12 3.6v5.2M12 15.2v5.2"/></svg>
+        <span>生物複製</span>
+      </button>
+      <button type="button" class="mode-tab" id="tab-compare" role="tab" aria-selected="false" aria-controls="view-compare" data-mode="compare" tabindex="-1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.2" y="4.2" width="7.2" height="15.6" rx="2.2"/><rect x="13.6" y="4.2" width="7.2" height="15.6" rx="2.2"/><path d="M10.4 8.4h3.2M10.4 12h3.2M10.4 15.6h3.2"/></svg>
+        <span>並排對照</span>
+      </button>
+      <button type="button" class="mode-tab" id="tab-extra" role="tab" aria-selected="false" aria-controls="view-extra" data-mode="extra" tabindex="-1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18.5h6M10 21h4"/><path d="M8.2 14.6c-1.6-1.2-2.7-3-2.7-5.1a6.5 6.5 0 0 1 13 0c0 2.1-1.1 3.9-2.7 5.1-.7.5-1.1 1.1-1.1 1.9h-5.4c0-.8-.4-1.4-1.1-1.9z"/></svg>
+        <span>應用與想一想</span>
+      </button>
+    </nav>
+
+    <button type="button" class="fs-btn" id="fsBtn" aria-label="進入全螢幕" title="全螢幕">
+      <svg class="icon-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 9.5v-5h5M14.5 4.5h5v5M19.5 14.5v5h-5M9.5 19.5h-5v-5"/></svg>
+      <svg class="icon-compress" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 4.5v5h-5M19.5 9.5h-5v-5M14.5 19.5v-5h5M4.5 14.5h5v5"/></svg>
+    </button>
+  </header>
+
+  <main class="main" id="main">
+    <section class="view view-tech" id="view-gene" role="tabpanel" aria-labelledby="tab-gene"></section>
+    <section class="view view-tech" id="view-clone" role="tabpanel" aria-labelledby="tab-clone" hidden></section>
+    <section class="view view-compare" id="view-compare" role="tabpanel" aria-labelledby="tab-compare" hidden></section>
+
+    <section class="view view-extra" id="view-extra" role="tabpanel" aria-labelledby="tab-extra" hidden>
+      <div class="extra-wrap">
+        <div class="extra-head">
+          <div class="extra-title">
+            <div class="extra-title-row"><span class="kicker">延伸一頁</span><h2>應用與想一想</h2></div>
+            <p>先看看生活中的應用，再和小組討論下面的問題；沒有標準答案，重要的是說出你的理由。</p>
+          </div>
+        </div>
+
+        <div class="extra-grid">
+          <article class="app-card gene-card">
+            <div class="app-card-head">
+              <span class="app-card-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none"><rect x="6" y="14" width="36" height="20" rx="10" fill="#FCE1E6" stroke="#D8435F" stroke-width="3.2"/><path d="M15 19c4.5 3.2 4.5 7.6 0 11M33 19c-4.5 3.2-4.5 7.6 0 11M19 24h10" stroke="#9B213C" stroke-width="3.2" stroke-linecap="round"/></svg>
+              </span>
+              <h3>基因轉殖的應用</h3>
+            </div>
+            <div class="app-items">
+              <div class="app-item">
+                <span class="item-badge badge-med">醫療製藥</span>
+                <div class="app-item-text">
+                  <h4>大腸桿菌製造胰島素</h4>
+                  <p>把人的胰島素基因放進大腸桿菌，讓細菌大量製造胰島素，幫助糖尿病患者控制血糖；也能製造其他藥用蛋白質。</p>
+                </div>
+              </div>
+              <div class="app-item">
+                <span class="item-badge badge-agri">農業</span>
+                <div class="app-item-text">
+                  <h4>基改作物</h4>
+                  <p>把抗蟲、耐除草劑等基因轉入作物，例如基改玉米、黃豆。支持者認為能減少農藥、提高產量；也有人擔心生態影響、食品安全與標示。</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="app-card clone-card">
+            <div class="app-card-head">
+              <span class="app-card-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="17.5" fill="#DDEBFB" stroke="#2C6FD6" stroke-width="3.2"/><circle cx="24" cy="24" r="6" fill="#E2516E" stroke="#16332D" stroke-width="2.4"/><path d="M24 6.5v11M24 30.5v11" stroke="#2C6FD6" stroke-width="3.2" stroke-linecap="round"/></svg>
+              </span>
+              <h3>生物複製的應用與爭議</h3>
+            </div>
+            <div class="app-items">
+              <div class="app-item">
+                <span class="item-badge badge-use">應用</span>
+                <div class="app-item-text">
+                  <h4>保存與繁殖</h4>
+                  <p>複製優良品種的動物、保存瀕危動物的遺傳資源，或複製寵物。但成功率仍有限、成本也高，還無法取代自然的繁殖方式。</p>
+                </div>
+              </div>
+              <div class="app-item">
+                <span class="item-badge badge-issue">爭議</span>
+                <div class="app-item-text">
+                  <h4>健康、動物福利與倫理</h4>
+                  <p>複製動物可能出現流產、畸形或健康問題；代理孕母動物也要承受懷孕的風險。若用在人身上，還牽涉「複製人」的倫理與身分爭議。</p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <article class="think-card">
+          <div class="think-head">
+            <h3>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18.5h6M10 21h4"/><path d="M8.2 14.6c-1.6-1.2-2.7-3-2.7-5.1a6.5 6.5 0 0 1 13 0c0 2.1-1.1 3.9-2.7 5.1-.7.5-1.1 1.1-1.1 1.9h-5.4c0-.8-.4-1.4-1.1-1.9z"/></svg>
+              想一想
+            </h3>
+            <span class="open-pill">開放問題｜沒有標準答案</span>
+          </div>
+          <div class="questions">
+            <div class="question"><span class="q-num">1</span><p>基改作物可以減少農藥使用，但有些消費者會擔心。你認為基改食品應該強制標示嗎？為什麼？</p></div>
+            <div class="question"><span class="q-num">2</span><p>如果複製技術能讓生病而無法生育的寵物「再出現」，你支持嗎？需要先考慮哪些動物的福利？</p></div>
+            <div class="question"><span class="q-num">3</span><p>有人主張用生物複製技術「複製人」。你贊成嗎？請從健康風險、倫理與家庭關係提出看法。</p></div>
+            <div class="question"><span class="q-num">4</span><p>基因轉殖和生物複製，你認為哪一項對人類生活的影響比較大？請舉一個例子說明你的理由。</p></div>
+          </div>
+          <div class="think-foot">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.2"/></svg>
+            <span>討論小提醒：先自己想 1 分鐘 → 和同學分享 → 聽聽跟自己不同的看法。答案沒有對錯，重點是理由和證據。</span>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span class="author">作者：昱成自然</span>
+    <span class="footer-note">國中自然｜基因轉殖與生物複製</span>
+  </footer>
+</div>
+
+<script>
+/* =========================================================
+   圖示與 2D 示意插圖（全部內嵌，無外部資源）
+   主插圖 viewBox 360 × 280；對照迷你圖 viewBox 360 × 190
+   材料小圖示 viewBox 64 × 64
+   ========================================================= */
+const INK = '#16332D';
+const mqMobile = window.matchMedia('(max-width: 900px)');
+const C = {
+  human:'#D8435F', humanSoft:'#FCE1E6', humanDark:'#9B213C', humanWool:'#F2919F',
+  ecoli:'#0C8577', ecoliSoft:'#D6F0EB', ecoliDark:'#075A50', ecoliBody:'#D2F0EA',
+  a:'#D8435F', aSoft:'#FCE1E6', aDark:'#9B213C', aWool:'#F2919F',
+  b:'#2C6FD6', bSoft:'#DDEBFB', bDark:'#1A4FA6', bWool:'#8AB8F2', egg:'#D9EBFF',
+  c:'#C9820F', cSoft:'#FBEBCF', cDark:'#744400', cWool:'#F2B65C',
+  skin:'#F8E8DA',
+  insulin:'#5E45D8', insulinSoft:'#E7E1FD', insulinDot:'#B7A6FF', insulinDark:'#3F2CAD',
+  green:'#17805F', greenSoft:'#D8F2E6'
+};
+
+function rawIcon(inner, vb){
+  return '<svg viewBox="' + (vb || '0 0 24 24') + '" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + inner + '</svg>';
+}
+const ICON = {
+  check: rawIcon('<path d="M5 12.6l4.4 4.4L19 7.4"/>'),
+  lock: rawIcon('<rect x="5" y="10.5" width="14" height="10" rx="2.6"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>'),
+  arrowRight: rawIcon('<path d="M4 12h15M13 6l6 6-6 6"/>'),
+  next: rawIcon('<path d="M5 12h13M12.5 6l6 6-6 6"/>'),
+  play: rawIcon('<path d="M8 5.2v13.6L19 12z" fill="currentColor" stroke="none"/>'),
+  pause: rawIcon('<rect x="6.8" y="5.4" width="3.8" height="13.2" rx="1.3" fill="currentColor" stroke="none"/><rect x="13.4" y="5.4" width="3.8" height="13.2" rx="1.3" fill="currentColor" stroke="none"/>'),
+  replay: rawIcon('<path d="M4.6 12a7.4 7.4 0 1 0 2.3-5.4"/><path d="M4.6 5.4v4.3h4.3"/>'),
+  pointer: rawIcon('<path d="M9.2 11.2V5.6a1.7 1.7 0 0 1 3.4 0v4.6m0-1.5a1.6 1.6 0 0 1 3.2 0v1.2m0-1a1.6 1.6 0 0 1 3.2 0v4.2c0 3.7-2.3 6.2-6 6.2h-1.1c-2.2 0-3.6-.9-4.8-2.7l-2.7-4.1a1.6 1.6 0 0 1 2.6-1.9l1.9 2.2"/>'),
+  search: rawIcon('<circle cx="10.8" cy="10.8" r="6.4"/><path d="M15.6 15.6l4.8 4.8"/>'),
+  clipboard: rawIcon('<rect x="5" y="4.5" width="14" height="16" rx="2.6"/><path d="M9 4.5h6v3H9zM8.5 12h7M8.5 15.5h5"/>'),
+  pin: rawIcon('<path d="M12 21s6-5.2 6-10.5a6 6 0 1 0-12 0C6 15.8 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/>'),
+  tag: rawIcon('<path d="M4 12.2V5.4A1.4 1.4 0 0 1 5.4 4h6.8l7.8 7.8-8 8z"/><circle cx="8.4" cy="8.4" r="1.4" fill="currentColor" stroke="none"/>'),
+  close: rawIcon('<path d="M6 6l12 12M18 6L6 18"/>'),
+  info: rawIcon('<circle cx="12" cy="12" r="9"/><path d="M12 11v5.4M12 7.7v.2"/>'),
+  bulb: rawIcon('<path d="M9 18.5h6M10 21h4"/><path d="M8.2 14.6c-1.6-1.2-2.7-3-2.7-5.1a6.5 6.5 0 0 1 13 0c0 2.1-1.1 3.9-2.7 5.1-.7.5-1.1 1.1-1.1 1.9h-5.4c0-.8-.4-1.4-1.1-1.9z"/>'),
+  warn: rawIcon('<path d="M12 4.2l8.8 15.4H3.2z"/><path d="M12 9.6v4.6M12 17.1v.2"/>'),
+  steps: rawIcon('<path d="M4 17.5h4.5v-4H13v-4h4.5V5H20"/><path d="M4 20h16"/>')
+};
+
+/* ---------- SVG 小工具 ---------- */
+function svgBox(inner){
+  return '<svg viewBox="0 0 360 280" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">' + inner + '</svg>';
+}
+function miniBox(inner){
+  return '<svg viewBox="0 0 360 190" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">' + inner + '</svg>';
+}
+function polar(cx, cy, r, deg){
+  const a = deg * Math.PI / 180;
+  return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+}
+function arcPath(cx, cy, r, a0, a1){
+  const p0 = polar(cx, cy, r, a0);
+  const p1 = polar(cx, cy, r, a1);
+  const large = Math.abs(a1 - a0) > 180 ? 1 : 0;
+  const sweep = a1 > a0 ? 1 : 0;
+  return 'M ' + p0[0].toFixed(1) + ' ' + p0[1].toFixed(1) + ' A ' + r + ' ' + r + ' 0 ' + large + ' ' + sweep + ' ' + p1[0].toFixed(1) + ' ' + p1[1].toFixed(1);
+}
+const STROKE = {ink:INK, teal:C.ecoli, coral:C.a, blue:C.b, amber:C.c, purple:C.insulin, green:C.green};
+function arrowLine(x1, y1, x2, y2, color, dashed, sw){
+  color = color || 'ink'; sw = sw || 4.2;
+  return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + (STROKE[color] || color) + '" stroke-width="' + sw + '" stroke-linecap="round"' + (dashed ? ' stroke-dasharray="2 10"' : '') + ' marker-end="url(#arw-' + color + ')"/>';
+}
+function arrowPath(d, color, dashed, sw){
+  color = color || 'ink'; sw = sw || 4.2;
+  return '<path d="' + d + '" fill="none" stroke="' + (STROKE[color] || color) + '" stroke-width="' + sw + '" stroke-linecap="round"' + (dashed ? ' stroke-dasharray="2 10"' : '') + ' marker-end="url(#arw-' + color + ')"/>';
+}
+
+function helixPaths(color){
+  return '<g fill="none" stroke="' + color + '" stroke-width="3.1" stroke-linecap="round">' +
+    '<path d="M-17 -6 C -10 -13 -3 -13 4 -6 S 13 1 19 -6"/>' +
+    '<path d="M-17 6 C -10 -1 -3 -1 4 6 S 13 13 19 6"/>' +
+    '<g opacity=".5" stroke-width="2.3"><path d="M-11 -8V8M-4 -9V9M3 -8V8M10 -7V7"/></g>' +
+  '</g>';
+}
+function geneGlyph(cx, cy, s){
+  s = s || 1;
+  return '<g transform="translate(' + cx + ' ' + cy + ') scale(' + s + ')">' +
+    '<rect x="-33" y="-19" width="66" height="38" rx="19" fill="' + C.humanSoft + '" stroke="' + C.human + '" stroke-width="3"/>' +
+    '<g transform="scale(1.04)">' + helixPaths(C.humanDark) + '</g>' +
+  '</g>';
+}
+
+function ringSvg(cx, cy, r, opts){
+  opts = opts || {};
+  const sw = opts.strokeW || Math.max(6, r * 0.24);
+  let s = '';
+  const dashW = Math.max(1.8, sw * 0.2);
+  const dash = Math.max(2, r * 0.13).toFixed(1) + ' ' + Math.max(5, r * 0.3).toFixed(1);
+  if(opts.cut && !opts.gene){
+    s += '<path d="' + arcPath(cx, cy, r, 128, 412) + '" fill="none" stroke="' + C.ecoli + '" stroke-width="' + sw + '" stroke-linecap="round"/>';
+    s += '<path d="' + arcPath(cx, cy, r, 136, 404) + '" fill="none" stroke="#93DDD2" stroke-width="' + dashW + '" stroke-dasharray="' + dash + '" stroke-linecap="round"/>';
+    const p1 = polar(cx, cy, r, 128), p2 = polar(cx, cy, r, 52);
+    const t = Math.max(5, r * 0.16);
+    s += '<path d="M' + (p1[0] - t * 0.9).toFixed(1) + ' ' + (p1[1] + t * 0.1).toFixed(1) + 'l-' + (t * 0.3).toFixed(1) + ' ' + (t * 0.8).toFixed(1) +
+         'M' + (p2[0] + t * 0.9).toFixed(1) + ' ' + (p2[1] + t * 0.1).toFixed(1) + 'l' + (t * 0.3).toFixed(1) + ' ' + (t * 0.8).toFixed(1) +
+         '" stroke="' + C.ecoli + '" stroke-width="' + Math.max(2.8, r * 0.075).toFixed(1) + '" stroke-linecap="round" opacity=".85"/>';
+  } else if(opts.gene){
+    const g2 = Math.max(3, r * 0.07);
+    s += '<path d="' + arcPath(cx, cy, r, 42, 318) + '" fill="none" stroke="' + C.ecoli + '" stroke-width="' + sw + '" stroke-linecap="round"/>';
+    s += '<path d="' + arcPath(cx, cy, r, -40, 40) + '" fill="none" stroke="#fff" stroke-width="' + (sw + g2 * 2.4).toFixed(1) + '" stroke-linecap="butt"/>';
+    s += '<path d="' + arcPath(cx, cy, r, -36, 36) + '" fill="none" stroke="' + C.human + '" stroke-width="' + sw + '" stroke-linecap="butt"/>';
+    s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="#9BE3D7" stroke-width="' + dashW + '" stroke-dasharray="' + dash + '" stroke-linecap="round" opacity=".9"/>';
+  } else {
+    s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="' + C.ecoli + '" stroke-width="' + sw + '"/>';
+    s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="#9BE3D7" stroke-width="' + dashW + '" stroke-dasharray="' + dash + '" stroke-linecap="round" opacity=".9"/>';
+  }
+  return s;
+}
+
+function nucleusA(cx, cy, r, opts){
+  opts = opts || {};
+  let g = '';
+  if(opts.glow) g += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r + Math.max(8, r * 0.2)).toFixed(1) + '" fill="' + C.a + '" opacity=".14"/>';
+  g += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="#E2516E" stroke="' + INK + '" stroke-width="' + Math.max(3, Math.min(4.2, r * 0.14)).toFixed(1) + '"/>';
+  g += '<path d="M' + (cx - r * 0.46).toFixed(1) + ' ' + (cy - r * 0.3).toFixed(1) + ' q' + (r * 0.24).toFixed(1) + ' -' + (r * 0.34).toFixed(1) + ' ' + (r * 0.56).toFixed(1) + ' -' + (r * 0.18).toFixed(1) + '" fill="none" stroke="#fff" stroke-width="' + Math.max(2, r * 0.12).toFixed(1) + '" stroke-linecap="round" opacity=".45"/>';
+  if(opts.label !== false){
+    g += '<text x="' + cx + '" y="' + (cy + r * 0.37).toFixed(1) + '" text-anchor="middle" font-family="Georgia,\'Times New Roman\',serif" font-size="' + (r * 1.1).toFixed(1) + '" font-weight="700" fill="#fff">A</text>';
+  }
+  return g;
+}
+function nucleusB(cx, cy, r, opts){
+  opts = opts || {};
+  let g = '';
+  if(opts.glow) g += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r + Math.max(8, r * 0.2)).toFixed(1) + '" fill="' + C.b + '" opacity=".14"/>';
+  g += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="#3A78DC" stroke="' + INK + '" stroke-width="' + Math.max(3, Math.min(4.2, r * 0.14)).toFixed(1) + '"/>';
+  g += '<path d="M' + (cx - r * 0.46).toFixed(1) + ' ' + (cy - r * 0.3).toFixed(1) + ' q' + (r * 0.24).toFixed(1) + ' -' + (r * 0.34).toFixed(1) + ' ' + (r * 0.56).toFixed(1) + ' -' + (r * 0.18).toFixed(1) + '" fill="none" stroke="#fff" stroke-width="' + Math.max(2, r * 0.12).toFixed(1) + '" stroke-linecap="round" opacity=".45"/>';
+  if(opts.label !== false && r >= 13){
+    g += '<text x="' + cx + '" y="' + (cy + r * 0.37).toFixed(1) + '" text-anchor="middle" font-family="Georgia,\'Times New Roman\',serif" font-size="' + (r * 1.08).toFixed(1) + '" font-weight="700" fill="#fff">B</text>';
+  }
+  return g;
+}
+
+function humanFigure(x, y, s){
+  return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')">' +
+    '<path d="M-34 52 C -34 16 -24 0 -10 -9 L -10 -25 L 10 -25 L 10 -9 C 24 0 34 16 34 52 Z" fill="#F9D4DB" stroke="' + INK + '" stroke-width="3.6" stroke-linejoin="round"/>' +
+    '<path d="M-10 -9 C -4 -1 4 -1 10 -9" fill="none" stroke="' + INK + '" stroke-width="3" stroke-linecap="round"/>' +
+    '<g transform="translate(0 22) scale(.7)">' + helixPaths(C.aDark) + '</g>' +
+    '<circle cx="0" cy="-44" r="18" fill="#FBE4D8" stroke="' + INK + '" stroke-width="3.6"/>' +
+    '<path d="M-18.5 -45 C -20 -60 -8 -68 3 -67 C 14 -67 21 -58 18.5 -45 C 13 -53 5 -55 -1 -54 C -8 -53 -14 -50 -18.5 -45 Z" fill="' + INK + '" opacity=".86"/>' +
+    '<circle cx="-6.5" cy="-43" r="2.2" fill="' + INK + '"/><circle cx="6.5" cy="-43" r="2.2" fill="' + INK + '"/>' +
+    '<path d="M-5 -34.5 q5 4 10 0" fill="none" stroke="' + INK + '" stroke-width="2.6" stroke-linecap="round"/>' +
+  '</g>';
+}
+function humanCell(cx, cy, r){
+  const ns = (r * 0.42) / 26;
+  return '<g>' +
+    '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="#FFEBEF" stroke="' + INK + '" stroke-width="' + Math.max(3.2, r * 0.06).toFixed(1) + '"/>' +
+    '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r - r * 0.13).toFixed(1) + '" fill="none" stroke="' + C.human + '" stroke-width="' + Math.max(1.8, r * 0.035).toFixed(1) + '" opacity=".4" stroke-dasharray="3 8"/>' +
+    '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r * 0.42).toFixed(1) + '" fill="#F6A9BC" stroke="' + INK + '" stroke-width="' + Math.max(2.6, r * 0.05).toFixed(1) + '"/>' +
+    '<g transform="translate(' + cx + ' ' + cy + ') scale(' + ns.toFixed(2) + ')">' + helixPaths(C.humanDark) + '</g>' +
+  '</g>';
+}
+
+function sheepSvg(ox, oy, s, wool, letter, badgeColor, opts){
+  opts = opts || {};
+  let g = '';
+  g += '<ellipse cx="72" cy="108" rx="55" ry="7.5" fill="' + INK + '" opacity=".10"/>';
+  g += '<g stroke="' + INK + '" stroke-width="8.5" stroke-linecap="round"><path d="M40 82 L38 102"/><path d="M60 86 L58 104"/><path d="M92 86 L94 104"/><path d="M112 82 L116 100"/></g>';
+  g += '<path d="M30 74 C 16 72 10 58 20 48 C 12 36 24 22 38 24 C 42 10 62 6 72 16 C 80 4 102 6 106 20 C 122 16 136 28 130 44 C 144 50 144 68 130 74 C 128 88 110 94 98 86 C 90 98 68 98 58 88 C 46 98 30 90 30 74 Z" fill="' + wool + '" stroke="' + INK + '" stroke-width="3.8" stroke-linejoin="round"/>';
+  g += '<path d="M54 32 q7 -7 14 -1 q7 -6 14 1 M46 52 q6 -6 13 -1 M100 50 q6 -5 12 0 M78 72 q6 -5 12 0" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" opacity=".55"/>';
+  g += '<ellipse cx="-2" cy="50" rx="10" ry="6" transform="rotate(-24 -2 50)" fill="' + C.skin + '" stroke="' + INK + '" stroke-width="3.4"/>';
+  g += '<ellipse cx="44" cy="40" rx="10" ry="6" transform="rotate(34 44 40)" fill="' + C.skin + '" stroke="' + INK + '" stroke-width="3.4"/>';
+  g += '<ellipse cx="22" cy="54" rx="19" ry="21" fill="' + C.skin + '" stroke="' + INK + '" stroke-width="3.8"/>';
+  g += '<path d="M7 41 C 9 28 22 23 30 28 C 37 23 45 30 43 41 C 37 36 30 38 26 36 C 20 39 13 38 7 41 Z" fill="' + wool + '" stroke="' + INK + '" stroke-width="3.4" stroke-linejoin="round"/>';
+  g += '<circle cx="15" cy="54" r="3.2" fill="' + INK + '"/><circle cx="14" cy="53" r="1" fill="#fff"/>';
+  g += '<ellipse cx="6.5" cy="63" rx="3.6" ry="2.7" fill="' + INK + '"/>';
+  g += '<path d="M10 67 q5 4.5 10 1.5" fill="none" stroke="' + INK + '" stroke-width="2.6" stroke-linecap="round"/>';
+  g += '<circle cx="26" cy="63" r="4.6" fill="#F4A0A8" opacity=".6"/>';
+  if(letter){
+    g += '<circle cx="124" cy="18" r="18" fill="#fff" stroke="' + badgeColor + '" stroke-width="4"/>';
+    g += '<text x="124" y="26" text-anchor="middle" font-family="Georgia,\'Times New Roman\',serif" font-size="24" font-weight="700" fill="' + badgeColor + '">' + letter + '</text>';
+  } else if(opts.check){
+    g += '<circle cx="124" cy="18" r="18" fill="#fff" stroke="' + C.green + '" stroke-width="4"/>';
+    g += '<path d="M115 18.5 l6.5 6.5 l12 -13" fill="none" stroke="' + C.green + '" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>';
+  }
+  return '<g transform="translate(' + ox + ' ' + oy + ') scale(' + s + ')">' + g + '</g>';
+}
+
+function ecoliSvg(x, y, s, rot, opts){
+  opts = opts || {};
+  const plasmid = opts.plasmid !== false;
+  let g = '';
+  g += '<path d="M46 1 C 52 -9 58 8 68 0 C 71 -2 73 -2 75 -4" fill="none" stroke="' + INK + '" stroke-width="2.8" stroke-linecap="round" opacity=".75"/>';
+  g += '<path d="M44 11 C 50 20 56 5 66 12 C 70 15 72 14 75 16" fill="none" stroke="' + INK + '" stroke-width="2.6" stroke-linecap="round" opacity=".5"/>';
+  g += '<rect x="-50" y="-25" width="100" height="50" rx="25" fill="' + C.ecoliBody + '" stroke="' + INK + '" stroke-width="3.8"/>';
+  g += '<path d="M-36 -12 C -24 -19 -12 -8 2 -12 S 24 -17 36 -8" fill="none" stroke="#8FD9CD" stroke-width="4.2" stroke-linecap="round" opacity=".85"/>';
+  g += '<circle cx="-32" cy="9" r="2.6" fill="#8FD9CD"/><circle cx="-19" cy="14" r="2.1" fill="#8FD9CD"/><circle cx="33" cy="12" r="2.4" fill="#8FD9CD"/><circle cx="18" cy="15" r="1.9" fill="#8FD9CD"/>';
+  if(plasmid){
+    g += ringSvg(0, 0, 13.5, {gene:true, strokeW:5});
+  }
+  return '<g transform="translate(' + x + ' ' + y + ') rotate(' + rot + ') scale(' + s + ')">' + g + '</g>';
+}
+
+function insulinDot(x, y, r, cls){
+  return '<g' + (cls ? ' class="' + cls + '"' : '') + '><circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + C.insulinDot + '" stroke="' + C.insulin + '" stroke-width="' + Math.max(2.4, r * 0.4).toFixed(1) + '"/><circle cx="' + (x - r * 0.3).toFixed(1) + '" cy="' + (y - r * 0.3).toFixed(1) + '" r="' + (r * 0.26).toFixed(1) + '" fill="#fff" opacity=".9"/></g>';
+}
+
+function vialSvg(cx, cy, s){
+  return '<g transform="translate(' + cx + ' ' + cy + ') scale(' + s + ')">' +
+    '<rect x="-27" y="-34" width="54" height="74" rx="13" fill="#F5F1FF" stroke="' + INK + '" stroke-width="3.8"/>' +
+    '<path d="M-21 12 C -21 6 -10 4 0 4 C 10 4 21 6 21 12 L 21 27 C 21 33 17 35 12 35 L -12 35 C -17 35 -21 33 -21 27 Z" fill="#C6B5FF"/>' +
+    '<rect x="-15" y="-50" width="30" height="16" rx="6" fill="#D8D0FF" stroke="' + INK + '" stroke-width="3.8"/>' +
+    '<rect x="-17" y="-16" width="34" height="26" rx="6" fill="#fff" stroke="' + INK + '" stroke-width="2.8"/>' +
+    '<path d="M-9 -6 h18 M-9 0 h12" stroke="' + C.insulin + '" stroke-width="3.4" stroke-linecap="round"/>' +
+    '<circle cx="0" cy="24" r="4.6" fill="' + C.insulin + '"/>' +
+    '<circle cx="8" cy="16" r="2.4" fill="#fff" opacity=".8"/>' +
+  '</g>';
+}
+
+function eggSvg(cx, cy, r, opts){
+  opts = opts || {};
+  const nucleus = opts.nucleus || 'none';
+  let inner = '';
+  if(nucleus === 'a'){
+    inner = nucleusA(cx, cy, r * 0.38, {label:true});
+  } else if(nucleus === 'b'){
+    inner = nucleusB(cx, cy, r * 0.36, {label:true});
+  } else {
+    const nr = r * 0.34;
+    inner = '<circle cx="' + cx + '" cy="' + cy + '" r="' + nr.toFixed(1) + '" fill="#F7FBFF" stroke="' + C.b + '" stroke-width="' + Math.max(3, r * 0.065).toFixed(1) + '" stroke-dasharray="' + Math.max(4, r * 0.11).toFixed(1) + ' ' + Math.max(4, r * 0.1).toFixed(1) + '"/>';
+    inner += '<path d="M' + (cx - nr * 0.42).toFixed(1) + ' ' + cy + ' H' + (cx + nr * 0.42).toFixed(1) + '" stroke="' + C.b + '" stroke-width="' + Math.max(2.8, r * 0.06).toFixed(1) + '" stroke-linecap="round" opacity=".8"/>';
+  }
+  return '<g>' +
+    '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + C.egg + '" stroke="' + INK + '" stroke-width="' + Math.max(3.4, r * 0.055).toFixed(1) + '"/>' +
+    '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r - 6).toFixed(1) + '" fill="none" stroke="' + C.b + '" stroke-width="' + Math.max(1.8, r * 0.03).toFixed(1) + '" stroke-dasharray="3 8" opacity=".42"/>' +
+    inner +
+  '</g>';
+}
+
+function twoCell(cx, cy, r){
+  let g = '';
+  [[-r * 0.62, 0], [r * 0.62, 0]].forEach(function(p){
+    const x = cx + p[0], y = cy + p[1];
+    g += '<circle cx="' + x.toFixed(1) + '" cy="' + y + '" r="' + r + '" fill="' + C.egg + '" stroke="' + INK + '" stroke-width="' + Math.max(3.2, r * 0.14).toFixed(1) + '"/>';
+    g += '<circle cx="' + x.toFixed(1) + '" cy="' + y + '" r="' + (r * 0.44).toFixed(1) + '" fill="#E2516E" stroke="' + INK + '" stroke-width="' + Math.max(2.2, r * 0.09).toFixed(1) + '"/>';
+    g += '<circle cx="' + (x - r * 0.14).toFixed(1) + '" cy="' + (y - r * 0.16).toFixed(1) + '" r="' + (r * 0.11).toFixed(1) + '" fill="#fff" opacity=".6"/>';
+  });
+  return g;
+}
+
+function embryoBall(cx, cy, r){
+  const cells = [[-0.38, -0.32], [0.24, -0.4], [0.02, 0.02], [-0.34, 0.3], [0.34, 0.28], [0.07, 0.38]];
+  let g = '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + C.egg + '" stroke="' + INK + '" stroke-width="' + Math.max(3.4, r * 0.075).toFixed(1) + '"/>';
+  cells.forEach(function(p, i){
+    const x = cx + p[0] * r * 1.25, y = cy + p[1] * r * 1.25;
+    const rr = r * (i === 2 ? 0.31 : 0.28);
+    g += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + rr.toFixed(1) + '" fill="#F8FCFF" stroke="' + C.b + '" stroke-width="' + Math.max(2.2, r * 0.05).toFixed(1) + '"/>';
+    g += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (rr * 0.44).toFixed(1) + '" fill="#E2516E"/>';
+  });
+  return g;
+}
+
+function uterusBubble(cx, cy, r){
+  const s = r / 32;
+  const inner = '<path d="M-17 -6 C -17 -19 -2 -16 0 -3 C 2 -16 17 -19 17 -6 C 17 4 7 6 3 16 L -3 16 C -7 6 -17 4 -17 -6 Z" fill="#F9C3D2" stroke="' + INK + '" stroke-width="2.8" stroke-linejoin="round"/>' +
+    '<circle cx="0" cy="-1" r="9" fill="#fff" stroke="' + C.c + '" stroke-width="2.6"/>' +
+    '<circle cx="-3" cy="-2" r="2.7" fill="#E2516E"/><circle cx="3" cy="-2" r="2.7" fill="#E2516E"/><circle cx="0" cy="2.8" r="2.7" fill="#E2516E"/>';
+  return '<g transform="translate(' + cx + ' ' + cy + ')">' +
+    '<circle r="' + r + '" fill="#FFF8EC" stroke="' + C.c + '" stroke-width="' + Math.max(3.6, r * 0.085).toFixed(1) + '"/>' +
+    '<g transform="scale(' + s.toFixed(3) + ')">' + inner + '</g>' +
+  '</g>';
+}
+
+/* =========================================================
+   主插圖：基因轉殖（360 × 280）
+   ========================================================= */
+function artG1(){
+  return svgBox(
+    '<g data-material="g-human-cell" class="svg-hit">' +
+      humanFigure(74, 160, 1.36) +
+      humanCell(252, 104, 64) +
+      '<path d="M124 132 C 146 110 162 100 184 100" fill="none" stroke="' + C.human + '" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="2 10" marker-end="url(#arw-coral)"/>' +
+    '</g>' +
+    arrowPath('M250 172 C 252 180 250 186 248 192', 'coral', false, 4) +
+    '<g data-material="g-gene" class="svg-hit">' +
+      '<circle cx="250" cy="230" r="48" fill="' + C.human + '" opacity=".10"/>' +
+      geneGlyph(250, 230, 1.62) +
+      '<path d="M296 190 l4 -10 l4 10 M310 206 l3 -8 l3 8" fill="none" stroke="' + C.human + '" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '</g>'
+  );
+}
+
+function artG2(){
+  return svgBox(
+    '<g data-material="g-plasmid" class="svg-hit">' + ringSvg(86, 80, 52, {cut:true, strokeW:13}) + '</g>' +
+    arrowLine(86, 144, 86, 162, 'coral', true, 3.6) +
+    '<g data-material="g-gene" class="svg-hit">' + geneGlyph(86, 196, 1.3) + '</g>' +
+    arrowPath('M150 118 C 172 104 180 100 190 100', 'ink', false, 4.2) +
+    '<g data-material="g-recombinant" class="svg-hit">' +
+      '<circle cx="254" cy="96" r="70" fill="' + C.ecoli + '" opacity=".09"/>' +
+      ringSvg(254, 96, 56, {gene:true, strokeW:13.5}) +
+    '</g>' +
+    arrowPath('M252 166 C 252 174 248 180 244 188', 'ink', false, 4.2) +
+    '<g data-material="g-ecoli" class="svg-hit">' + ecoliSvg(234, 226, 1.42, -5, {plasmid:true}) + '</g>' +
+    '<path d="M30 42l-6-10M20 54l-10-4M136 30l3-9l4 8" fill="none" stroke="' + C.ecoli + '" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/>'
+  );
+}
+
+function artG3(){
+  const dots = [[318,58,6],[338,82,5],[302,106,5.5],[330,122,6],[308,142,5],[286,166,5],[220,128,4.5],[204,162,4.5],[186,228,5],[152,224,4.5]];
+  let ds = '';
+  dots.forEach(function(d, i){ ds += insulinDot(d[0], d[1], d[2], 'drift-' + (i % 3)); });
+  return svgBox(
+    '<g data-material="g-ecoli-tr" class="svg-hit">' + ecoliSvg(92, 140, 1.5, -5, {plasmid:true}) + '</g>' +
+    arrowPath('M178 108 C 194 94 198 86 210 80', 'ink', true, 4) +
+    arrowPath('M178 172 C 194 186 198 194 206 202', 'ink', true, 4) +
+    '<g data-material="g-ecoli-tr" class="svg-hit">' +
+      ecoliSvg(272, 72, 1.12, 5, {plasmid:true}) +
+      ecoliSvg(264, 214, 1.12, -5, {plasmid:true}) +
+    '</g>' +
+    '<g data-material="g-insulin" class="svg-hit">' + ds + '</g>'
+  );
+}
+
+function artG4(){
+  const dots = [[172,112,5.5],[190,92,5],[204,126,6],[186,148,4.5],[220,72,5]];
+  let ds = '';
+  dots.forEach(function(d, i){ ds += insulinDot(d[0], d[1], d[2], 'drift-' + (i % 3)); });
+  return svgBox(
+    '<g data-material="g-ecoli-tr" class="svg-hit">' + ecoliSvg(82, 100, 1.42, -5, {plasmid:true}) + '</g>' +
+    arrowPath('M142 138 C 164 152 178 152 198 142', 'ink', true, 4) +
+    '<g data-material="g-insulin" class="svg-hit">' +
+      ds +
+      '<circle cx="264" cy="176" r="86" fill="' + C.insulin + '" opacity=".09"/>' +
+      vialSvg(264, 176, 2.1) +
+      '<path d="M316 96 l5 -12 l5 12 M334 122 l3.5 -9 l3.5 9" fill="none" stroke="' + C.insulin + '" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '</g>'
+  );
+}
+
+/* =========================================================
+   主插圖：生物複製（360 × 280）
+   ========================================================= */
+function artC1(){
+  return svgBox(
+    '<g data-material="c-sheep-a" class="svg-hit">' + sheepSvg(10, 16, 0.82, C.aWool, 'A', C.a) + '</g>' +
+    arrowLine(132, 66, 146, 66, 'coral', false, 4) +
+    '<g data-material="c-mammary-cell" class="svg-hit">' +
+      '<circle cx="192" cy="68" r="40" fill="#FFF5F6" stroke="' + C.a + '" stroke-width="3.6"/>' +
+      '<circle cx="192" cy="68" r="29" fill="#FFE3E9" stroke="' + INK + '" stroke-width="3.6"/>' +
+      nucleusA(193, 68, 12.5, {label:false}) +
+    '</g>' +
+    arrowLine(236, 68, 250, 68, 'coral', false, 4) +
+    '<g data-material="c-nucleus-a" class="svg-hit">' + nucleusA(298, 68, 30, {glow:true}) + '</g>' +
+    '<line x1="14" y1="142" x2="346" y2="142" stroke="#D5CBB6" stroke-width="2.4" stroke-dasharray="6 8"/>' +
+    '<g data-material="c-sheep-b" class="svg-hit">' + sheepSvg(10, 160, 0.82, C.bWool, 'B', C.b) + '</g>' +
+    arrowLine(132, 210, 146, 210, 'blue', false, 4) +
+    '<g data-material="c-egg-enuc" class="svg-hit">' +
+      eggSvg(192, 210, 40, {nucleus:'b'}) +
+      arrowLine(236, 210, 250, 210, 'blue', false, 4) +
+      eggSvg(298, 210, 40, {nucleus:'none'}) +
+    '</g>'
+  );
+}
+
+function artC2(){
+  return svgBox(
+    '<g data-material="c-nucleus-a" class="svg-hit">' + nucleusA(44, 146, 35, {glow:true}) + '</g>' +
+    arrowLine(86, 146, 100, 146, 'coral', false, 4) +
+    '<g data-material="c-egg-enuc" class="svg-hit">' + eggSvg(160, 146, 56, {nucleus:'none'}) + '</g>' +
+    arrowLine(222, 146, 236, 146, 'ink', false, 4.2) +
+    '<g data-material="c-recon-cell" class="svg-hit">' +
+      '<circle cx="298" cy="146" r="60" fill="' + C.b + '" opacity=".10"/>' +
+      eggSvg(298, 146, 56, {nucleus:'a'}) +
+      '<path d="M318 58 l4 -11 l4 11 M332 84 l3 -9 l3 9" fill="none" stroke="' + C.a + '" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '</g>'
+  );
+}
+
+function artC3(){
+  return svgBox(
+    '<g data-material="c-recon-cell" class="svg-hit">' + eggSvg(44, 68, 36, {nucleus:'a'}) + '</g>' +
+    arrowLine(84, 68, 98, 68, 'ink', false, 4) +
+    '<g data-material="c-embryo" class="svg-hit">' + twoCell(140, 68, 23) + '</g>' +
+    arrowLine(180, 68, 196, 68, 'ink', false, 4) +
+    '<g data-material="c-embryo" class="svg-hit">' + embryoBall(244, 68, 46) + '</g>' +
+    '<g data-material="c-sheep-c" class="svg-hit">' + sheepSvg(18, 142, 0.86, C.cWool, 'C', C.c) + '</g>' +
+    arrowPath('M252 122 C 254 136 260 146 264 156', 'ink', true, 4) +
+    '<g data-material="c-embryo" class="svg-hit">' + uterusBubble(268, 212, 50) + '</g>'
+  );
+}
+
+function artC4(){
+  return svgBox(
+    '<g data-material="c-sheep-a" class="svg-hit">' + sheepSvg(12, 46, 0.92, C.aWool, 'A', C.a) + '</g>' +
+    '<path d="M300 148 C 306 162 308 176 314 196" fill="none" stroke="' + C.c + '" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 10" opacity=".6"/>' +
+    '<g data-material="c-sheep-c" class="svg-hit">' + sheepSvg(238, 200, 0.62, C.cWool, 'C', C.c) + '</g>' +
+    arrowLine(146, 96, 200, 96, 'ink', true, 3.6) +
+    '<g transform="translate(172 96)"><circle r="20" fill="' + C.greenSoft + '" stroke="' + C.green + '" stroke-width="3.6"/><path d="M-8 0.5 l5.6 5.6 l10 -11" fill="none" stroke="' + C.green + '" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></g>' +
+    '<g data-material="c-lamb" class="svg-hit">' + sheepSvg(208, 42, 0.92, C.aWool, null, C.green, {check:true}) + '</g>'
+  );
+}
+
+/* =========================================================
+   並排對照：迷你插圖（360 × 190）
+   ========================================================= */
+function miniGene1(){
+  return miniBox(
+    '<g data-material="g-human-cell" class="svg-hit">' + humanCell(92, 96, 60) + '</g>' +
+    arrowLine(160, 96, 184, 96, 'coral', false, 4.2) +
+    '<g data-material="g-gene" class="svg-hit"><circle cx="264" cy="96" r="48" fill="' + C.human + '" opacity=".10"/>' + geneGlyph(264, 96, 1.5) + '</g>'
+  );
+}
+function miniGene2(){
+  return miniBox(
+    '<g data-material="g-plasmid" class="svg-hit">' + ringSvg(60, 72, 38, {cut:true, strokeW:10.5}) + '</g>' +
+    arrowLine(60, 118, 60, 132, 'coral', true, 3.2) +
+    '<g data-material="g-gene" class="svg-hit">' + geneGlyph(60, 156, 0.88) + '</g>' +
+    arrowPath('M112 98 C 124 90 132 88 144 88', 'ink', false, 4) +
+    '<g data-material="g-recombinant" class="svg-hit">' + ringSvg(190, 90, 40, {gene:true, strokeW:11}) + '</g>' +
+    arrowLine(238, 96, 252, 100, 'ink', false, 4) +
+    '<g data-material="g-ecoli-tr" class="svg-hit">' + ecoliSvg(298, 104, 0.84, -6, {plasmid:true}) + '</g>'
+  );
+}
+function miniGene3(){
+  const dots = [[322,60,5.5],[338,86,4.5],[308,104,5.5],[332,128,5],[312,150,4.5],[212,98,4],[226,30,4.5]];
+  let ds = '';
+  dots.forEach(function(d, i){ ds += insulinDot(d[0], d[1], d[2], 'drift-' + (i % 3)); });
+  return miniBox(
+    '<g data-material="g-ecoli-tr" class="svg-hit">' + ecoliSvg(84, 94, 1.2, -5, {plasmid:true}) + '</g>' +
+    arrowPath('M166 74 C 180 64 186 62 196 60', 'ink', true, 3.6) +
+    arrowPath('M162 116 C 176 126 180 130 190 134', 'ink', true, 3.6) +
+    '<g data-material="g-ecoli-tr" class="svg-hit">' +
+      ecoliSvg(262, 56, 1.0, 5, {plasmid:true}) +
+      ecoliSvg(256, 140, 1.0, -5, {plasmid:true}) +
+    '</g>' +
+    '<g data-material="g-insulin" class="svg-hit">' + ds + '</g>'
+  );
+}
+function miniGene4(){
+  const dots = [[204,104,5],[214,122,4.5],[198,84,4.5],[184,134,4]];
+  let ds = '';
+  dots.forEach(function(d, i){ ds += insulinDot(d[0], d[1], d[2], 'drift-' + (i % 3)); });
+  return miniBox(
+    '<g data-material="g-ecoli-tr" class="svg-hit">' + ecoliSvg(80, 96, 1.18, -5, {plasmid:true}) + '</g>' +
+    arrowPath('M158 124 C 172 122 186 112 200 108', 'ink', true, 3.6) +
+    '<g data-material="g-insulin" class="svg-hit">' +
+      ds +
+      '<circle cx="262" cy="96" r="52" fill="' + C.insulin + '" opacity=".08"/>' +
+      vialSvg(262, 96, 1.3) +
+    '</g>'
+  );
+}
+function miniClone1(){
+  return miniBox(
+    '<g data-material="c-sheep-a" class="svg-hit">' + sheepSvg(14, 8, 0.68, C.aWool, 'A', C.a) + '</g>' +
+    arrowLine(118, 46, 138, 46, 'coral', false, 3.8) +
+    '<g data-material="c-mammary-cell" class="svg-hit">' +
+      '<circle cx="180" cy="48" r="33" fill="#FFF5F6" stroke="' + C.a + '" stroke-width="3.4"/>' +
+      '<circle cx="180" cy="48" r="24" fill="#FFE3E9" stroke="' + INK + '" stroke-width="3.4"/>' +
+      nucleusA(181, 48, 10.5, {label:false}) +
+    '</g>' +
+    arrowLine(218, 48, 238, 48, 'coral', false, 3.8) +
+    '<g data-material="c-nucleus-a" class="svg-hit">' + nucleusA(282, 48, 27, {glow:true}) + '</g>' +
+    '<g data-material="c-sheep-b" class="svg-hit">' + sheepSvg(14, 106, 0.68, C.bWool, 'B', C.b) + '</g>' +
+    arrowLine(118, 146, 138, 146, 'blue', false, 3.8) +
+    '<g data-material="c-egg-enuc" class="svg-hit">' + eggSvg(184, 148, 32, {nucleus:'none'}) + '</g>'
+  );
+}
+function miniClone2(){
+  return miniBox(
+    '<g data-material="c-nucleus-a" class="svg-hit">' + nucleusA(46, 96, 32, {glow:true}) + '</g>' +
+    arrowLine(86, 96, 100, 96, 'coral', false, 4) +
+    '<g data-material="c-egg-enuc" class="svg-hit">' + eggSvg(164, 96, 56, {nucleus:'none'}) + '</g>' +
+    arrowLine(226, 96, 240, 96, 'ink', false, 4) +
+    '<g data-material="c-recon-cell" class="svg-hit">' +
+      '<circle cx="298" cy="96" r="58" fill="' + C.b + '" opacity=".10"/>' +
+      eggSvg(298, 96, 54, {nucleus:'a'}) +
+      '<path d="M328 32 l4 -10 l4 10 M340 56 l3 -8 l3 8" fill="none" stroke="' + C.a + '" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '</g>'
+  );
+}
+function miniClone3(){
+  return miniBox(
+    '<g data-material="c-recon-cell" class="svg-hit">' + eggSvg(42, 96, 28, {nucleus:'a'}) + '</g>' +
+    arrowLine(76, 96, 90, 96, 'ink', false, 3.6) +
+    '<g data-material="c-embryo" class="svg-hit">' + embryoBall(138, 96, 40) + '</g>' +
+    arrowPath('M176 110 C 206 128 234 134 266 134', 'ink', true, 3.8) +
+    '<g data-material="c-sheep-c" class="svg-hit">' + sheepSvg(212, 24, 0.64, C.cWool, 'C', C.c) + '</g>' +
+    '<g data-material="c-embryo" class="svg-hit">' + uterusBubble(314, 140, 38) + '</g>'
+  );
+}
+function miniClone4(){
+  return miniBox(
+    '<g data-material="c-sheep-a" class="svg-hit">' + sheepSvg(16, 30, 0.78, C.aWool, 'A', C.a) + '</g>' +
+    arrowLine(134, 76, 200, 76, 'ink', true, 3.8) +
+    '<g transform="translate(165 76)"><circle r="19" fill="' + C.greenSoft + '" stroke="' + C.green + '" stroke-width="3.4"/><path d="M-7.5 0.5 l5.2 5.2 l9.4 -10.4" fill="none" stroke="' + C.green + '" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></g>' +
+    '<g data-material="c-lamb" class="svg-hit">' + sheepSvg(214, 24, 0.78, C.aWool, null, C.green, {check:true}) + '</g>'
+  );
+}
+
+
+/* =========================================================
+   材料資料：點擊材料時顯示的來源、角色與說明
+   ========================================================= */
+const MATERIALS = {
+  'g-human-cell': {name:'人類細胞', icon:'cell', color:'human', source:'人類', role:'提供胰島素基因的細胞', note:'人類細胞的細胞核裡有遺傳物質，其中一段就是能指導製造胰島素的「胰島素基因」。'},
+  'g-gene': {name:'胰島素基因', icon:'dna', color:'human', source:'人類', role:'被取出的目標基因，像一張製造胰島素的指令', note:'基因是一段 DNA，帶著製造某種蛋白質的指令。基因轉殖要送進細菌的，就是這一段基因。'},
+  'g-plasmid': {name:'質體', icon:'ring', color:'ecoli', source:'大腸桿菌（細菌）', role:'把基因帶進細胞的載體', note:'質體是細菌體內小型、環狀的 DNA。先把質體切開，接上胰島素基因，它就變成能把基因送進細菌的載體。'},
+  'g-recombinant': {name:'重組質體', icon:'ring-gene', color:'combo-ge', source:'人類基因 ＋ 大腸桿菌質體', role:'已接上胰島素基因的質體，負責把基因帶進大腸桿菌', note:'用「切開再接上」的方式，把胰島素基因接進質體，就完成重組質體。'},
+  'g-ecoli': {name:'大腸桿菌', icon:'bacteria', color:'ecoli', source:'大腸桿菌', role:'接受質體的工作細胞，負責繁殖與製造胰島素', note:'大腸桿菌是單細胞生物，繁殖快、容易培養，常被用來當作基因轉殖的「製造工廠」。'},
+  'g-ecoli-tr': {name:'轉殖大腸桿菌', icon:'bacteria-gene', color:'combo-ge', source:'大腸桿菌（體內含人類基因）', role:'已放入重組質體的大腸桿菌，會繁殖並表現胰島素基因', note:'重組質體進入大腸桿菌後，細菌就取得製造胰島素的指令，這種細菌稱為轉殖大腸桿菌。'},
+  'g-insulin': {name:'人類胰島素', icon:'drop', color:'product', source:'由轉殖大腸桿菌製造（依照人類基因的指令）', role:'基因轉殖的產物，能幫助調節血糖', note:'大腸桿菌自己不會製造人類的胰島素；是它體內的人類基因表現了，才製造出這種蛋白質。'},
+
+  'c-sheep-a': {name:'A 羊', icon:'sheepA', color:'a', source:'A 羊', role:'提供乳腺細胞的細胞核（提供遺傳資訊）', note:'A 羊的細胞核裡有遺傳物質，決定小羊的性狀，是複製羊的基因來源。'},
+  'c-mammary-cell': {name:'乳腺細胞', icon:'cell', color:'a', source:'A 羊', role:'取出細胞核的體細胞', note:'乳腺細胞是體細胞，細胞核裡帶著 A 羊的遺傳資訊。'},
+  'c-nucleus-a': {name:'A 羊的細胞核', icon:'nucleus', color:'a', source:'A 羊（乳腺細胞）', role:'被取出的細胞核，之後要放進去核的卵細胞', note:'細胞核含有遺傳物質。複製羊的性狀主要由這個細胞核決定。'},
+  'c-sheep-b': {name:'B 羊', icon:'sheepB', color:'b', source:'B 羊', role:'提供卵細胞', note:'卵細胞提供發育所需的細胞質與養分；細胞核會被去掉，所以不提供遺傳資訊。'},
+  'c-egg-enuc': {name:'去核卵細胞', icon:'egg-empty', color:'b', source:'B 羊（已去掉細胞核）', role:'等待放入 A 羊細胞核的卵細胞，提供發育的環境與養分', note:'把卵細胞原本的細胞核去掉，小羊的遺傳資訊才會只來自 A 羊。'},
+  'c-recon-cell': {name:'重組卵細胞', icon:'egg-filled', color:'combo-ab', source:'A 羊細胞核 ＋ B 羊卵細胞質', role:'放進 A 羊細胞核的卵細胞，之後會分裂發育', note:'細胞核來自 A 羊，細胞質與養分來自 B 羊，兩者合作形成可以發育的細胞。'},
+  'c-embryo': {name:'胚胎', icon:'embryo', color:'combo-ab', source:'由重組卵細胞分裂而來（細胞核來自 A 羊）', role:'發育中的早期胚胎，之後要植入 C 羊的子宮', note:'胚胎的遺傳資訊來自 A 羊的細胞核；B 羊的卵細胞質提供初期發育所需。'},
+  'c-sheep-c': {name:'C 羊', icon:'sheepC', color:'c', source:'C 羊', role:'代理孕母，提供子宮讓胚胎著床、發育', note:'C 羊只負責懷孕和生產，不提供遺傳物質，所以不會決定小羊的性狀。'},
+  'c-lamb': {name:'複製小羊', icon:'lamb', color:'a', source:'性狀與 A 羊相同（細胞核來自 A 羊）', role:'發育完成的複製羊，性狀由 A 羊的細胞核決定', note:'小羊的細胞核來自 A 羊，基因與 A 羊相同，所以性狀也與 A 羊相同；C 羊只提供子宮讓牠長大。'}
+};
+
+const GP = {
+  human:{main:C.human, soft:C.humanSoft, dark:C.humanDark},
+  ecoli:{main:C.ecoli, soft:C.ecoliSoft, dark:C.ecoliDark},
+  a:{main:C.a, soft:C.aSoft, dark:C.aDark},
+  b:{main:C.b, soft:C.bSoft, dark:C.bDark},
+  c:{main:C.c, soft:C.cSoft, dark:C.cDark},
+  product:{main:C.insulin, soft:C.insulinSoft, dark:C.insulinDark},
+  'combo-ge':{main:C.ecoli, soft:'#EAF6F3', dark:'#2A544C', accent:C.human},
+  'combo-ab':{main:C.b, soft:'#E8F1FD', dark:'#284A76', accent:C.human}
+};
+
+/* ---------- 材料小圖示（viewBox 64 × 64） ---------- */
+function miniRodGlyph(cx, cy, gene){
+  let g = '<rect x="' + (cx - 24) + '" y="' + (cy - 12) + '" width="48" height="24" rx="12" fill="' + C.ecoliBody + '" stroke="' + INK + '" stroke-width="4"/>';
+  g += '<path d="M' + (cx + 23) + ' ' + (cy - 2) + ' c 5 -7 8 5 13 -2 M' + (cx + 23) + ' ' + (cy + 5) + ' c 5 6 8 -3 13 2" fill="none" stroke="' + INK + '" stroke-width="3" stroke-linecap="round" opacity=".75"/>';
+  if(gene){
+    g += '<path d="' + arcPath(cx - 2, cy, 7.8, 35, 325) + '" fill="none" stroke="' + C.ecoli + '" stroke-width="4.4" stroke-linecap="round"/>' +
+         '<path d="' + arcPath(cx - 2, cy, 7.8, -35, 35) + '" fill="none" stroke="' + C.human + '" stroke-width="4.4" stroke-linecap="round"/>';
+  } else {
+    g += '<circle cx="' + (cx - 2) + '" cy="' + cy + '" r="7.8" fill="none" stroke="' + C.ecoli + '" stroke-width="4.4"/>';
+  }
+  return g;
+}
+function glyphSvg(m){
+  const p = GP[m.color] || GP.human;
+  const main = p.main, soft = p.soft, dark = p.dark, accent = p.accent || p.main;
+  let inner = '';
+  switch(m.icon){
+    case 'cell':
+      inner = '<circle cx="32" cy="32" r="24" fill="' + soft + '" stroke="' + INK + '" stroke-width="4"/>' +
+              '<circle cx="32" cy="32" r="18" fill="none" stroke="' + main + '" stroke-width="2.2" opacity=".45" stroke-dasharray="2 6"/>' +
+              '<circle cx="33" cy="32" r="10.5" fill="' + accent + '" stroke="' + INK + '" stroke-width="3.2"/>' +
+              '<circle cx="29.5" cy="28.5" r="2.6" fill="#fff" opacity=".6"/>';
+      break;
+    case 'dna':
+      inner = '<rect x="5" y="19" width="54" height="26" rx="13" fill="' + soft + '" stroke="' + main + '" stroke-width="4"/>' +
+              '<g transform="translate(31.5 32) scale(.88)">' + helixPaths(dark) + '</g>';
+      break;
+    case 'ring':
+      inner = ringSvg(32, 32, 17, {strokeW:8});
+      break;
+    case 'ring-gene':
+      inner = ringSvg(32, 32, 17, {gene:true, strokeW:8});
+      break;
+    case 'bacteria':
+      inner = miniRodGlyph(24, 32, false);
+      break;
+    case 'bacteria-gene':
+      inner = miniRodGlyph(24, 32, true);
+      break;
+    case 'drop':
+      inner = '<path d="M32 6 C 32 6 14 28 14 41 C 14 51 22 58 32 58 C 42 58 50 51 50 41 C 50 28 32 6 32 6 Z" fill="' + C.insulinDot + '" stroke="' + C.insulin + '" stroke-width="4" stroke-linejoin="round"/>' +
+              '<circle cx="24.5" cy="41" r="4" fill="#fff" opacity=".85"/>';
+      break;
+    case 'sheepA':
+    case 'sheepB':
+    case 'sheepC':
+    case 'lamb': {
+      const woolSoft = soft;
+      inner = '<ellipse cx="8.5" cy="26" rx="6.5" ry="4" transform="rotate(-28 8.5 26)" fill="' + C.skin + '" stroke="' + main + '" stroke-width="3"/>' +
+              '<ellipse cx="55.5" cy="26" rx="6.5" ry="4" transform="rotate(28 55.5 26)" fill="' + C.skin + '" stroke="' + main + '" stroke-width="3"/>' +
+              '<circle cx="32" cy="33" r="24" fill="' + woolSoft + '" stroke="' + main + '" stroke-width="4"/>';
+      if(m.icon === 'lamb'){
+        inner += '<text x="32" y="42.5" text-anchor="middle" font-size="27" font-weight="900" fill="' + dark + '">羊</text>';
+      } else {
+        inner += '<text x="32" y="43.5" text-anchor="middle" font-family="Georgia,\'Times New Roman\',serif" font-size="30" font-weight="700" fill="' + dark + '">' + m.icon.slice(-1) + '</text>';
+      }
+      break;
+    }
+    case 'nucleus':
+      inner = '<circle cx="32" cy="32" r="22" fill="#E2516E" stroke="' + INK + '" stroke-width="4"/>' +
+              '<path d="M21 26 q5 -7 12 -6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".45"/>' +
+              '<text x="32" y="41" text-anchor="middle" font-family="Georgia,\'Times New Roman\',serif" font-size="24" font-weight="700" fill="#fff">A</text>';
+      break;
+    case 'egg-empty':
+      inner = '<circle cx="32" cy="32" r="24" fill="' + C.bSoft + '" stroke="' + INK + '" stroke-width="4"/>' +
+              '<circle cx="32" cy="32" r="9.5" fill="#F7FBFF" stroke="' + C.b + '" stroke-width="3.6" stroke-dasharray="4 4"/>' +
+              '<path d="M27.5 32 H36.5" stroke="' + C.b + '" stroke-width="3.4" stroke-linecap="round"/>';
+      break;
+    case 'egg-filled':
+      inner = '<circle cx="32" cy="32" r="24" fill="' + C.bSoft + '" stroke="' + INK + '" stroke-width="4"/>' +
+              '<circle cx="32" cy="32" r="11.5" fill="#E2516E" stroke="' + INK + '" stroke-width="3.2"/>' +
+              '<text x="32" y="37" text-anchor="middle" font-family="Georgia,\'Times New Roman\',serif" font-size="13" font-weight="700" fill="#fff">A</text>';
+      break;
+    case 'embryo':
+      inner = '<circle cx="32" cy="32" r="24" fill="#E2F0FF" stroke="' + INK + '" stroke-width="4"/>' +
+              '<circle cx="23" cy="24.5" r="7.2" fill="#F8FCFF" stroke="' + C.b + '" stroke-width="2.6"/><circle cx="23" cy="24.5" r="3.1" fill="#E2516E"/>' +
+              '<circle cx="41.5" cy="24.5" r="7.2" fill="#F8FCFF" stroke="' + C.b + '" stroke-width="2.6"/><circle cx="41.5" cy="24.5" r="3.1" fill="#E2516E"/>' +
+              '<circle cx="32" cy="40.5" r="7.6" fill="#F8FCFF" stroke="' + C.b + '" stroke-width="2.6"/><circle cx="32" cy="40.5" r="3.3" fill="#E2516E"/>';
+      break;
+    default:
+      inner = '<circle cx="32" cy="32" r="22" fill="' + soft + '" stroke="' + main + '" stroke-width="4"/>';
+  }
+  return '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">' + inner + '</svg>';
+}
+
+/* =========================================================
+   兩項技術的課程資料
+   ========================================================= */
+const TECH = {
+  gene: {
+    label:'基因轉殖',
+    example:'大腸桿菌製造胰島素',
+    definition:'把某一生物的基因放進另一生物的細胞，讓後者表現這個基因的性狀。',
+    exampleLine:'把人的胰島素基因放進大腸桿菌，讓大腸桿菌製造人類的胰島素。',
+    legend:[
+      {color:'human', text:'人類：胰島素基因'},
+      {color:'ecoli', text:'大腸桿菌：質體、工作細胞'}
+    ],
+    steps:[
+      {
+        title:'取出',
+        lead:'從<span class="hl hl-human">人類細胞</span>中，取出<span class="hl hl-human">胰島素基因</span>。',
+        detail:'這段基因，就像一張「製造胰島素的指令」。',
+        chips:['g-human-cell','g-gene'],
+        art:artG1
+      },
+      {
+        title:'放入',
+        lead:'把<span class="hl hl-human">胰島素基因</span>用「切開再接上」接進<span class="hl hl-ecoli">質體</span>，再放進<span class="hl hl-ecoli">大腸桿菌</span>。',
+        noteTitle:'質體小註解',
+        note:'質體是細菌的小型環狀 DNA，是把基因帶進細胞的<b>載體</b>。',
+        chips:['g-plasmid','g-recombinant','g-ecoli'],
+        art:artG2
+      },
+      {
+        title:'發育',
+        lead:'大腸桿菌不斷繁殖，體內的<span class="hl hl-human">胰島素基因</span>也開始表現。',
+        detail:'照著人類基因的指令，製造胰島素。',
+        chips:['g-ecoli-tr','g-insulin'],
+        art:artG3
+      },
+      {
+        title:'結果',
+        lead:'大腸桿菌製造出<span class="hl hl-product">人類的胰島素</span>。',
+        detail:'收集這些胰島素，<br>就能幫助糖尿病患者調節血糖。',
+        chips:['g-ecoli-tr','g-insulin'],
+        art:artG4
+      }
+    ],
+    verify: {
+      offspringLabel:'子代',
+      offspring:'轉殖後的大腸桿菌',
+      offspringSub:'會製造胰島素',
+      question:'它製造的胰島素，是依照哪個來源的指令？',
+      hint:'點選一個來源，比比看子代和誰有關係。',
+      options:[
+        {id:'human', color:'human', mark:'人', label:'人類', sub:'提供了胰島素基因', ok:true, fb:'答對了！人類的胰島素基因在細菌體內表現，所以大腸桿菌製造出人類的胰島素。'},
+        {id:'ecoli', color:'ecoli', mark:'菌', label:'大腸桿菌', sub:'提供了質體和細胞', fb:'再看看：大腸桿菌提供的是細胞和質體，它自己原本不會製造人類的胰島素。'},
+        {id:'plasmid', color:'ecoli', mark:'質', label:'質體', sub:'是把基因帶進細胞的載體', fb:'質體是載體，負責把基因帶進細菌；真正下達製造指令的是接上去的胰島素基因。'}
+      ],
+      solvedTitle:'比對結果：符合',
+      chain:[
+        {label:'人類', sub:'胰島素基因', color:'human'},
+        {label:'轉殖大腸桿菌', sub:'子代', color:'combo-ge'},
+        {label:'人類胰島素', sub:'產物', color:'product'}
+      ],
+      conclusion:'子代「轉殖大腸桿菌」製造的胰島素，對應的是人類提供的胰島素基因。'
+    }
+  },
+
+  clone: {
+    label:'生物複製',
+    example:'複製羊',
+    definition:'把體細胞核放進去核的卵細胞，發育成基因相同的個體。',
+    exampleLine:'把 A 羊的細胞核放進 B 羊去核的卵細胞，再植入 C 羊的子宮。',
+    legend:[
+      {color:'a', text:'A 羊：提供細胞核'},
+      {color:'b', text:'B 羊：提供卵細胞'},
+      {color:'c', text:'C 羊：提供子宮'}
+    ],
+    steps:[
+      {
+        title:'取出',
+        lead:'從 <span class="hl hl-a">A 羊</span>取出<span class="hl hl-a">乳腺細胞的細胞核</span>；從 <span class="hl hl-b">B 羊</span>取出卵細胞並<span class="hl hl-b">去核</span>。',
+        detail:'細胞核帶有遺傳資訊；<br>卵細胞提供細胞質與養分。',
+        chips:['c-sheep-a','c-nucleus-a','c-sheep-b','c-egg-enuc'],
+        art:artC1
+      },
+      {
+        title:'放入',
+        lead:'把 <span class="hl hl-a">A 羊的細胞核</span>，<br>放進 <span class="hl hl-b">B 羊去核的卵細胞</span>中。',
+        detail:'細胞核來自 A 羊、<br>細胞質來自 B 羊，形成重組卵細胞。',
+        chips:['c-nucleus-a','c-egg-enuc','c-recon-cell'],
+        art:artC2
+      },
+      {
+        title:'發育',
+        lead:'刺激重組卵細胞分裂，發育成<span class="hl hl-a">胚胎</span>，再植入 <span class="hl hl-c">C 羊</span>的子宮。',
+        detail:'胚胎在 C 羊的子宮著床，<br>繼續發育成小羊。',
+        chips:['c-embryo','c-sheep-c'],
+        art:artC3
+      },
+      {
+        title:'結果',
+        lead:'<span class="hl hl-a">複製小羊</span>的性狀與 <span class="hl hl-a">A 羊</span>相同。',
+        detail:'細胞核來自 A 羊；<br>C 羊只提供子宮懷孕，不決定性狀。',
+        chips:['c-lamb','c-sheep-a','c-sheep-c'],
+        art:artC4
+      }
+    ],
+    verify: {
+      offspringLabel:'子代',
+      offspring:'複製小羊',
+      offspringSub:'由重組卵細胞發育而來',
+      question:'牠的性狀，最像哪一隻羊？',
+      hint:'點選一隻羊，比比看小羊和誰最像。',
+      options:[
+        {id:'a', color:'a', mark:'A', label:'A 羊', sub:'提供乳腺細胞的細胞核', ok:true, fb:'答對了！小羊的細胞核來自 A 羊，所以性狀與 A 羊相同。'},
+        {id:'b', color:'b', mark:'B', label:'B 羊', sub:'提供卵細胞（已去核）', fb:'再想想：B 羊提供的是去核卵細胞，細胞核已經去掉了，不提供遺傳資訊。'},
+        {id:'c', color:'c', mark:'C', label:'C 羊', sub:'提供子宮懷孕', fb:'再想想：C 羊提供子宮讓胚胎發育，不提供遺傳資訊，不會決定小羊的性狀。'}
+      ],
+      solvedTitle:'比對結果：相同',
+      chain:[
+        {label:'A 羊', sub:'細胞核', color:'a'},
+        {label:'重組卵細胞', sub:'發育', color:'combo-ab'},
+        {label:'複製小羊', sub:'性狀與 A 羊相同', color:'a'}
+      ],
+      conclusion:'子代「複製小羊」的細胞核來自 A 羊，所以性狀與 A 羊相同；B 羊提供卵細胞、C 羊提供子宮，都不決定小羊的性狀。'
+    }
+  }
+};
+
+/* =========================================================
+   並排對照資料
+   ========================================================= */
+const COMPARE = {
+  gene:[
+    {text:'從人類細胞取出胰島素基因。', chips:['g-human-cell','g-gene'], art:miniGene1},
+    {text:'基因接上質體，再放進大腸桿菌；質體是載體。', chips:['g-plasmid','g-ecoli'], art:miniGene2},
+    {text:'大腸桿菌繁殖，表現胰島素基因。', chips:['g-ecoli-tr','g-insulin'], art:miniGene3},
+    {text:'大腸桿菌製造出人類的胰島素。', chips:['g-insulin'], art:miniGene4}
+  ],
+  clone:[
+    {text:'A 羊乳腺細胞的細胞核；B 羊去核卵細胞。', chips:['c-nucleus-a','c-egg-enuc'], art:miniClone1},
+    {text:'把 A 羊細胞核放進 B 羊去核卵細胞。', chips:['c-recon-cell'], art:miniClone2},
+    {text:'分裂成胚胎，再植入 C 羊的子宮。', chips:['c-embryo','c-sheep-c'], art:miniClone3},
+    {text:'小羊性狀與提供細胞核的 A 羊相同。', chips:['c-lamb','c-sheep-a'], art:miniClone4}
+  ]
+};
+
+const STEP_NAMES = ['取出','放入','發育','結果'];
+const STEP_SUBS = ['拿出目標材料','放進的東西不同','繁殖或分裂','子代與產物'];
+
+
+/* =========================================================
+   狀態與互動
+   ========================================================= */
+function makeVerifyState(){ return {chosen:null, wrongIds:[], solved:false}; }
+function makeTechState(){ return {progress:0, selected:null, side:'trace', drawer:false, verify:makeVerifyState(), playing:false, timer:null}; }
+const state = {
+  mode:'gene',
+  gene:makeTechState(),
+  clone:makeTechState(),
+  compareSelected:null
+};
+const AUTO_MS = 4200;
+
+function chipHtml(id, extraClass){
+  const m = MATERIALS[id];
+  if(!m) return '';
+  return '<button type="button" class="mat-chip' + (extraClass ? ' ' + extraClass : '') + '" data-material="' + id + '" data-color="' + m.color + '" title="來自：' + m.source + '" aria-label="材料：' + m.name + '。來自：' + m.source + '。點一下查看來源和角色。">' +
+    '<span class="chip-glyph" aria-hidden="true">' + glyphSvg(m) + '</span>' +
+    '<span class="chip-name">' + m.name + '</span></button>';
+}
+
+/* ---------- 圖例 ---------- */
+function renderLegend(mode){
+  const t = TECH[mode];
+  const items = t.legend.map(function(it){
+    return '<span class="legend-item" data-color="' + it.color + '"><span class="dot" aria-hidden="true"></span>' + it.text + '</span>';
+  }).join('');
+  return '<div class="legend">' +
+    '<div class="legend-main"><span class="legend-title">顏色代表來源</span>' + items + '</div>' +
+    '<div class="legend-right"><span class="hint-pill">' + ICON.pointer + '<span>點材料看來源</span></span><span class="demo-pill">畫面皆為示意</span></div>' +
+  '</div>';
+}
+
+/* ---------- 流程卡片 ---------- */
+function renderFlow(mode, popIndex){
+  const s = state[mode], t = TECH[mode];
+  let html = '';
+  t.steps.forEach(function(st, i){
+    const done = s.progress >= i + 1;
+    const active = s.progress === i;
+    const locked = !done && !active;
+    const cls = ['step-card', done ? 'is-done' : active ? 'is-active' : 'is-locked'];
+    if(i === popIndex) cls.push('is-pop');
+    let badge = '';
+    if(done) badge = ICON.check + '<span>完成</span>';
+    else if(active) badge = '<span class="live-dot" aria-hidden="true"></span><span>進行中</span>';
+    else badge = ICON.lock + '<span>待解鎖</span>';
+
+    let body = '';
+    if(locked){
+      body = '<div class="locked-body"><span class="locked-ic" aria-hidden="true">' + ICON.lock + '</span><p>完成前一步後解鎖</p><span>按「下一步」繼續</span></div>';
+    } else {
+      let afterLead = '';
+      if(st.note){
+        afterLead = '<div class="step-note"><div class="note-head">' + (st.noteTitle || '小提示') + '</div><p>' + st.note + '</p></div>';
+      } else if(st.detail){
+        afterLead = '<p class="step-detail">' + st.detail + '</p>';
+      }
+      body = '<div class="art art-' + mode + '"><span class="art-tag">示意</span>' + st.art() + '</div>' +
+        '<div class="step-copy"><p class="step-lead">' + st.lead + '</p>' + afterLead + '</div>' +
+        '<div class="mat-list" aria-label="這一步的材料，點一下查看來源與角色">' + st.chips.map(function(id){ return chipHtml(id); }).join('') + '</div>';
+    }
+
+    let arrow = '';
+    if(i < 3){
+      arrow = '<span class="flow-arrow' + (s.progress >= i + 1 ? ' is-on' : '') + '" aria-hidden="true">' + ICON.arrowRight + '</span>';
+    }
+    html += '<article class="' + cls.join(' ') + '" data-step="' + i + '" role="listitem"' + (active ? ' aria-current="step"' : '') + '>' +
+      '<div class="step-head">' +
+        '<span class="step-num" aria-hidden="true">' + (i + 1) + '</span>' +
+        '<h2 class="step-title">' + st.title + '</h2>' +
+        '<span class="step-state">' + badge + '</span>' +
+      '</div>' + body + arrow +
+    '</article>';
+  });
+  return html;
+}
+
+/* ---------- 底部控制列 ---------- */
+function renderControls(mode){
+  const s = state[mode];
+  const done = s.progress >= 4;
+  const idx = Math.min(s.progress, 3);
+  const mainText = done ? '4 個步驟全部完成' : '第 ' + (idx + 1) + ' / 4 步：' + TECH[mode].steps[idx].title;
+  const lastActive = s.progress === 3;
+  let subText;
+  if(done) subText = '已打開「結果驗證」：比對子代與來源；也可以點材料複習。';
+  else if(s.playing) subText = '自動播放中，每一步停留約 4 秒；可隨時按「暫停」。';
+  else if(lastActive) subText = '再按一次「下一步」完成「結果」，就會打開「結果驗證」。';
+  else subText = '按「下一步」一步步揭曉，走過的步驟會留在畫面上。';
+
+  const nextBtn = done
+    ? '<button type="button" class="btn btn-primary" data-act="next" disabled>' + ICON.check + '<span>全部完成</span></button>'
+    : '<button type="button" class="btn btn-primary" data-act="next">' + (lastActive ? ICON.check : ICON.next) + '<span>下一步</span></button>';
+  const playBtn = done
+    ? '<button type="button" class="btn btn-soft" data-act="play" disabled>' + ICON.play + '<span>自動播放</span></button>'
+    : '<button type="button" class="btn btn-soft" data-act="play">' + (s.playing ? ICON.pause + '<span>暫停</span>' : ICON.play + '<span>自動播放</span>') + '</button>';
+
+  return '<div class="controls">' +
+    '<div class="progress-text"><span class="progress-main">' + mainText + '</span><span class="progress-sub">' + subText + '</span></div>' +
+    '<div class="control-btns">' + nextBtn + playBtn +
+      '<button type="button" class="btn btn-ghost" data-act="replay">' + ICON.replay + '<span>重播</span></button>' +
+    '</div>' +
+  '</div>';
+}
+
+function refreshControls(mode){
+  const root = document.getElementById('view-' + mode);
+  const slot = root && root.querySelector('.controls-slot');
+  if(slot) slot.innerHTML = renderControls(mode);
+}
+
+/* ---------- 抽屜：材料追蹤 ---------- */
+function renderTraceEmpty(mode){
+  const t = TECH[mode];
+  return '<div class="trace-empty">' +
+    '<div class="trace-empty-icon" aria-hidden="true">' + ICON.pointer + '</div>' +
+    '<h3>點一樣材料，看它從哪裡來</h3>' +
+    '<p>點畫面上的材料，看看它來自哪個生物、扮演什麼角色。</p>' +
+    '<div class="mini-def">' +
+      '<div class="mini-def-title">技術小檔案｜' + t.label + '</div>' +
+      '<p><b>定義：</b>' + t.definition + '</p>' +
+      '<p><b>例子：</b>' + t.exampleLine + '</p>' +
+    '</div>' +
+  '</div>';
+}
+
+function renderTrace(id){
+  const m = MATERIALS[id];
+  if(!m) return '';
+  return '<div class="trace-card">' +
+    '<div class="trace-head">' +
+      '<span class="trace-glyph" data-color="' + m.color + '" aria-hidden="true">' + glyphSvg(m) + '</span>' +
+      '<div class="trace-title"><span class="kicker">材料小卡</span><h3>' + m.name + '</h3></div>' +
+    '</div>' +
+    '<div class="info-block source-block">' +
+      '<div class="info-label">' + ICON.pin + '<span>來自哪裡</span></div>' +
+      '<div class="source-line"><span class="dot" data-color="' + m.color + '" aria-hidden="true"></span><span>' + m.source + '</span></div>' +
+    '</div>' +
+    '<div class="info-block role-block">' +
+      '<div class="info-label">' + ICON.tag + '<span>扮演的角色</span></div>' +
+      '<p class="role-text">' + m.role + '</p>' +
+    '</div>' +
+    '<div class="trace-note"><p>' + m.note + '</p></div>' +
+  '</div>';
+}
+
+/* ---------- 抽屜：結果驗證 ---------- */
+function renderVerifyLocked(mode){
+  const s = state[mode];
+  return '<div class="verify-locked">' +
+    '<div class="lock-badge" aria-hidden="true">' + ICON.lock + '</div>' +
+    '<h3>先完成四個步驟</h3>' +
+    '<p>走完「取出 → 放入 → 發育 → 結果」，就能在這裡比對子代與來源。</p>' +
+    '<div class="verify-progress">目前完成 ' + s.progress + ' / 4 步</div>' +
+  '</div>';
+}
+
+function renderVerify(mode){
+  const s = state[mode], v = TECH[mode].verify, vs = s.verify;
+  const solved = vs.solved;
+  const optionsHtml = v.options.map(function(o){
+    const isCorrect = solved && o.ok;
+    const isWrong = !solved && vs.wrongIds.indexOf(o.id) !== -1;
+    const isDim = solved && !o.ok;
+    const cls = ['verify-opt', isCorrect ? 'is-correct' : '', isWrong ? 'is-wrong' : '', isDim ? 'is-dim' : ''].filter(Boolean).join(' ');
+    return '<button type="button" class="' + cls + '" data-opt="' + o.id + '" data-color="' + o.color + '"' + (solved ? ' disabled' : '') + '>' +
+      '<span class="opt-mark" aria-hidden="true">' + o.mark + '</span>' +
+      '<span class="opt-body"><span class="opt-label">' + o.label + '</span><span class="opt-sub">' + o.sub + '</span></span>' +
+      (isCorrect ? '<span class="opt-check" aria-hidden="true">' + ICON.check + '</span>' : '') +
+    '</button>';
+  }).join('');
+
+  let below = '';
+  if(solved){
+    const chain = v.chain.map(function(n, i){
+      return (i ? '<span class="chain-arrow" aria-hidden="true">' + ICON.arrowRight + '</span>' : '') +
+        '<div class="chain-node" data-color="' + n.color + '"><b>' + n.label + '</b><span>' + n.sub + '</span></div>';
+    }).join('');
+    below = '<div class="verify-solved" tabindex="-1">' +
+      '<div class="solved-title">' + ICON.check + '<span>' + v.solvedTitle + '</span></div>' +
+      '<div class="chain">' + chain + '</div>' +
+      '<p class="conclusion">' + v.conclusion + '</p>' +
+    '</div>';
+  } else if(vs.chosen){
+    const chosen = v.options.filter(function(o){ return o.id === vs.chosen; })[0];
+    if(chosen && !chosen.ok){
+      below = '<div class="feedback is-wrong" role="status">' + ICON.warn + '<span>' + chosen.fb + '</span></div>';
+    }
+  } else {
+    below = '<div class="feedback is-hint">' + ICON.info + '<span>' + v.hint + '</span></div>';
+  }
+
+  return '<div class="verify-wrap">' +
+    '<div class="offspring-card">' +
+      '<span class="offspring-badge">' + v.offspringLabel + '</span>' +
+      '<div class="offspring-text"><b>' + v.offspring + '</b><span>' + v.offspringSub + '</span></div>' +
+    '</div>' +
+    '<p class="verify-q">' + v.question + '</p>' +
+    '<div class="verify-options">' + optionsHtml + '</div>' +
+    below +
+  '</div>';
+}
+
+function renderSide(mode){
+  const s = state[mode];
+  const root = document.getElementById('view-' + mode);
+  if(!root) return;
+  const panel = root.querySelector('.side-panel');
+  const unlocked = s.progress >= 4;
+  if(panel){
+    panel.classList.toggle('is-open', s.drawer);
+    panel.setAttribute('aria-hidden', s.drawer ? 'false' : 'true');
+    panel.dataset.side = s.side;
+  }
+  const ic = root.querySelector('.side-ic');
+  const kicker = root.querySelector('.side-kicker');
+  const head = root.querySelector('.side-h');
+  if(ic && kicker && head){
+    if(s.side === 'verify'){
+      ic.innerHTML = ICON.clipboard;
+      kicker.textContent = '結果驗證';
+      head.textContent = '比對子代與來源';
+    } else {
+      ic.innerHTML = ICON.search;
+      kicker.textContent = '材料追蹤';
+      head.textContent = '看材料從哪裡來';
+    }
+  }
+  const traceTab = root.querySelector('.side-tab[data-side="trace"]');
+  const verifyTab = root.querySelector('.side-tab[data-side="verify"]');
+  if(traceTab){
+    const on = s.drawer && s.side === 'trace';
+    traceTab.classList.toggle('is-active', on);
+    traceTab.setAttribute('aria-selected', on ? 'true' : 'false');
+  }
+  if(verifyTab){
+    const on = s.drawer && s.side === 'verify';
+    verifyTab.classList.toggle('is-active', on);
+    verifyTab.setAttribute('aria-selected', on ? 'true' : 'false');
+    verifyTab.classList.toggle('is-locked', !unlocked);
+    verifyTab.classList.toggle('is-ready', unlocked && !s.verify.solved);
+  }
+  const body = root.querySelector('.side-body');
+  if(!body) return;
+  if(s.side === 'verify'){
+    body.innerHTML = unlocked ? renderVerify(mode) : renderVerifyLocked(mode);
+  } else {
+    body.innerHTML = s.selected ? renderTrace(s.selected) : renderTraceEmpty(mode);
+  }
+  body.scrollTop = 0;
+  if(mqMobile.matches && s.drawer && panel){
+    requestAnimationFrame(function(){
+      const top = panel.getBoundingClientRect().top + window.pageYOffset - 8;
+      try{ window.scrollTo({ top: top, behavior: 'smooth' }); }catch(e){ window.scrollTo(0, top); }
+    });
+  }
+}
+
+function syncSelected(mode){
+  const root = document.getElementById('view-' + mode);
+  if(!root) return;
+  root.querySelectorAll('[data-material]').forEach(function(el){
+    el.classList.toggle('is-selected', el.dataset.material === state[mode].selected);
+  });
+}
+
+/* ---------- 技術頁外殼與更新 ---------- */
+function techShell(mode){
+  return '<div class="stage">' +
+    '<div class="legend-slot"></div>' +
+    '<div class="stage-body">' +
+      '<div class="flow-grid" id="flow-grid-' + mode + '" role="list" aria-label="' + TECH[mode].label + '流程：取出、放入、發育、結果"></div>' +
+      '<aside class="side-panel" aria-label="材料追蹤與結果驗證" aria-hidden="true">' +
+        '<div class="side-head">' +
+          '<div class="side-title"><span class="side-ic" aria-hidden="true"></span><div><span class="kicker side-kicker">材料追蹤</span><h2 class="side-h">看材料從哪裡來</h2></div></div>' +
+          '<button type="button" class="side-close" data-close-side aria-label="關閉面板" title="關閉">' + ICON.close + '</button>' +
+        '</div>' +
+        '<div class="side-body"></div>' +
+      '</aside>' +
+    '</div>' +
+    '<div class="dock">' +
+      '<div class="controls-slot"></div>' +
+      '<div class="dock-tools" role="tablist" aria-label="學習工具">' +
+        '<button type="button" class="side-tab" role="tab" data-side="trace" aria-selected="false">' + ICON.search + '<span>材料追蹤</span></button>' +
+        '<button type="button" class="side-tab" role="tab" data-side="verify" aria-selected="false"><span class="tab-inner">' + ICON.clipboard + '<span>結果驗證</span><span class="lock-mini" aria-hidden="true">' + ICON.lock + '</span></span></button>' +
+      '</div>' +
+    '</div>' +
+  '</div>';
+}
+
+function renderTech(mode, opts){
+  opts = opts || {};
+  const root = document.getElementById('view-' + mode);
+  if(!root) return;
+  root.querySelector('.legend-slot').innerHTML = renderLegend(mode);
+  root.querySelector('.flow-grid').innerHTML = renderFlow(mode, opts.pop);
+  root.querySelector('.controls-slot').innerHTML = renderControls(mode);
+  renderSide(mode);
+  syncSelected(mode);
+  if(mqMobile.matches && opts.pop !== undefined){
+    requestAnimationFrame(function(){
+      const activeCard = root.querySelector('.step-card.is-active');
+      if(activeCard){
+        const top = activeCard.getBoundingClientRect().top + window.pageYOffset - 8;
+        try{ window.scrollTo({ top: top, behavior: 'smooth' }); }catch(e){ window.scrollTo(0, top); }
+      }
+    });
+  }
+}
+
+/* ---------- 並排對照 ---------- */
+function renderCompare(){
+  const root = document.getElementById('view-compare');
+  if(!root) return;
+  const colHeads = STEP_NAMES.map(function(name, i){
+    return '<div class="cmp-colhead' + (i === 1 ? ' is-key' : '') + '">' +
+      '<span class="ch-num">' + (i + 1) + '</span><span class="ch-name">' + name + '</span><span class="ch-sub">' + STEP_SUBS[i] + '</span>' +
+    '</div>';
+  }).join('');
+  const rowGene = '<div class="cmp-rowlabel row-gene">' +
+    '<span class="rl-kicker">技術一</span><h3>基因轉殖</h3>' +
+    '<p class="rl-ex">大腸桿菌<br>製造胰島素</p>' +
+    '<div class="rl-tags"><span data-color="human"><i class="dot"></i>人類：基因</span><span data-color="ecoli"><i class="dot"></i>大腸桿菌：質體</span></div>' +
+    '<span class="demo-tag">示意</span>' +
+  '</div>';
+  const rowClone = '<div class="cmp-rowlabel row-clone">' +
+    '<span class="rl-kicker">技術二</span><h3>生物複製</h3>' +
+    '<p class="rl-ex">複製羊</p>' +
+    '<div class="rl-tags"><span data-color="a"><i class="dot"></i>A 羊：細胞核</span><span data-color="b"><i class="dot"></i>B 羊：卵細胞</span><span data-color="c"><i class="dot"></i>C 羊：子宮</span></div>' +
+    '<span class="demo-tag">示意</span>' +
+  '</div>';
+  function cells(tech){
+    return COMPARE[tech].map(function(st, i){
+      return '<div class="cmp-cell' + (i === 1 ? ' is-keycol' : '') + '" data-tech="' + tech + '" data-step="' + i + '">' +
+        '<div class="cmp-art">' + st.art() + '</div>' +
+        '<p class="cmp-text">' + st.text + '</p>' +
+        '<div class="cmp-chips">' + st.chips.map(function(id){ return chipHtml(id, 'chip-sm'); }).join('') + '</div>' +
+      '</div>';
+    }).join('');
+  }
+  root.innerHTML = '<div class="compare-layout">' +
+    '<div class="compare-head">' +
+      '<div class="compare-title"><span class="kicker">並排對照</span><h2>同樣是「取出 → 放入 → 發育 → 結果」，差別在放進去的東西</h2></div>' +
+      '<div class="compare-hints"><span class="hint-pill">' + ICON.pointer + '<span>點材料看來源</span></span><span class="demo-pill">畫面皆為示意</span></div>' +
+    '</div>' +
+    '<div class="compare-board">' +
+      '<div class="cmp-corner">' + ICON.steps + '<span>流程骨架</span></div>' + colHeads +
+      rowGene + cells('gene') + rowClone + cells('clone') +
+    '</div>' +
+    '<div class="cmp-bar" id="cmpBar" aria-live="polite"></div>' +
+  '</div>';
+  updateCompareBar();
+  syncCompareSelected();
+}
+
+function updateCompareBar(){
+  const bar = document.getElementById('cmpBar');
+  if(!bar) return;
+  const id = state.compareSelected;
+  if(id && MATERIALS[id]){
+    const m = MATERIALS[id];
+    bar.innerHTML = '<span class="bar-tag bar-tag-mat">材料追蹤</span>' +
+      '<div class="bar-mat"><span class="dot" data-color="' + m.color + '" aria-hidden="true"></span><b>' + m.name + '</b><span class="sep">｜</span><span>來源：' + m.source + '</span><span class="sep">｜</span><span>角色：' + m.role + '</span></div>' +
+      '<button type="button" class="bar-clear" data-clear-cmp>' + ICON.close + '<span>清除</span></button>';
+  } else {
+    bar.innerHTML = '<span class="bar-tag">關鍵差別</span><p class="bar-text">兩者都經過「取出 → 放入 → 發育 → 結果」；基因轉殖放入的是 <b>一個基因</b>，生物複製放入的是 <b>一個細胞核</b>。</p>';
+  }
+}
+
+function syncCompareSelected(){
+  const root = document.getElementById('view-compare');
+  if(!root) return;
+  root.querySelectorAll('[data-material]').forEach(function(el){
+    el.classList.toggle('is-selected', el.dataset.material === state.compareSelected);
+  });
+}
+
+function setCompareSelected(id){
+  state.compareSelected = (state.compareSelected === id) ? null : id;
+  syncCompareSelected();
+  updateCompareBar();
+}
+
+/* ---------- 模式切換 ---------- */
+function setMode(mode){
+  if(state.mode === mode) return;
+  const prev = state.mode;
+  if(prev === 'gene' || prev === 'clone') stopPlaying(prev);
+  state.mode = mode;
+  document.querySelectorAll('.mode-tab').forEach(function(tab){
+    const on = tab.dataset.mode === mode;
+    tab.classList.toggle('is-active', on);
+    tab.setAttribute('aria-selected', on ? 'true' : 'false');
+    tab.tabIndex = on ? 0 : -1;
+  });
+  document.querySelectorAll('.view').forEach(function(v){
+    v.hidden = (v.id !== 'view-' + mode);
+  });
+  if(mode === 'gene' || mode === 'clone'){
+    renderTech(mode);
+  } else if(mode === 'compare'){
+    renderCompare();
+  } else {
+    const extra = document.getElementById('view-extra');
+    if(extra) extra.scrollTop = 0;
+  }
+  if(mqMobile.matches){
+    try{ window.scrollTo({ top: 0, behavior: 'auto' }); }catch(e){ window.scrollTo(0, 0); }
+  }
+}
+
+/* ---------- 逐步播放 ---------- */
+function stopPlaying(mode){
+  const s = state[mode];
+  if(!s) return;
+  if(s.timer){ clearInterval(s.timer); s.timer = null; }
+  s.playing = false;
+}
+
+function nextStep(mode){
+  const s = state[mode];
+  if(s.progress >= 4) return;
+  stopPlaying(mode);
+  s.progress += 1;
+  s.selected = null;
+  if(s.progress >= 4){ s.side = 'verify'; s.drawer = true; }
+  renderTech(mode, {pop: s.progress - 1});
+}
+
+function tickAuto(mode){
+  const s = state[mode];
+  if(state.mode !== mode || !s.playing || s.progress >= 4){
+    stopPlaying(mode);
+    if(state.mode === mode) refreshControls(mode);
+    return;
+  }
+  s.progress += 1;
+  s.selected = null;
+  if(s.progress >= 4){
+    s.side = 'verify';
+    s.drawer = true;
+    s.playing = false;
+    if(s.timer){ clearInterval(s.timer); s.timer = null; }
+  }
+  renderTech(mode, {pop: s.progress - 1});
+}
+
+function togglePlay(mode){
+  const s = state[mode];
+  if(s.progress >= 4) return;
+  if(s.playing){
+    stopPlaying(mode);
+    refreshControls(mode);
+    return;
+  }
+  s.playing = true;
+  s.timer = setInterval(function(){ tickAuto(mode); }, AUTO_MS);
+  refreshControls(mode);
+}
+
+function replay(mode){
+  const s = state[mode];
+  stopPlaying(mode);
+  s.progress = 0;
+  s.selected = null;
+  s.side = 'trace';
+  s.drawer = false;
+  s.verify = makeVerifyState();
+  renderTech(mode);
+  if(mqMobile.matches){ try{ window.scrollTo({ top: 0, behavior: 'auto' }); }catch(e){ window.scrollTo(0, 0); } }
+}
+
+/* ---------- 點擊材料、抽屜與驗證 ---------- */
+function handleMaterialClick(mat){
+  const view = mat.closest('.view');
+  if(!view) return;
+  if(view.id === 'view-compare'){
+    setCompareSelected(mat.dataset.material);
+    return;
+  }
+  const mode = view.id.replace('view-', '');
+  if(mode !== 'gene' && mode !== 'clone') return;
+  const id = mat.dataset.material;
+  if(!MATERIALS[id]) return;
+  const s = state[mode];
+  if(s.playing) stopPlaying(mode);
+  s.selected = id;
+  s.side = 'trace';
+  s.drawer = true;
+  syncSelected(mode);
+  refreshControls(mode);
+  renderSide(mode);
+}
+
+function toggleSide(mode, side){
+  const s = state[mode];
+  if(s.playing) stopPlaying(mode);
+  if(s.drawer && s.side === side){
+    s.drawer = false;
+  } else {
+    s.side = side;
+    s.drawer = true;
+  }
+  refreshControls(mode);
+  renderSide(mode);
+}
+
+function closeSide(mode){
+  const s = state[mode];
+  s.drawer = false;
+  renderSide(mode);
+}
+
+function answerVerify(mode, optId){
+  const s = state[mode], v = TECH[mode].verify;
+  if(s.verify.solved) return;
+  const opt = v.options.filter(function(o){ return o.id === optId; })[0];
+  if(!opt) return;
+  s.verify.chosen = optId;
+  if(opt.ok){
+    s.verify.solved = true;
+  } else if(s.verify.wrongIds.indexOf(optId) === -1){
+    s.verify.wrongIds.push(optId);
+  }
+  renderSide(mode);
+  const root = document.getElementById('view-' + mode);
+  if(!root) return;
+  if(opt.ok){
+    const solvedBox = root.querySelector('.verify-solved');
+    if(solvedBox) solvedBox.focus({preventScroll:true});
+  } else {
+    const btn = root.querySelector('.verify-opt[data-opt="' + optId + '"]');
+    if(btn) btn.focus({preventScroll:true});
+  }
+}
+
+/* ---------- 全域事件 ---------- */
+function onDocumentClick(e){
+  const target = e.target;
+  if(!target || !target.closest) return;
+
+  const modeTab = target.closest('.mode-tab');
+  if(modeTab){
+    setMode(modeTab.dataset.mode);
+    return;
+  }
+
+  const clearCmp = target.closest('[data-clear-cmp]');
+  if(clearCmp){
+    state.compareSelected = null;
+    syncCompareSelected();
+    updateCompareBar();
+    return;
+  }
+
+  const closeBtn = target.closest('[data-close-side]');
+  if(closeBtn){
+    const view = closeBtn.closest('.view');
+    if(view){
+      const mode = view.id.replace('view-', '');
+      if(TECH[mode]) closeSide(mode);
+    }
+    return;
+  }
+
+  const act = target.closest('[data-act]');
+  if(act && !act.disabled){
+    const view = act.closest('.view');
+    if(view){
+      const mode = view.id.replace('view-', '');
+      if(TECH[mode]){
+        if(act.dataset.act === 'next') nextStep(mode);
+        else if(act.dataset.act === 'play') togglePlay(mode);
+        else if(act.dataset.act === 'replay') replay(mode);
+      }
+    }
+    return;
+  }
+
+  const sideTab = target.closest('.side-tab');
+  if(sideTab){
+    const view = sideTab.closest('.view');
+    if(view){
+      const mode = view.id.replace('view-', '');
+      if(TECH[mode]) toggleSide(mode, sideTab.dataset.side);
+    }
+    return;
+  }
+
+  const opt = target.closest('.verify-opt');
+  if(opt && !opt.disabled){
+    const view = opt.closest('.view');
+    if(view){
+      const mode = view.id.replace('view-', '');
+      if(TECH[mode]) answerVerify(mode, opt.dataset.opt);
+    }
+    return;
+  }
+
+  const mat = target.closest('[data-material]');
+  if(mat){
+    handleMaterialClick(mat);
+  }
+}
+
+function onDocumentKey(e){
+  if(e.key !== 'Escape') return;
+  const mode = state.mode;
+  if(TECH[mode] && state[mode].drawer){
+    closeSide(mode);
+  }
+}
+
+/* ---------- 全螢幕 ---------- */
+const fsBtn = document.getElementById('fsBtn');
+function isFullscreen(){
+  return !!(document.fullscreenElement || document.webkitFullscreenElement);
+}
+function syncFullscreenButton(){
+  if(!fsBtn) return;
+  const on = isFullscreen();
+  fsBtn.classList.toggle('is-fs', on);
+  fsBtn.setAttribute('aria-label', on ? '結束全螢幕' : '進入全螢幕');
+  fsBtn.setAttribute('title', on ? '結束全螢幕' : '全螢幕');
+}
+function toggleFullscreen(){
+  const el = document.documentElement;
+  if(!isFullscreen()){
+    const req = el.requestFullscreen || el.webkitRequestFullscreen;
+    if(req){
+      try{
+        const p = req.call(el);
+        if(p && p.catch) p.catch(function(){});
+      }catch(err){}
+    }
+  } else {
+    const exit = document.exitFullscreen || document.webkitExitFullscreen;
+    if(exit){
+      try{
+        const p = exit.call(document);
+        if(p && p.catch) p.catch(function(){});
+      }catch(err){}
+    }
+  }
+}
+
+/* ---------- 初始化 ---------- */
+function init(){
+  const geneView = document.getElementById('view-gene');
+  const cloneView = document.getElementById('view-clone');
+  if(geneView) geneView.innerHTML = techShell('gene');
+  if(cloneView) cloneView.innerHTML = techShell('clone');
+  renderTech('gene');
+  renderTech('clone');
+
+  document.addEventListener('click', onDocumentClick);
+  document.addEventListener('keydown', onDocumentKey);
+
+  const tabs = Array.prototype.slice.call(document.querySelectorAll('.mode-tab'));
+  tabs.forEach(function(tab, idx){
+    tab.addEventListener('keydown', function(e){
+      let nextIdx = null;
+      if(e.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
+      else if(e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+      else if(e.key === 'Home') nextIdx = 0;
+      else if(e.key === 'End') nextIdx = tabs.length - 1;
+      if(nextIdx !== null){
+        e.preventDefault();
+        tabs[nextIdx].focus();
+        setMode(tabs[nextIdx].dataset.mode);
+      }
+    });
+  });
+
+  if(fsBtn){
+    fsBtn.addEventListener('click', toggleFullscreen);
+    document.addEventListener('fullscreenchange', syncFullscreenButton);
+    document.addEventListener('webkitfullscreenchange', syncFullscreenButton);
+    syncFullscreenButton();
+  }
+}
+
+init();
+
+</script>
+<div id="ycd-lesson-donate-dock" class="ycd-lesson-donate-dock" data-ycd-dock>
+  <button type="button" id="ycdDonateBtn" class="ycd-donate-button ycd-donate-icon" data-ycd-donate="confirm" data-ycd-icon="thumbs-up" aria-label="小額贊助" aria-haspopup="dialog" aria-controls="ycdDonateConfirm">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" data-ycd-icon="thumbs-up">
+        <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/>
+      </svg>
+  </button>
+</div>
+
+<dialog id="ycdDonateConfirm" class="ycd-donate-confirm" role="alertdialog" aria-modal="true" aria-labelledby="ycdDonateConfirmTitle">
+  <p id="ycdDonateConfirmTitle" class="ycd-donate-confirm-title">是否要小額贊助？</p>
+  <div class="ycd-donate-confirm-actions">
+    <button type="button" class="ycd-donate-no" data-ycd-confirm-no>否</button>
+    <button type="button" class="ycd-donate-yes" data-ycd-confirm-yes>是</button>
+  </div>
+</dialog>
+
+<dialog id="ycdDonateDialog" class="ycd-donate-dialog" aria-labelledby="ycdDonateTitle">
+  <div class="ycd-donate-dialog-top">
+    <p class="ycd-donate-kicker">小額贊助</p>
+    <button type="button" class="ycd-donate-close" data-ycd-close aria-label="關閉小額贊助">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M6 6l12 12M18 6L6 18"/>
+      </svg>
+    </button>
+  </div>
+  <h2 id="ycdDonateTitle">支持科學教材繼續更新</h2>
+  <div class="ycd-donate-amounts" role="group" aria-label="贊助金額">
+    <a class="ycd-donate-amount" data-amount="100" href="https://p.ecpay.com.tw/668834C" target="_blank" rel="noopener noreferrer">NT$100</a>
+    <a class="ycd-donate-amount" data-amount="200" href="https://p.ecpay.com.tw/05E77E0" target="_blank" rel="noopener noreferrer">NT$200</a>
+    <a class="ycd-donate-amount" data-amount="500" href="https://p.ecpay.com.tw/6D768D0" target="_blank" rel="noopener noreferrer">NT$500</a>
+    <a class="ycd-donate-amount" data-amount="1000" href="https://p.ecpay.com.tw/62AE495" target="_blank" rel="noopener noreferrer">NT$1,000</a>
+    <a class="ycd-donate-amount" data-amount="2000" href="https://p.ecpay.com.tw/84588E0" target="_blank" rel="noopener noreferrer">NT$2,000</a>
+  </div>
+</dialog>
+
+<script id="ycd-lesson-donate-script">
+(function () {
+  'use strict';
+
+  var trigger = document.getElementById('ycdDonateBtn');
+  var confirmDialog = document.getElementById('ycdDonateConfirm');
+  var donateDialog = document.getElementById('ycdDonateDialog');
+  var dock = document.getElementById('ycd-lesson-donate-dock');
+  if (!trigger || !confirmDialog || !donateDialog) return;
+
+  function openDialog(dialog) {
+    if (typeof dialog.showModal === 'function') {
+      if (!dialog.open) dialog.showModal();
+    } else {
+      dialog.setAttribute('open', '');
+    }
+  }
+
+  function closeDialog(dialog) {
+    if (typeof dialog.close === 'function') {
+      if (dialog.open) dialog.close();
+    } else {
+      dialog.removeAttribute('open');
+    }
+  }
+
+  // 讚手勢按鈕：先開啟「是否要小額贊助？」詢問視窗。
+  trigger.addEventListener('click', function () {
+    openDialog(confirmDialog);
+  });
+
+  var yesButton = confirmDialog.querySelector('[data-ycd-confirm-yes]');
+  var noButton = confirmDialog.querySelector('[data-ycd-confirm-no]');
+
+  if (noButton) {
+    noButton.addEventListener('click', function () {
+      closeDialog(confirmDialog);
+    });
+  }
+
+  if (yesButton) {
+    yesButton.addEventListener('click', function () {
+      closeDialog(confirmDialog);
+      openDialog(donateDialog);
+    });
+  }
+
+  [confirmDialog, donateDialog].forEach(function (dialog) {
+    dialog.addEventListener('click', function (event) {
+      if (event.target === dialog) closeDialog(dialog);
+    });
+    Array.prototype.forEach.call(dialog.querySelectorAll('[data-ycd-close]'), function (button) {
+      button.addEventListener('click', function () {
+        closeDialog(dialog);
+      });
+    });
+  });
+
+  // 將圖示按鈕對齊在右上角全螢幕鍵的正下方；找不到時沿用 CSS 的 64px／右 10px。
+  function findFullscreenButton() {
+    var buttons = document.querySelectorAll('button, a, [role="button"]');
+    for (var i = 0; i < buttons.length; i += 1) {
+      var el = buttons[i];
+      if (el === trigger || (dock && dock.contains(el))) continue;
+      var id = el.id || '';
+      var cls = typeof el.className === 'string' ? el.className : '';
+      var label = (el.getAttribute('aria-label') || '') + ' ' + (el.getAttribute('title') || '');
+      if (el.hasAttribute('data-fullscreen') ||
+          /^(fs|fullscreen|full-screen|fullscreen-btn|fs-btn)$/i.test(id) ||
+          /fullscreen|full-screen/i.test(cls) ||
+          /全螢幕|全屏|fullscreen/i.test(label)) {
+        return el;
+      }
+    }
+    return null;
+  }
+
+  function placeBelowFullscreen() {
+    if (!dock) return;
+    var fullscreenButton = findFullscreenButton();
+    if (!fullscreenButton) return;
+    var rect = fullscreenButton.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return;
+    // 只跟隨位於右上角的全螢幕鍵，其餘版面維持固定在右上角。
+    if (rect.top >= window.innerHeight / 2 || rect.right <= window.innerWidth / 2) return;
+    dock.style.top = Math.round(rect.bottom + 10) + 'px';
+    dock.style.right = Math.max(0, Math.round(window.innerWidth - rect.right)) + 'px';
+  }
+
+  function schedulePlacement() {
+    if (typeof window.requestAnimationFrame === 'function') window.requestAnimationFrame(placeBelowFullscreen);
+    else placeBelowFullscreen();
+  }
+
+  placeBelowFullscreen();
+  window.addEventListener('resize', schedulePlacement);
+  window.addEventListener('orientationchange', schedulePlacement);
+  document.addEventListener('fullscreenchange', schedulePlacement);
+})();
+
+</script>
+<script id="ycd-donate-realign">
+(function () {
+  function kick() { try { window.dispatchEvent(new Event('resize')); } catch (e) {} }
+  window.addEventListener('load', function () { kick(); setTimeout(kick, 180); setTimeout(kick, 600); });
+  if (document.readyState === 'complete') { kick(); setTimeout(kick, 180); setTimeout(kick, 600); }
+})();
+</script>
+<script id="ycd-donate-desktop-left">
+(function () {
+  function place() {
+    if (window.matchMedia('(max-width: 900px)').matches) return;
+    var fs = document.querySelector('#fsBtn');
+    var dock = document.getElementById('ycd-lesson-donate-dock');
+    if (!fs || !dock) return;
+    var r = fs.getBoundingClientRect();
+    if (r.width <= 0) return;
+    dock.style.top = Math.round(r.top + (r.height - 44) / 2) + 'px';
+    dock.style.right = Math.round(window.innerWidth - r.left + 10) + 'px';
+  }
+  function later() { setTimeout(place, 60); setTimeout(place, 320); }
+  window.addEventListener('resize', later);
+  window.addEventListener('orientationchange', later);
+  document.addEventListener('fullscreenchange', later);
+  document.addEventListener('webkitfullscreenchange', later);
+  window.addEventListener('load', later);
+  [0, 120, 420, 950, 1700, 2600].forEach(function (t) { setTimeout(place, t); });
+})();
+</script>
+</body>
+</html>

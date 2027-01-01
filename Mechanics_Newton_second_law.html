@@ -1,0 +1,2504 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>牛頓第二定律｜滑車與砝碼</title>
+<meta name="description" content="牛頓第二定律的滑車與砝碼實驗。切換質量固定或力量固定，以動畫觀察加速度，並查看 v–t 圖與多次實驗累積的 F–a、a–m 統計圖。">
+<meta name="theme-color" content="#f5efe3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23118d88'/%3E%3Crect x='12' y='21' width='32' height='18' rx='6' fill='%23fffaf0'/%3E%3Ccircle cx='21' cy='44' r='6' fill='%2319232d'/%3E%3Ccircle cx='37' cy='44' r='6' fill='%2319232d'/%3E%3Ccircle cx='52' cy='24' r='7' fill='%23e29a2e'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f5efe3;
+  --paper:#fffaf0;
+  --paper-soft:#fffdf7;
+  --ink:#19232d;
+  --ink-soft:#53636b;
+  --line:#1d2832;
+  --muted:#7a878c;
+  --teal:#118d88;
+  --teal-dark:#0c716d;
+  --amber:#e29a2e;
+  --amber-dark:#b57312;
+  --coral:#d9614a;
+  --blue:#3d76d4;
+  --sans:"Noto Sans TC","Microsoft JhengHei","PingFang TC","Heiti TC",sans-serif;
+  --num:"Bahnschrift","Aptos","Segoe UI","Microsoft JhengHei",sans-serif;
+  --toolbar-space:170px;
+}
+*{box-sizing:border-box;}
+[hidden]{display:none!important;}
+html{-webkit-text-size-adjust:100%;}
+html,body{height:100%;}
+body{
+  margin:0;
+  min-height:100vh;
+  min-height:100dvh;
+  color:var(--ink);
+  font-family:var(--sans);
+  line-height:1.4;
+  background:
+    radial-gradient(circle at 1px 1px, rgba(25,35,45,.06) 1px, transparent 1.5px) 0 0 / 26px 26px,
+    linear-gradient(180deg,#f8f3e9 0%,#f3ecdf 100%);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+button,input{font:inherit;}
+button{-webkit-tap-highlight-color:transparent;}
+canvas{display:block;}
+::selection{background:rgba(226,154,46,.28);}
+:focus-visible{outline:3px solid #1b7fd6;outline-offset:3px;}
+.sr-only{
+  position:absolute!important;
+  width:1px!important;
+  height:1px!important;
+  padding:0!important;
+  margin:-1px!important;
+  overflow:hidden!important;
+  clip:rect(0,0,0,0)!important;
+  white-space:nowrap!important;
+  border:0!important;
+}
+
+/* ---------- page frame ---------- */
+.app{
+  width:100%;
+  height:100vh;
+  height:100dvh;
+  min-height:0;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  padding:clamp(10px,1.6vh,16px) clamp(12px,1.7vw,24px) clamp(12px,1.8vh,18px);
+}
+.topbar{
+  flex:0 0 auto;
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px 16px;
+  padding-right:var(--toolbar-space);
+  min-width:0;
+}
+h1{
+  margin:0;
+  flex:0 0 auto;
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:clamp(23px,2.1vw,32px);
+  font-weight:900;
+  line-height:1.15;
+  letter-spacing:.045em;
+  white-space:nowrap;
+}
+
+/* ---------- two experiment modes ---------- */
+.mode-switch{
+  flex:0 0 auto;
+  display:flex;
+  gap:8px;
+}
+.mode-btn{
+  min-width:116px;
+  height:44px;
+  padding:0 18px;
+  border:1.5px solid var(--line);
+  border-radius:14px;
+  background:var(--paper);
+  color:var(--ink);
+  font-size:16px;
+  font-weight:800;
+  letter-spacing:.035em;
+  line-height:1.1;
+  white-space:nowrap;
+  cursor:pointer;
+  box-shadow:2px 2px 0 rgba(11,22,32,.18);
+  transition:background .16s ease, color .16s ease, transform .12s ease, box-shadow .12s ease;
+}
+.mode-btn:hover:not(.is-active){background:#f4ead8;}
+.mode-btn:active{transform:translate(1px,1px); box-shadow:1px 1px 0 rgba(11,22,32,.18);}
+.mode-btn.is-active{
+  background:var(--ink);
+  border-color:var(--ink);
+  color:var(--paper);
+  box-shadow:1px 1px 0 rgba(11,22,32,.2);
+}
+
+/* ---------- mass adjustment box ---------- */
+.mass-box{
+  flex:0 1 444px;
+  min-width:0;
+  margin-left:auto;
+  display:flex;
+  align-items:stretch;
+  gap:18px;
+  padding:8px 14px 9px;
+  border:1.5px solid var(--line);
+  border-radius:16px;
+  background:var(--paper);
+  box-shadow:3px 3px 0 rgba(11,22,32,.15);
+}
+.mass-item{
+  flex:1 1 0;
+  min-width:0;
+}
+.mass-head{
+  display:flex;
+  align-items:baseline;
+  gap:7px;
+  min-width:0;
+  margin-bottom:5px;
+}
+.mass-head label{
+  flex:0 0 auto;
+  color:#2f424d;
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:.025em;
+  line-height:1.2;
+  white-space:nowrap;
+}
+.mass-head output{
+  margin-left:auto;
+  color:#142b36;
+  font-family:var(--num);
+  font-size:17px;
+  font-weight:700;
+  line-height:1;
+  letter-spacing:.01em;
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+.lock-pill{
+  flex:0 0 auto;
+  padding:2px 6px;
+  border:1px solid rgba(17,141,136,.25);
+  border-radius:999px;
+  background:rgba(17,141,136,.10);
+  color:var(--teal-dark);
+  font-size:10px;
+  font-weight:800;
+  line-height:1.35;
+  letter-spacing:.04em;
+  white-space:nowrap;
+}
+.mass-item.is-locked .mass-head label,
+.mass-item.is-locked .mass-head output{opacity:.5;}
+.mass-range{
+  --accent:var(--teal);
+  --fill:50%;
+  display:block;
+  width:100%;
+  height:28px;
+  margin:0;
+  padding:0;
+  border:0;
+  background:transparent;
+  cursor:pointer;
+  -webkit-appearance:none;
+  appearance:none;
+  touch-action:pan-y;
+}
+.cart-range{--accent:var(--teal);}
+.weight-range{--accent:var(--amber);}
+.mass-range:disabled{opacity:.48; cursor:not-allowed;}
+.mass-range:focus-visible{border-radius:10px;}
+.mass-range::-webkit-slider-runnable-track{
+  height:10px;
+  box-sizing:border-box;
+  border:1.5px solid var(--line);
+  border-radius:999px;
+  background:linear-gradient(to right, var(--accent) 0 var(--fill), #e9e1d4 var(--fill) 100%);
+}
+.mass-range::-webkit-slider-thumb{
+  -webkit-appearance:none;
+  appearance:none;
+  width:22px;
+  height:22px;
+  margin-top:-6px;
+  border:1.5px solid var(--line);
+  border-radius:50%;
+  background:var(--paper-soft);
+  box-shadow:2px 2px 0 rgba(11,22,32,.2);
+  cursor:pointer;
+}
+.mass-range:disabled::-webkit-slider-thumb{cursor:not-allowed;}
+.mass-range::-moz-range-track{
+  height:10px;
+  border:1.5px solid var(--line);
+  border-radius:999px;
+  background:#e9e1d4;
+}
+.mass-range::-moz-range-progress{
+  height:10px;
+  border-radius:999px;
+  background:var(--accent);
+}
+.mass-range::-moz-range-thumb{
+  width:22px;
+  height:22px;
+  border:1.5px solid var(--line);
+  border-radius:50%;
+  background:var(--paper-soft);
+  box-shadow:2px 2px 0 rgba(11,22,32,.2);
+  cursor:pointer;
+}
+.mass-range:disabled::-moz-range-thumb{cursor:not-allowed;}
+
+/* ---------- stage + small charts ---------- */
+.stage-card{
+  position:relative;
+  flex:1 1 0;
+  min-height:0;
+  overflow:hidden;
+  border:1.5px solid var(--line);
+  border-radius:24px;
+  background:var(--paper);
+  box-shadow:5px 5px 0 rgba(11,22,32,.13);
+}
+.stage-view{
+  position:absolute;
+  inset:0;
+  cursor:pointer;
+}
+#stageCanvas{width:100%; height:100%;}
+.graphs{
+  position:absolute;
+  left:16px;
+  bottom:14px;
+  z-index:2;
+  display:flex;
+  gap:10px;
+  pointer-events:none;
+}
+.graph-card{
+  position:relative;
+  width:clamp(190px,18vw,260px);
+  margin:0;
+  padding:7px 10px 5px;
+  border:1.5px solid var(--line);
+  border-radius:14px;
+  background:var(--paper);
+  box-shadow:3px 3px 0 rgba(11,22,32,.18);
+  appearance:none;
+  -webkit-appearance:none;
+  color:var(--ink);
+  font:inherit;
+  text-align:left;
+  cursor:zoom-in;
+  pointer-events:auto;
+  transition:border-color .15s ease, background .15s ease, transform .12s ease, box-shadow .12s ease;
+}
+.graph-card:hover{
+  border-color:var(--teal-dark);
+  background:var(--paper-soft);
+}
+.graph-card:active{
+  transform:translate(1px,1px);
+  box-shadow:2px 2px 0 rgba(11,22,32,.18);
+}
+.graph-title{
+  display:block;
+  margin:0 18px 1px 0;
+  color:var(--ink);
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.035em;
+  line-height:1.35;
+}
+.graph-zoom{
+  position:absolute;
+  top:8px;
+  right:8px;
+  width:14px;
+  height:14px;
+  display:grid;
+  place-items:center;
+  color:rgba(83,99,107,.62);
+  pointer-events:none;
+  transition:color .15s ease;
+}
+.graph-card:hover .graph-zoom,
+.graph-card:focus-visible .graph-zoom{color:var(--teal-dark);}
+.graph-zoom svg{
+  display:block;
+  width:14px;
+  height:14px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:2.2;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.graph-canvas{
+  display:block;
+  position:relative;
+  width:100%;
+  height:96px;
+}
+.graph-canvas canvas{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+}
+
+/* ---------- compact / stacked layout ---------- */
+@media (max-width:900px){
+  html,body{height:auto;}
+  .app{
+    height:auto;
+    min-height:100dvh;
+    padding:max(10px,env(safe-area-inset-top,0px)) 12px calc(14px + env(safe-area-inset-bottom,0px));
+    gap:10px;
+  }
+  .topbar{
+    padding-right:0;
+    padding-top:4px;
+    gap:18px 12px;
+  }
+  h1{
+    flex:1 1 100%;
+    font-size:clamp(23px,5vw,30px);
+  }
+  .mode-switch{
+    flex:1 1 100%;
+    width:100%;
+  }
+  .mode-btn{
+    flex:1 1 0;
+    min-width:0;
+    height:44px;
+    padding:0 10px;
+    font-size:16px;
+  }
+  .mass-box{
+    flex:1 1 100%;
+    width:100%;
+    margin-left:0;
+    gap:16px;
+    padding:8px 12px 10px;
+  }
+  .stage-card{
+    flex:0 0 auto;
+    display:flex;
+    flex-direction:column;
+    height:auto;
+    border-radius:20px;
+  }
+  .stage-view{
+    position:relative;
+    inset:auto;
+    flex:0 0 auto;
+    height:clamp(260px,46vh,430px);
+  }
+  .graphs{
+    position:static;
+    width:100%;
+    padding:0 10px 10px;
+    gap:8px;
+    pointer-events:auto;
+  }
+  .graph-card{
+    flex:1 1 0;
+    width:auto;
+    min-width:0;
+    padding:6px 8px 4px;
+    border-radius:12px;
+    box-shadow:2px 2px 0 rgba(11,22,32,.16);
+  }
+  .graph-title{font-size:11.5px;}
+  .graph-canvas{height:78px;}
+}
+
+@media (max-width:520px){
+  .app{padding-left:10px; padding-right:10px; gap:8px;}
+  .topbar{gap:18px 10px; padding-top:4px;}
+  h1{font-size:23px; letter-spacing:.04em;}
+  .mode-switch{gap:6px;}
+  .mode-btn{height:43px; padding:0 6px; font-size:15px; border-radius:13px;}
+  .mass-box{gap:12px; padding:7px 10px 9px; border-radius:14px;}
+  .mass-head{gap:5px; margin-bottom:4px;}
+  .mass-head label{font-size:12px;}
+  .mass-head output{font-size:15px;}
+  .mass-range{height:30px;}
+  .mass-range::-webkit-slider-runnable-track{height:11px;}
+  .mass-range::-webkit-slider-thumb{width:25px; height:25px; margin-top:-7px;}
+  .mass-range::-moz-range-track{height:11px;}
+  .mass-range::-moz-range-thumb{width:25px; height:25px;}
+  .stage-card{border-radius:18px;}
+  .stage-view{height:clamp(250px,46vh,400px);}
+  .graphs{padding:0 8px 8px; gap:6px;}
+  .graph-card{padding:5px 7px 3px; border-radius:11px;}
+  .graph-canvas{height:72px;}
+}
+
+@media (max-width:360px){
+  .app{padding-left:8px; padding-right:8px;}
+  .mass-box{gap:10px; padding-left:8px; padding-right:8px;}
+  .mass-head label{font-size:11.5px; letter-spacing:.01em;}
+  .mass-head output{font-size:14px;}
+  .graph-canvas{height:68px;}
+}
+
+@media (max-width:360px) and (max-height:620px){
+  .stage-view{height:clamp(200px,39vh,280px);}
+  .graph-canvas{height:58px;}
+}
+
+body.chart-open{overflow:hidden;}
+.chart-dialog{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  max-width:none;
+  max-height:none;
+  margin:0;
+  padding:0;
+  border:0;
+  background:transparent;
+  color:var(--ink);
+  overflow:visible;
+}
+.chart-dialog[open]{display:grid; place-items:center;}
+.chart-dialog::backdrop{
+  background:rgba(12,22,30,.62);
+  backdrop-filter:blur(3px);
+}
+.chart-panel{
+  width:min(960px, calc(100vw - 32px));
+  height:min(78dvh, 700px);
+  max-height:calc(100dvh - 24px);
+  min-height:0;
+  display:flex;
+  flex-direction:column;
+  padding:clamp(12px,2vw,22px) clamp(12px,2vw,24px) clamp(12px,2vw,20px);
+  border:2px solid var(--line);
+  border-radius:24px;
+  background:linear-gradient(180deg,#fffdf7,#fffaf0);
+  box-shadow:8px 8px 0 rgba(11,22,32,.22), 0 24px 70px rgba(8,18,26,.35);
+  overscroll-behavior:contain;
+}
+.chart-panel-head{
+  flex:0 0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:clamp(6px,1.2vh,12px);
+}
+.chart-panel-title{
+  margin:0;
+  color:var(--ink);
+  font-size:clamp(19px,2.2vw,29px);
+  font-weight:800;
+  letter-spacing:.035em;
+  line-height:1.25;
+}
+.chart-close{
+  flex:0 0 auto;
+  width:44px;
+  height:44px;
+  padding:0;
+  display:grid;
+  place-items:center;
+  appearance:none;
+  -webkit-appearance:none;
+  border:1.5px solid var(--line);
+  border-radius:12px;
+  background:#fffdf7;
+  color:#19232d;
+  box-shadow:3px 3px 0 rgba(11,22,32,.18);
+  cursor:pointer;
+  touch-action:manipulation;
+  transition:background .15s ease, transform .12s ease, box-shadow .12s ease;
+}
+.chart-close:hover{background:#f4ead8;}
+.chart-close:active{
+  transform:translate(1px,1px);
+  box-shadow:2px 2px 0 rgba(11,22,32,.18);
+}
+.chart-close svg{
+  display:block;
+  width:20px;
+  height:20px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:2.4;
+  stroke-linecap:round;
+}
+.chart-panel-canvas{
+  position:relative;
+  flex:1 1 auto;
+  min-height:0;
+}
+.chart-big-canvas{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+}
+
+@media (max-width:520px){
+  .chart-panel{
+    width:calc(100vw - 16px);
+    padding:10px 10px 12px;
+    border-radius:18px;
+  }
+  .chart-panel-head{margin-bottom:6px;}
+  .chart-panel-title{font-size:clamp(18px,4.8vw,22px);}
+  .chart-close{width:40px; height:40px; border-radius:11px;}
+  .chart-close svg{width:18px; height:18px;}
+}
+
+@media (max-height:450px){
+  .chart-panel{
+    height:calc(100dvh - 16px);
+    max-height:calc(100dvh - 16px);
+    padding-top:8px;
+    padding-bottom:8px;
+    border-radius:16px;
+  }
+  .chart-panel-head{margin-bottom:2px;}
+  .chart-panel-title{font-size:17px;}
+  .chart-close{width:38px; height:38px; border-radius:10px;}
+  .chart-close svg{width:17px; height:17px;}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    transition-duration:.01ms!important;
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <h1>牛頓第二定律</h1>
+    <div class="mode-switch" role="group" aria-label="實驗模式">
+      <button class="mode-btn is-active" id="modeMass" type="button" aria-pressed="true">質量固定</button>
+      <button class="mode-btn" id="modeForce" type="button" aria-pressed="false">力量固定</button>
+    </div>
+    <div class="mass-box" role="group" aria-label="質量調整">
+      <div class="mass-item" id="cartItem">
+        <div class="mass-head">
+          <label for="cartMass">滑車質量</label>
+          <output id="cartMassOut" for="cartMass">0.80 kg</output>
+        </div>
+        <input class="mass-range cart-range" id="cartMass" type="range" min="0.4" max="0.9" step="0.1" value="0.8" aria-label="滑車質量，公斤">
+      </div>
+      <div class="mass-item" id="weightItem">
+        <div class="mass-head">
+          <label for="weightMass">砝碼質量</label>
+          <span class="lock-pill" id="weightLock" hidden>固定</span>
+          <output id="weightMassOut" for="weightMass">0.20 kg</output>
+        </div>
+        <input class="mass-range weight-range" id="weightMass" type="range" min="0.1" max="0.6" step="0.1" value="0.2" aria-label="砝碼質量，公斤">
+      </div>
+    </div>
+  </header>
+
+  <main class="stage-card" id="stageCard">
+    <div class="stage-view" id="stageView">
+      <canvas id="stageCanvas" role="img" title="點一下畫面重新播放" aria-label="滑車被懸吊砝碼拉動的實驗動畫；點擊畫面可重播"></canvas>
+    </div>
+    <div class="graphs" aria-label="實驗圖表，點一下可放大">
+      <button class="graph-card" id="vtZoom" type="button" aria-label="放大 v–t 圖" aria-haspopup="dialog" aria-controls="chartDialog" title="點一下放大">
+        <span class="graph-title">v–t 圖</span>
+        <span class="graph-canvas"><canvas id="vtCanvas" role="img" aria-label="速度對時間圖"></canvas></span>
+        <span class="graph-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></span>
+      </button>
+      <button class="graph-card" id="statsZoom" type="button" aria-label="放大 F–a 統計圖" aria-haspopup="dialog" aria-controls="chartDialog" title="點一下放大">
+        <span class="graph-title" id="statsCaption">F–a 統計圖</span>
+        <span class="graph-canvas"><canvas id="statsCanvas" role="img" aria-label="固定質量模式的 F–a 統計圖"></canvas></span>
+        <span class="graph-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></span>
+      </button>
+    </div>
+  </main>
+</div>
+
+<dialog class="chart-dialog" id="chartDialog" aria-labelledby="chartDialogTitle">
+  <div class="chart-panel">
+    <div class="chart-panel-head">
+      <h2 class="chart-panel-title" id="chartDialogTitle">v–t 圖</h2>
+      <button class="chart-close" id="chartDialogClose" type="button" aria-label="關閉放大圖表">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="chart-panel-canvas">
+      <canvas class="chart-big-canvas" id="bigVtCanvas" role="img" aria-label="放大的 v–t 速度對時間圖"></canvas>
+      <canvas class="chart-big-canvas" id="bigStatsCanvas" role="img" aria-label="放大的 F–a 統計圖" hidden></canvas>
+    </div>
+  </div>
+</dialog>
+
+<div id="yc-author-credit" role="note" aria-label="作者：昱成自然" style="position:fixed!important;left:auto!important;top:auto!important;right:max(10px, env(safe-area-inset-right))!important;bottom:var(--yc-credit-bottom, max(10px, env(safe-area-inset-bottom)))!important;z-index:2147483647!important;display:block!important;visibility:visible!important;opacity:.9!important;pointer-events:none!important;user-select:none!important;-webkit-user-select:none!important;margin:0!important;padding:4px 11px!important;border:1px solid rgba(255,255,255,.35)!important;border-radius:999px!important;background:rgba(15,23,42,.72)!important;color:#fff!important;font-family:'Noto Sans TC','Microsoft JhengHei','PingFang TC',sans-serif!important;font-size:12px!important;font-weight:600!important;line-height:1.5!important;letter-spacing:.5px!important;text-align:left!important;text-decoration:none!important;text-transform:none!important;white-space:nowrap!important;width:auto!important;height:auto!important;max-width:none!important;min-width:0!important;min-height:0!important;overflow:visible!important;float:none!important;transform:none!important;box-shadow:0 2px 10px rgba(0,0,0,.28)!important;box-sizing:border-box!important;text-indent:0!important;direction:ltr!important;">作者：昱成自然</div>
+
+<script>
+(() => {
+'use strict';
+
+/* ============================================================
+   Minimal Newton's second law lab — model
+   ============================================================ */
+const G = 10;
+const TRAVEL_M = 0.9;
+const PLAYBACK = 0.5;
+
+const BASE_CART_MASS = 0.4;
+const DISC_MASS = 0.1;
+const TOTAL_FIXED_MASS = 1.0;
+const CART_MIN = 0.4;
+const CART_MAX = 0.9;
+const WEIGHT_MIN = 0.1;
+const WEIGHT_MAX = 0.6;
+
+// Fixed-force mode uses its own data set; fixed-mass mode keeps the values above.
+const FORCE_WEIGHT_MASS = 0.2;          // hanging mass: F = 2.0 N when g = 10 m/s²
+const FORCE_CART_MIN = 0.1;
+const FORCE_CART_MAX = 1.3;
+const FORCE_CART_STEP = 0.2;            // 0.1 kg cart + up to six 0.2 kg weights
+const FORCE_BASE_CART_MASS = 0.1;
+const FORCE_DISC_MASS = 0.2;
+const FORCE_DEFAULT_CART_MASS = 0.1;
+
+const state = {
+  mode: 'mass',          // 'mass' | 'force'
+  cartMass: 0.8,         // cart + weights on the cart
+  weightMass: 0.2,       // hanging weights
+  // Each mode remembers its own settings when switching back and forth.
+  massCartMass: 0.8,
+  massWeightMass: 0.2,
+  forceCartMass: FORCE_DEFAULT_CART_MASS,
+  currentT: 0,
+  tEnd: 0,
+  acceleration: 0,
+  force: 0,
+  totalMass: 0,
+  running: false,
+  completed: false,
+  ready: false,
+  samples: [],
+  // Completed experiments, one point per finished run.
+  series: {
+    mass: [],   // fixed mass: F–a
+    force: [],  // fixed force: a–m
+  },
+  // Hanging mass that the fixed-force a–m series belongs to.
+  forceSeriesWeight: null,
+};
+
+function round1(value) {
+  return Math.round(value * 10) / 10;
+}
+
+function clamp(value, lo, hi) {
+  return Math.max(lo, Math.min(hi, value));
+}
+
+function computeKinematics(cartMass, weightMass, mode) {
+  const forceMode = mode === 'force';
+  const totalMass = cartMass + weightMass;
+  const force = weightMass * G;
+  const acceleration = force / totalMass;
+  const tEnd = Math.sqrt((2 * TRAVEL_M) / acceleration);
+  const vEnd = acceleration * tEnd;
+  const cartDiscs = forceMode
+    ? Math.max(0, Math.round((cartMass - FORCE_BASE_CART_MASS) / FORCE_DISC_MASS))
+    : Math.max(0, Math.round((cartMass - BASE_CART_MASS) / DISC_MASS));
+  const hangingDiscs = Math.round(weightMass / DISC_MASS);
+  return {
+    cartMass,
+    weightMass,
+    totalMass,
+    force,
+    acceleration,
+    tEnd,
+    vEnd,
+    cartDiscs,
+    hangingDiscs,
+  };
+}
+
+function currentKinematics() {
+  return computeKinematics(state.cartMass, state.weightMass, state.mode);
+}
+
+function syncStateKinematics() {
+  const n = currentKinematics();
+  state.acceleration = n.acceleration;
+  state.force = n.force;
+  state.totalMass = n.totalMass;
+  state.tEnd = n.tEnd;
+  return n;
+}
+
+function cartFloorForWeight(weightMass) {
+  return round1(TOTAL_FIXED_MASS - weightMass);
+}
+
+function weightForCart(cartMass) {
+  return round1(TOTAL_FIXED_MASS - cartMass);
+}
+
+function roundRectPath(ctx, x, y, w, h, r) {
+  const rr = Array.isArray(r) ? r : [r, r, r, r];
+  const [tl, tr, br, bl] = rr.map((v) => Math.min(Math.max(v, 0), Math.abs(w) / 2, Math.abs(h) / 2));
+  ctx.beginPath();
+  ctx.moveTo(x + tl, y);
+  ctx.lineTo(x + w - tr, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + tr);
+  ctx.lineTo(x + w, y + h - br);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - br, y + h);
+  ctx.lineTo(x + bl, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - bl);
+  ctx.lineTo(x, y + tl);
+  ctx.quadraticCurveTo(x, y, x + tl, y);
+  ctx.closePath();
+}
+
+function fmtMass(v) {
+  return v.toFixed(2);
+}
+
+/* ============================================================
+   Light laboratory scene
+   ============================================================ */
+const stageBitmap = { canvas: null, ctx: null, W: 0, H: 0, dpr: 1 };
+const STAGE_SANS = '"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif';
+const STAGE_NUM = '"Bahnschrift","Segoe UI",sans-serif';
+
+function stageRoundRect(ctx, x, y, w, h, r) {
+  roundRectPath(ctx, x, y, w, h, r);
+}
+
+function stageDisc(ctx, x, y, w, h, u) {
+  const r = Math.min(h * 0.38, w * 0.2);
+  ctx.save();
+  ctx.fillStyle = 'rgba(53,43,25,.18)';
+  stageRoundRect(ctx, x + 1.2 * u, y + 1.5 * u, w, h, r);
+  ctx.fill();
+  const g = ctx.createLinearGradient(x, 0, x + w, 0);
+  g.addColorStop(0, '#8e631d');
+  g.addColorStop(.12, '#c18a32');
+  g.addColorStop(.34, '#f2cd71');
+  g.addColorStop(.48, '#fae8ad');
+  g.addColorStop(.64, '#e1aa43');
+  g.addColorStop(.86, '#a36c20');
+  g.addColorStop(1, '#765016');
+  ctx.fillStyle = g;
+  stageRoundRect(ctx, x, y, w, h, r);
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(60,40,14,.7)';
+  ctx.lineWidth = Math.max(.8, 1.05 * u);
+  ctx.stroke();
+  ctx.strokeStyle = 'rgba(255,247,213,.7)';
+  ctx.lineWidth = Math.max(.7, .9 * u);
+  ctx.beginPath();
+  ctx.moveTo(x + r * 1.2, y + h * .22);
+  ctx.lineTo(x + w - r * 1.2, y + h * .22);
+  ctx.stroke();
+  ctx.strokeStyle = 'rgba(88,55,15,.4)';
+  ctx.beginPath();
+  ctx.moveTo(x + r, y + h * .81);
+  ctx.lineTo(x + w - r, y + h * .81);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function stageStack(ctx, cx, topY, count, width, discH, u) {
+  for (let i = 0; i < count; i++) {
+    stageDisc(ctx, cx - width / 2, topY + i * discH, width, discH * .88, u);
+  }
+}
+
+function stageArrowHead(ctx, x, y, angle, size) {
+  ctx.beginPath();
+  ctx.moveTo(x, y);
+  ctx.lineTo(x - Math.cos(angle - .5) * size, y - Math.sin(angle - .5) * size);
+  ctx.lineTo(x - Math.cos(angle + .5) * size, y - Math.sin(angle + .5) * size);
+  ctx.closePath();
+  ctx.fill();
+}
+
+function getStageGeometry(W, H, kin) {
+  const u = Math.max(.32, Math.min(W / 760, H / 500));
+  const cartW = 160 * u;
+  const cartH = 58 * u;
+  const wheelR = 14 * u;
+  const pulleyR = 25 * u;
+  const discH = 9 * u;
+  const hangerHalf = 36 * u;
+  const travelPx = Math.min(W * .28, H * .52);
+  const gapAfter = Math.max(64 * u, W * .06);
+  const startLeft = (W - (cartW + travelPx + gapAfter + pulleyR + hangerHalf)) / 2;
+  const finishX = startLeft + cartW + travelPx;
+  const pulleyX = finishX + gapAfter;
+  const pulleyYBase = 0;
+  const trackTop = Math.max(H * .275, 140 * u);
+  const railH = Math.max(8, 10 * u);
+  const bodyBottom = trackTop - wheelR * 1.15;
+  const bodyTop = bodyBottom - cartH;
+  const stringY = bodyTop + cartH * .55;
+  const pulleyY = stringY + pulleyR;
+  const hangerTopStart = pulleyY + pulleyR + 6 * u;
+  const hangerX = pulleyX + pulleyR;
+  const railX0 = startLeft - Math.max(30 * u, W * .02);
+  const railX1 = finishX + gapAfter * .58;
+  const benchY = H * .865;
+  const benchLeft = W * .025;
+  const benchRight = hangerX - hangerHalf - Math.max(16 * u, W * .01);
+  const benchH = Math.max(9, 13 * u);
+  const wheelCenterY = trackTop - wheelR;
+  return {
+    W, H, u, cartW, cartH, wheelR, pulleyR, discH, hangerHalf, travelPx,
+    gapAfter, startLeft, finishX, pulleyX, pulleyYBase, trackTop, railH,
+    bodyBottom, bodyTop, stringY, pulleyY, hangerTopStart, hangerX,
+    railX0, railX1, benchY, benchLeft, benchRight, benchH, wheelCenterY,
+  };
+}
+
+function drawStageBackdrop(ctx, W, H, u) {
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, '#e9f6f4');
+  g.addColorStop(.56, '#f1f8f4');
+  g.addColorStop(1, '#fbf7ee');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+
+  let rg = ctx.createRadialGradient(W * .83, H * .16, 0, W * .83, H * .16, W * .48);
+  rg.addColorStop(0, 'rgba(17,141,136,.10)');
+  rg.addColorStop(.58, 'rgba(17,141,136,.025)');
+  rg.addColorStop(1, 'rgba(17,141,136,0)');
+  ctx.fillStyle = rg;
+  ctx.fillRect(0, 0, W, H);
+
+  rg = ctx.createRadialGradient(W * .16, H * .92, 0, W * .16, H * .92, W * .48);
+  rg.addColorStop(0, 'rgba(226,154,46,.09)');
+  rg.addColorStop(1, 'rgba(226,154,46,0)');
+  ctx.fillStyle = rg;
+  ctx.fillRect(0, 0, W, H);
+
+  ctx.save();
+  ctx.strokeStyle = 'rgba(25,35,45,.045)';
+  ctx.lineWidth = 1;
+  const step = Math.max(36, 52 * u);
+  for (let x = step * .8; x < W; x += step) {
+    ctx.beginPath();
+    ctx.moveTo(x, 0);
+    ctx.lineTo(x, H);
+    ctx.stroke();
+  }
+  for (let y = step * .9; y < H; y += step) {
+    ctx.beginPath();
+    ctx.moveTo(0, y);
+    ctx.lineTo(W, y);
+    ctx.stroke();
+  }
+
+  ctx.strokeStyle = 'rgba(17,141,136,.11)';
+  ctx.lineWidth = Math.max(1.3, 1.8 * u);
+  const cx = W * .76;
+  const cy = H * .30;
+  for (const k of [.26, .41, .57]) {
+    ctx.beginPath();
+    ctx.arc(cx, cy, Math.min(W, H) * k, Math.PI * 1.04, Math.PI * 1.82);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawBench(ctx, geom) {
+  const { W, H, u, benchY, benchLeft, benchRight, benchH } = geom;
+  ctx.save();
+  ctx.fillStyle = 'rgba(31,44,51,.12)';
+  stageRoundRect(ctx, benchLeft + 4 * u, benchY + benchH + 4 * u, benchRight - benchLeft - 8 * u, 11 * u, 6 * u);
+  ctx.fill();
+  const g = ctx.createLinearGradient(0, benchY, 0, benchY + benchH);
+  g.addColorStop(0, '#f2e2c4');
+  g.addColorStop(.28, '#e7d2ae');
+  g.addColorStop(.7, '#d7bd93');
+  g.addColorStop(1, '#c6a97e');
+  ctx.fillStyle = g;
+  stageRoundRect(ctx, benchLeft, benchY, benchRight - benchLeft, benchH, Math.max(4, 5 * u));
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(29,40,50,.55)';
+  ctx.lineWidth = Math.max(.8, 1.1 * u);
+  ctx.stroke();
+  ctx.strokeStyle = 'rgba(255,250,236,.86)';
+  ctx.lineWidth = Math.max(.8, 1.2 * u);
+  ctx.beginPath();
+  ctx.moveTo(benchLeft + 8 * u, benchY + 1.6 * u);
+  ctx.lineTo(benchRight - 8 * u, benchY + 1.6 * u);
+  ctx.stroke();
+  ctx.strokeStyle = 'rgba(118,85,42,.16)';
+  ctx.lineWidth = 1;
+  for (let i = 1; i <= 2; i++) {
+    const yy = benchY + benchH * (.34 + i * .21);
+    ctx.beginPath();
+    ctx.moveTo(benchLeft + 14 * u, yy);
+    ctx.bezierCurveTo(W * .25, yy + 1.4 * u, W * .48, yy - 1.2 * u, benchRight - 12 * u, yy + .3 * u);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawSupport(ctx, x, geom) {
+  const { u, railH, trackTop, benchY } = geom;
+  const postW = Math.max(8, 11 * u);
+  const baseH = Math.max(4, 6 * u);
+  const baseW = Math.max(28, 62 * u);
+  const postTop = trackTop + railH - u;
+  const postBottom = benchY - baseH * .6;
+  ctx.save();
+  const g = ctx.createLinearGradient(x - postW / 2, 0, x + postW / 2, 0);
+  g.addColorStop(0, '#5c7078');
+  g.addColorStop(.26, '#c6d4d7');
+  g.addColorStop(.5, '#f5f9fa');
+  g.addColorStop(.74, '#9fb0b5');
+  g.addColorStop(1, '#4f636b');
+  ctx.fillStyle = g;
+  stageRoundRect(ctx, x - postW / 2, postTop, postW, postBottom - postTop, Math.min(4 * u, postW / 2));
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(29,40,50,.58)';
+  ctx.lineWidth = Math.max(.7, 1 * u);
+  ctx.stroke();
+
+  ctx.fillStyle = 'rgba(33,43,48,.16)';
+  stageRoundRect(ctx, x - baseW / 2 + 2 * u, benchY - baseH + 2.5 * u, baseW, baseH, 3 * u);
+  ctx.fill();
+  const bg = ctx.createLinearGradient(0, benchY - baseH, 0, benchY);
+  bg.addColorStop(0, '#d9e4e6');
+  bg.addColorStop(.45, '#8d9fa4');
+  bg.addColorStop(1, '#5b6e75');
+  ctx.fillStyle = bg;
+  stageRoundRect(ctx, x - baseW / 2, benchY - baseH, baseW, baseH, 3 * u);
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(29,40,50,.5)';
+  ctx.lineWidth = Math.max(.7, 1 * u);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawTrack(ctx, geom) {
+  const { u, trackTop, railH, railX0, railX1 } = geom;
+  ctx.save();
+  ctx.fillStyle = 'rgba(29,40,50,.10)';
+  stageRoundRect(ctx, railX0 + 4 * u, trackTop + railH + 4 * u, railX1 - railX0 - 8 * u, 6 * u, 3 * u);
+  ctx.fill();
+  const g = ctx.createLinearGradient(0, trackTop, 0, trackTop + railH);
+  g.addColorStop(0, '#fbfdfd');
+  g.addColorStop(.18, '#dbe6e8');
+  g.addColorStop(.55, '#9eb1b6');
+  g.addColorStop(.86, '#62767e');
+  g.addColorStop(1, '#45575f');
+  ctx.fillStyle = g;
+  stageRoundRect(ctx, railX0, trackTop, railX1 - railX0, railH, Math.min(5 * u, railH / 2));
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(29,40,50,.72)';
+  ctx.lineWidth = Math.max(1, 1.3 * u);
+  ctx.stroke();
+  ctx.strokeStyle = 'rgba(255,255,255,.8)';
+  ctx.lineWidth = Math.max(.7, 1.1 * u);
+  ctx.beginPath();
+  ctx.moveTo(railX0 + 8 * u, trackTop + 1.7 * u);
+  ctx.lineTo(railX1 - 8 * u, trackTop + 1.7 * u);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawPulley(ctx, geom, angle) {
+  const { u, pulleyX, pulleyY, pulleyR: r, railX1, trackTop, railH } = geom;
+  ctx.save();
+  const armX = railX1 - 2 * u;
+  const armY = trackTop + railH * .46;
+  ctx.strokeStyle = 'rgba(40,54,61,.65)';
+  ctx.lineWidth = Math.max(4, 7 * u);
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(armX + 1.2 * u, armY + 1.5 * u);
+  ctx.lineTo(pulleyX + 1.2 * u, pulleyY + 1.5 * u);
+  ctx.stroke();
+  const armG = ctx.createLinearGradient(armX, armY, pulleyX, pulleyY);
+  armG.addColorStop(0, '#a9b9be');
+  armG.addColorStop(.5, '#edf3f4');
+  armG.addColorStop(1, '#71878e');
+  ctx.strokeStyle = armG;
+  ctx.lineWidth = Math.max(2.6, 4.6 * u);
+  ctx.beginPath();
+  ctx.moveTo(armX, armY);
+  ctx.lineTo(pulleyX, pulleyY);
+  ctx.stroke();
+
+  ctx.save();
+  ctx.shadowColor = 'rgba(29,40,50,.28)';
+  ctx.shadowBlur = 9 * u;
+  ctx.shadowOffsetY = 3 * u;
+  ctx.fillStyle = '#33454d';
+  ctx.beginPath();
+  ctx.arc(pulleyX, pulleyY, r, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+
+  const rimG = ctx.createLinearGradient(pulleyX - r, pulleyY - r, pulleyX + r, pulleyY + r);
+  rimG.addColorStop(0, '#ffffff');
+  rimG.addColorStop(.28, '#d4e0e2');
+  rimG.addColorStop(.6, '#93a6ac');
+  rimG.addColorStop(1, '#50636b');
+  ctx.fillStyle = rimG;
+  ctx.beginPath();
+  ctx.arc(pulleyX, pulleyY, r, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(29,40,50,.78)';
+  ctx.lineWidth = Math.max(1, 1.3 * u);
+  ctx.stroke();
+
+  const faceR = r * .72;
+  const faceG = ctx.createRadialGradient(pulleyX - faceR * .3, pulleyY - faceR * .35, 1, pulleyX, pulleyY, faceR);
+  faceG.addColorStop(0, '#2da39d');
+  faceG.addColorStop(.6, '#167c79');
+  faceG.addColorStop(1, '#0d5f5f');
+  ctx.fillStyle = faceG;
+  ctx.beginPath();
+  ctx.arc(pulleyX, pulleyY, faceR, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(245,251,250,.7)';
+  ctx.lineWidth = Math.max(.7, 1 * u);
+  ctx.stroke();
+
+  ctx.save();
+  ctx.translate(pulleyX, pulleyY);
+  ctx.rotate(angle);
+  ctx.strokeStyle = 'rgba(245,250,247,.9)';
+  ctx.lineWidth = Math.max(1.2, r * .115);
+  ctx.lineCap = 'round';
+  for (let i = 0; i < 6; i++) {
+    const a = (i * Math.PI) / 3;
+    ctx.beginPath();
+    ctx.moveTo(Math.cos(a) * r * .24, Math.sin(a) * r * .24);
+    ctx.lineTo(Math.cos(a) * r * .59, Math.sin(a) * r * .59);
+    ctx.stroke();
+  }
+  ctx.fillStyle = '#ffd277';
+  ctx.beginPath();
+  ctx.arc(r * .56, 0, Math.max(1.2, r * .06), 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+
+  const hubG = ctx.createRadialGradient(pulleyX - r * .08, pulleyY - r * .1, 1, pulleyX, pulleyY, r * .24);
+  hubG.addColorStop(0, '#ffffff');
+  hubG.addColorStop(.45, '#cbd8da');
+  hubG.addColorStop(1, '#76878d');
+  ctx.fillStyle = hubG;
+  ctx.beginPath();
+  ctx.arc(pulleyX, pulleyY, r * .23, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(29,40,50,.55)';
+  ctx.stroke();
+  ctx.fillStyle = '#31464e';
+  ctx.beginPath();
+  ctx.arc(pulleyX, pulleyY, r * .085, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawString(ctx, geom, cartFrontX, hangerTop) {
+  const { u, stringY, pulleyX, pulleyY, pulleyR, hangerX } = geom;
+  const path = (oy = 0, ox = 0) => {
+    ctx.beginPath();
+    ctx.moveTo(cartFrontX + ox, stringY + oy);
+    ctx.lineTo(pulleyX + ox, stringY + oy);
+    ctx.arc(pulleyX + ox, pulleyY + oy, pulleyR, -Math.PI / 2, 0, false);
+    ctx.lineTo(hangerX + ox, hangerTop + oy);
+  };
+  ctx.save();
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.strokeStyle = 'rgba(29,40,50,.16)';
+  ctx.lineWidth = Math.max(2.8, 4.1 * u);
+  path(1.8 * u, 1.2 * u);
+  ctx.stroke();
+  ctx.strokeStyle = '#33464e';
+  ctx.lineWidth = Math.max(1.6, 2.3 * u);
+  path(0, 0);
+  ctx.stroke();
+  ctx.strokeStyle = 'rgba(255,255,255,.48)';
+  ctx.lineWidth = Math.max(.55, .8 * u);
+  path(-.5 * u, -.3 * u);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawHanger(ctx, geom, kin, hangerTop) {
+  const { u, hangerX, discH, hangerHalf } = geom;
+  const stackW = hangerHalf * 2;
+  const stackTop = hangerTop + 9 * u;
+  const stackH = kin.hangingDiscs * discH;
+  const rodBottom = stackTop + stackH + 4 * u;
+  ctx.save();
+  // hook and rod
+  ctx.strokeStyle = 'rgba(29,40,50,.32)';
+  ctx.lineWidth = Math.max(2, 3 * u);
+  ctx.beginPath();
+  ctx.moveTo(hangerX + 1.6 * u, hangerTop + 7 * u);
+  ctx.lineTo(hangerX + 1.6 * u, rodBottom + 1.5 * u);
+  ctx.stroke();
+  ctx.strokeStyle = '#8fa3a9';
+  ctx.lineWidth = Math.max(1.4, 2.1 * u);
+  ctx.beginPath();
+  ctx.moveTo(hangerX, hangerTop + 5 * u);
+  ctx.lineTo(hangerX, rodBottom);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(hangerX, hangerTop + 4.2 * u, Math.max(2.2, 3.2 * u), Math.PI * .9, Math.PI * 2.12, false);
+  ctx.stroke();
+  // discs
+  stageStack(ctx, hangerX, stackTop, kin.hangingDiscs, stackW, discH, u);
+  // rod front
+  const rodG = ctx.createLinearGradient(hangerX - 2 * u, 0, hangerX + 2 * u, 0);
+  rodG.addColorStop(0, 'rgba(92,111,119,.8)');
+  rodG.addColorStop(.45, 'rgba(250,252,252,.96)');
+  rodG.addColorStop(1, 'rgba(111,130,137,.8)');
+  ctx.strokeStyle = rodG;
+  ctx.lineWidth = Math.max(1, 2.2 * u);
+  ctx.beginPath();
+  ctx.moveTo(hangerX, stackTop);
+  ctx.lineTo(hangerX, stackTop + stackH);
+  ctx.stroke();
+  // bottom tray
+  const plateW = stackW * 1.12;
+  const plateH = Math.max(2.4, 4 * u);
+  const plateY = stackTop + stackH + 1.5 * u;
+  ctx.fillStyle = 'rgba(29,40,50,.18)';
+  stageRoundRect(ctx, hangerX - plateW / 2 + 1.2 * u, plateY + 1.5 * u, plateW, plateH, plateH / 2);
+  ctx.fill();
+  const plateG = ctx.createLinearGradient(hangerX - plateW / 2, 0, hangerX + plateW / 2, 0);
+  plateG.addColorStop(0, '#8fa1a7');
+  plateG.addColorStop(.48, '#f5f9fa');
+  plateG.addColorStop(1, '#81949b');
+  ctx.fillStyle = plateG;
+  stageRoundRect(ctx, hangerX - plateW / 2, plateY, plateW, plateH, plateH / 2);
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(29,40,50,.45)';
+  ctx.lineWidth = Math.max(.7, .9 * u);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawCart(ctx, geom, kin, cartLeft) {
+  const { u, cartW, cartH, wheelR, trackTop, wheelCenterY, bodyTop, bodyBottom, discH } = geom;
+  const centerX = cartLeft + cartW / 2;
+  // shadow on rail
+  ctx.save();
+  ctx.fillStyle = 'rgba(22,37,43,.16)';
+  ctx.beginPath();
+  ctx.ellipse(centerX, trackTop + 5 * u, cartW * .46, 5.5 * u, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+
+  // wheels
+  for (const dx of [-cartW * .29, cartW * .29]) {
+    const wx = centerX + dx;
+    ctx.save();
+    ctx.fillStyle = 'rgba(27,42,48,.2)';
+    ctx.beginPath();
+    ctx.arc(wx + 1.4 * u, wheelCenterY + 1.5 * u, wheelR, 0, Math.PI * 2);
+    ctx.fill();
+    const tireG = ctx.createRadialGradient(wx - wheelR * .35, wheelCenterY - wheelR * .4, 1, wx, wheelCenterY, wheelR);
+    tireG.addColorStop(0, '#617680');
+    tireG.addColorStop(.48, '#2e414a');
+    tireG.addColorStop(1, '#14242c');
+    ctx.fillStyle = tireG;
+    ctx.beginPath();
+    ctx.arc(wx, wheelCenterY, wheelR, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(17,29,35,.75)';
+    ctx.lineWidth = Math.max(.8, 1.1 * u);
+    ctx.stroke();
+    ctx.fillStyle = '#dbe6e8';
+    ctx.beginPath();
+    ctx.arc(wx, wheelCenterY, wheelR * .58, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(29,40,50,.55)';
+    ctx.stroke();
+    ctx.save();
+    ctx.translate(wx, wheelCenterY);
+    ctx.rotate(geom.wheelAngle);
+    ctx.strokeStyle = '#60757d';
+    ctx.lineWidth = Math.max(.8, 1.25 * u);
+    ctx.lineCap = 'round';
+    for (let i = 0; i < 4; i++) {
+      const a = (i * Math.PI) / 2 + Math.PI / 4;
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(a) * wheelR * .16, Math.sin(a) * wheelR * .16);
+      ctx.lineTo(Math.cos(a) * wheelR * .47, Math.sin(a) * wheelR * .47);
+      ctx.stroke();
+    }
+    ctx.restore();
+    ctx.fillStyle = '#334952';
+    ctx.beginPath();
+    ctx.arc(wx, wheelCenterY, wheelR * .18, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // body
+  ctx.save();
+  const bodyG = ctx.createLinearGradient(0, bodyTop, 0, bodyBottom);
+  bodyG.addColorStop(0, '#45c7bc');
+  bodyG.addColorStop(.24, '#1fa39d');
+  bodyG.addColorStop(.72, '#117d7c');
+  bodyG.addColorStop(1, '#0a6067');
+  ctx.fillStyle = bodyG;
+  stageRoundRect(ctx, cartLeft, bodyTop, cartW, cartH, Math.max(8, 12 * u));
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(16,38,44,.8)';
+  ctx.lineWidth = Math.max(1, 1.5 * u);
+  ctx.stroke();
+
+  const deckH = Math.max(3.5, 5.5 * u);
+  const deckG = ctx.createLinearGradient(0, bodyTop, 0, bodyTop + deckH);
+  deckG.addColorStop(0, 'rgba(215,255,246,.8)');
+  deckG.addColorStop(1, 'rgba(21,112,113,.7)');
+  ctx.fillStyle = deckG;
+  stageRoundRect(ctx, cartLeft + cartW * .08, bodyTop - deckH * .2, cartW * .84, deckH, deckH / 2);
+  ctx.fill();
+
+  ctx.strokeStyle = 'rgba(218,255,248,.6)';
+  ctx.lineWidth = Math.max(.8, 1.2 * u);
+  ctx.beginPath();
+  ctx.moveTo(cartLeft + cartW * .14, bodyTop + 2.2 * u);
+  ctx.lineTo(cartLeft + cartW * .86, bodyTop + 2.2 * u);
+  ctx.stroke();
+  ctx.fillStyle = 'rgba(255,195,83,.95)';
+  stageRoundRect(ctx, cartLeft + cartW * .16, bodyTop + cartH * .67, cartW * .68, Math.max(2.2, 3.5 * u), 2 * u);
+  ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,.5)';
+  ctx.beginPath();
+  ctx.arc(cartLeft + cartW * .12, bodyTop + cartH * .33, Math.max(1.1, 1.8 * u), 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+
+  // weights on the cart
+  const stackW = 72 * u;
+  const deckBaseY = bodyTop - 2.6 * u;
+  const stackTop = deckBaseY - kin.cartDiscs * discH;
+  stageStack(ctx, centerX, stackTop, kin.cartDiscs, stackW, discH, u);
+}
+
+function drawStageMotion(ctx, geom, cartLeft, ratio) {
+  if (!(ratio > .015)) return;
+  ctx.save();
+  ctx.lineCap = 'round';
+  const baseY = geom.bodyTop + geom.cartH * .45;
+  const lines = [
+    { y: -.2, len: 54, alpha: .2 },
+    { y: .02, len: 78, alpha: .14 },
+    { y: .24, len: 46, alpha: .12 },
+  ];
+  for (const l of lines) {
+    const x2 = cartLeft - 10 * geom.u;
+    const x1 = x2 - l.len * geom.u * (.35 + ratio * .65);
+    ctx.strokeStyle = `rgba(17,141,136,${l.alpha * ratio})`;
+    ctx.lineWidth = Math.max(1.1, 1.8 * geom.u);
+    ctx.beginPath();
+    ctx.moveTo(x1, baseY + l.y * geom.cartH);
+    ctx.lineTo(x2, baseY + l.y * geom.cartH);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawStage() {
+  const { ctx, W, H, dpr } = stageBitmap;
+  if (!ctx || W < 2 || H < 2) return;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+
+  const kin = computeKinematics(state.cartMass, state.weightMass, state.mode);
+  const geom = getStageGeometry(W, H, kin);
+  const t = state.currentT;
+  const frac = kin.tEnd > 0 ? clamp((kin.acceleration * t * t) / (2 * TRAVEL_M), 0, 1) : 0;
+  const cartLeft = geom.startLeft + geom.travelPx * frac;
+  const cartFrontX = cartLeft + geom.cartW;
+  const hangerTop = geom.hangerTopStart + geom.travelPx * frac;
+  geom.wheelAngle = (geom.travelPx * frac) / geom.wheelR;
+  geom.pulleyAngle = (geom.travelPx * frac) / geom.pulleyR;
+
+  drawStageBackdrop(ctx, W, H, geom.u);
+  drawBench(ctx, geom);
+  drawSupport(ctx, geom.railX0 + (geom.railX1 - geom.railX0) * .27, geom);
+  drawSupport(ctx, geom.railX0 + (geom.railX1 - geom.railX0) * .78, geom);
+  drawTrack(ctx, geom);
+  drawPulley(ctx, geom, geom.pulleyAngle);
+  drawString(ctx, geom, cartFrontX, hangerTop);
+  drawHanger(ctx, geom, kin, hangerTop);
+
+  if (state.running) {
+    const ratio = kin.tEnd > 0 ? clamp(t / kin.tEnd, 0, 1) : 0;
+    drawStageMotion(ctx, geom, cartLeft, ratio);
+  }
+  drawCart(ctx, geom, kin, cartLeft);
+}
+
+/* ============================================================
+   Charts: live v–t, the cumulative experiment plot
+   (F–a for fixed mass, a–m for fixed force), and their enlarged views.
+   ============================================================ */
+const vtBitmap = { canvas: null, ctx: null, W: 0, H: 0, dpr: 1, large: false };
+const statsBitmap = { canvas: null, ctx: null, W: 0, H: 0, dpr: 1, large: false };
+const bigVtBitmap = { canvas: null, ctx: null, W: 0, H: 0, dpr: 1, large: true };
+const bigStatsBitmap = { canvas: null, ctx: null, W: 0, H: 0, dpr: 1, large: true };
+
+const CHART_T_MAX = 1.5;
+const CHART_V_MAX = 4.0;
+const CHART_A_MAX = 7.0;
+const STATS_F_MAX = 7.0;
+const STATS_M_MIN = 0.2;
+const STATS_M_MAX = 1.6;
+
+function chartLayout(ctx, W, H, large) {
+  if (large) {
+    const k = clamp(W / 760, 0.82, 1.25);
+    const left = Math.round(44 * k + 6);
+    const right = Math.round(18 * k);
+    const top = Math.round(34 * k);
+    const bottom = Math.round(30 * k);
+    return {
+      compact: false,
+      large: true,
+      x0: left,
+      x1: W - right,
+      y0: H - bottom,
+      y1: top,
+      plotW: Math.max(1, W - left - right),
+      plotH: Math.max(1, H - top - bottom),
+      tickFont: 18 * k,
+      unitFont: 16 * k,
+      tickPad: Math.round(7 * k),
+      tickShift: 2 * k,
+      xLabelGap: Math.round(7 * k),
+      labelTop: 2,
+      gridWidth: 1.3,
+      axisWidth: 1.6,
+      traceWidth: 3.4,
+      traceDot: 6,
+      pointR: 7,
+      pointStroke: 2.2,
+    };
+  }
+  const compact = W < 160;
+  const left = compact ? 26 : 30;
+  const right = 8;
+  const top = compact ? 16 : 18;
+  const bottom = compact ? 15 : 16;
+  return {
+    compact,
+    large: false,
+    x0: left,
+    x1: W - right,
+    y0: H - bottom,
+    y1: top,
+    plotW: Math.max(1, W - left - right),
+    plotH: Math.max(1, H - top - bottom),
+    tickFont: compact ? 8.5 : 9.5,
+    unitFont: compact ? 8 : 9,
+    tickPad: 4,
+    tickShift: .4,
+    xLabelGap: 4,
+    labelTop: 1,
+    gridWidth: 1,
+    axisWidth: 1.1,
+    traceWidth: 2,
+    traceDot: compact ? 2.5 : 2.8,
+    pointR: compact ? 2.7 : 3.2,
+    pointStroke: compact ? 1.1 : 1.4,
+  };
+}
+
+function chartLine(ctx, lay, xMax, yMax, valueAt, t, color) {
+  if (!(t > 0)) return;
+  const mapX = (v) => lay.x0 + (v / xMax) * lay.plotW;
+  const mapY = (v) => lay.y0 - (v / yMax) * lay.plotH;
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(lay.x0, lay.y1, lay.plotW, lay.plotH);
+  ctx.clip();
+  const g = ctx.createLinearGradient(0, lay.y1, 0, lay.y0);
+  g.addColorStop(0, 'rgba(17,141,136,.18)');
+  g.addColorStop(1, 'rgba(17,141,136,.015)');
+  ctx.fillStyle = g;
+  ctx.beginPath();
+  ctx.moveTo(mapX(0), lay.y0);
+  ctx.lineTo(mapX(0), mapY(valueAt(0)));
+  ctx.lineTo(mapX(t), mapY(valueAt(t)));
+  ctx.lineTo(mapX(t), lay.y0);
+  ctx.closePath();
+  ctx.fill();
+  ctx.strokeStyle = color;
+  ctx.lineWidth = lay.traceWidth;
+  ctx.lineJoin = 'round';
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  const steps = 20;
+  for (let i = 0; i <= steps; i++) {
+    const tt = (t * i) / steps;
+    const yy = valueAt(tt);
+    if (i === 0) ctx.moveTo(mapX(tt), mapY(yy));
+    else ctx.lineTo(mapX(tt), mapY(yy));
+  }
+  ctx.stroke();
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(mapX(t), mapY(valueAt(t)), lay.traceDot, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawAxes(ctx, lay, mapX, mapY, xTicks, yTicks, xLabel, opts) {
+  const tickFont = `${lay.tickFont}px ${STAGE_NUM}`;
+  const unitFont = `${lay.unitFont}px ${STAGE_SANS}`;
+
+  ctx.save();
+  ctx.lineWidth = lay.gridWidth;
+  ctx.strokeStyle = 'rgba(29,40,50,.08)';
+  const xGridTicks = opts.gridFromFirstX ? xTicks : xTicks.slice(1);
+  for (const x of xGridTicks) {
+    const px = mapX(x);
+    ctx.beginPath();
+    ctx.moveTo(px, lay.y0);
+    ctx.lineTo(px, lay.y1);
+    ctx.stroke();
+  }
+  for (const y of yTicks.slice(1)) {
+    const py = mapY(y);
+    ctx.beginPath();
+    ctx.moveTo(lay.x0, py);
+    ctx.lineTo(lay.x1, py);
+    ctx.stroke();
+  }
+
+  ctx.strokeStyle = 'rgba(29,40,50,.52)';
+  ctx.lineWidth = lay.axisWidth;
+  ctx.beginPath();
+  ctx.moveTo(lay.x0, lay.y1);
+  ctx.lineTo(lay.x0, lay.y0);
+  ctx.lineTo(lay.x1, lay.y0);
+  ctx.stroke();
+
+  ctx.fillStyle = 'rgba(70,86,94,.88)';
+  ctx.font = tickFont;
+  ctx.textAlign = 'right';
+  ctx.textBaseline = 'middle';
+  for (const y of yTicks) {
+    ctx.fillText(String(y), lay.x0 - lay.tickPad, mapY(y) + lay.tickShift);
+  }
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'top';
+  for (const x of xTicks) {
+    ctx.fillText(opts.formatX ? opts.formatX(x) : String(x), mapX(x), lay.y0 + lay.xLabelGap);
+  }
+
+  ctx.fillStyle = 'rgba(82,96,103,.9)';
+  ctx.font = unitFont;
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'top';
+  ctx.fillText(opts.yLabel, lay.x0 - 1, lay.labelTop);
+  ctx.textAlign = 'right';
+  ctx.fillText(xLabel, lay.x1, lay.labelTop);
+  ctx.restore();
+}
+
+function drawMiniChart(view) {
+  const { ctx, W, H, dpr } = view;
+  if (!ctx || W < 2 || H < 2) return;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  const lay = chartLayout(ctx, W, H, !!view.large);
+  const xTicks = [0, 0.5, 1, 1.5];
+  const yTicks = [0, 2, 4];
+  const mapX = (v) => lay.x0 + (v / CHART_T_MAX) * lay.plotW;
+  const mapY = (v) => lay.y0 - (v / CHART_V_MAX) * lay.plotH;
+
+  drawAxes(ctx, lay, mapX, mapY, xTicks, yTicks, 't (s)', { yLabel: 'v (m/s)' });
+  chartLine(ctx, lay, CHART_T_MAX, CHART_V_MAX, (tt) => state.acceleration * tt, state.currentT, '#0f8c86');
+}
+
+function drawStatsChart(view) {
+  const { ctx, W, H, dpr } = view;
+  if (!ctx || W < 2 || H < 2) return;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+
+  const lay = chartLayout(ctx, W, H, !!view.large);
+  const fixedMass = state.mode === 'mass';
+  const xTicks = fixedMass ? [0, 2, 4, 6] : [0.4, 0.8, 1.2, 1.6];
+  const yTicks = [0, 2, 4, 6];
+  const mapX = fixedMass
+    ? (v) => lay.x0 + (v / STATS_F_MAX) * lay.plotW
+    : (v) => lay.x0 + ((v - STATS_M_MIN) / (STATS_M_MAX - STATS_M_MIN)) * lay.plotW;
+  const mapY = (v) => lay.y0 - (v / CHART_A_MAX) * lay.plotH;
+
+  drawAxes(ctx, lay, mapX, mapY, xTicks, yTicks, fixedMass ? 'F (N)' : 'm (kg)', {
+    yLabel: 'a (m/s²)',
+    formatX: fixedMass ? null : (v) => v.toFixed(1),
+    gridFromFirstX: !fixedMass,
+  });
+
+  const points = state.series[fixedMass ? 'mass' : 'force'];
+  if (!points.length) return;
+
+  const xValue = fixedMass ? (p) => p.F : (p) => p.m;
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(lay.x0, lay.y1, lay.plotW, lay.plotH);
+  ctx.clip();
+  ctx.lineWidth = lay.pointStroke;
+  ctx.strokeStyle = '#fffaf0';
+  for (const p of points) {
+    ctx.beginPath();
+    ctx.arc(mapX(xValue(p)), mapY(p.a), lay.pointR, 0, Math.PI * 2);
+    ctx.fillStyle = '#d65e48';
+    ctx.fill();
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawCharts() {
+  drawMiniChart(vtBitmap);
+  drawStatsChart(statsBitmap);
+}
+
+/* ============================================================
+   UI wiring, coupling rules and animation loop
+   ============================================================ */
+const els = {};
+let rafId = 0;
+let stageGeometryCache = null;
+let enlargedChart = null;
+let chartZoomOpener = null;
+
+function cacheElements() {
+  const ids = [
+    'modeMass', 'modeForce',
+    'cartMass', 'weightMass', 'cartMassOut', 'weightMassOut',
+    'cartItem', 'weightItem', 'weightLock',
+    'stageCard', 'stageView', 'stageCanvas', 'vtCanvas', 'statsCanvas', 'statsCaption',
+    'vtZoom', 'statsZoom', 'chartDialog', 'chartDialogClose', 'chartDialogTitle',
+    'bigVtCanvas', 'bigStatsCanvas',
+  ];
+  for (const id of ids) els[id] = document.getElementById(id);
+}
+
+function initBitmaps() {
+  stageBitmap.canvas = els.stageCanvas;
+  stageBitmap.ctx = els.stageCanvas.getContext('2d');
+  vtBitmap.canvas = els.vtCanvas;
+  vtBitmap.ctx = els.vtCanvas.getContext('2d');
+  statsBitmap.canvas = els.statsCanvas;
+  statsBitmap.ctx = els.statsCanvas.getContext('2d');
+  bigVtBitmap.canvas = els.bigVtCanvas;
+  bigVtBitmap.ctx = els.bigVtCanvas.getContext('2d');
+  bigStatsBitmap.canvas = els.bigStatsCanvas;
+  bigStatsBitmap.ctx = els.bigStatsCanvas.getContext('2d');
+}
+
+function resizeBitmap(view) {
+  if (!view.canvas) return false;
+  const rect = view.canvas.getBoundingClientRect();
+  const cssW = Math.max(1, rect.width);
+  const cssH = Math.max(1, rect.height);
+  const dpr = Math.min(3, window.devicePixelRatio || 1);
+  const pw = Math.max(1, Math.round(cssW * dpr));
+  const ph = Math.max(1, Math.round(cssH * dpr));
+  const changed = view.canvas.width !== pw || view.canvas.height !== ph || view.W !== cssW || view.H !== cssH || view.dpr !== dpr;
+  if (changed) {
+    view.canvas.width = pw;
+    view.canvas.height = ph;
+    view.W = cssW;
+    view.H = cssH;
+    view.dpr = dpr;
+  }
+  return changed;
+}
+
+function resizeAll() {
+  resizeBitmap(stageBitmap);
+  resizeBitmap(vtBitmap);
+  resizeBitmap(statsBitmap);
+  resizeBitmap(bigVtBitmap);
+  resizeBitmap(bigStatsBitmap);
+}
+
+function drawAll() {
+  drawStage();
+  drawCharts();
+  drawEnlargedChart();
+}
+
+function updateFill(input, value, min, max) {
+  const pct = clamp(((value - min) / (max - min)) * 100, 0, 100);
+  input.style.setProperty('--fill', `${pct.toFixed(2)}%`);
+}
+
+function cartRangeForMode(mode) {
+  return mode === 'force'
+    ? { min: FORCE_CART_MIN, max: FORCE_CART_MAX, step: FORCE_CART_STEP }
+    : { min: CART_MIN, max: CART_MAX, step: 0.1 };
+}
+
+function updateUI() {
+  const n = syncStateKinematics();
+  const isForce = state.mode === 'force';
+  const cartRange = cartRangeForMode(state.mode);
+  document.body.dataset.mode = state.mode;
+  els.modeMass.classList.toggle('is-active', !isForce);
+  els.modeForce.classList.toggle('is-active', isForce);
+  els.modeMass.setAttribute('aria-pressed', String(!isForce));
+  els.modeForce.setAttribute('aria-pressed', String(isForce));
+
+  els.cartMass.min = String(cartRange.min);
+  els.cartMass.max = String(cartRange.max);
+  els.cartMass.step = String(cartRange.step);
+  els.cartMass.value = state.cartMass.toFixed(1);
+  els.weightMass.value = state.weightMass.toFixed(1);
+  els.cartMassOut.textContent = `${fmtMass(state.cartMass)} kg`;
+  els.weightMassOut.textContent = `${fmtMass(state.weightMass)} kg`;
+  updateFill(els.cartMass, state.cartMass, cartRange.min, cartRange.max);
+  updateFill(els.weightMass, state.weightMass, WEIGHT_MIN, WEIGHT_MAX);
+  els.weightMass.disabled = isForce;
+  els.weightItem.classList.toggle('is-locked', isForce);
+  els.weightLock.hidden = !isForce;
+  if (isForce) {
+    els.weightItem.title = `力量固定模式：懸吊砝碼固定為 ${fmtMass(FORCE_WEIGHT_MASS)} 公斤，力量 ${fmtMass(FORCE_WEIGHT_MASS * G)} 牛頓。`;
+  } else {
+    els.weightItem.removeAttribute('title');
+  }
+  els.stageCanvas.setAttribute(
+    'aria-label',
+    `滑車質量 ${fmtMass(state.cartMass)} 公斤、砝碼質量 ${fmtMass(state.weightMass)} 公斤；${isForce ? '力量固定' : '質量固定'}模式。點擊畫面可重播。`
+  );
+  els.statsCaption.textContent = isForce ? 'a–m 統計圖' : 'F–a 統計圖';
+  els.statsCanvas.setAttribute(
+    'aria-label',
+    isForce
+      ? '固定力量模式：a–m 統計圖，每次實驗完成後標出總質量與加速度的對應點。'
+      : '固定質量模式：F–a 統計圖，每次實驗完成後標出力量與加速度的對應點。'
+  );
+  els.statsZoom.setAttribute('aria-label', isForce ? '放大 a–m 統計圖' : '放大 F–a 統計圖');
+}
+
+function stopRun() {
+  if (rafId) {
+    cancelAnimationFrame(rafId);
+    rafId = 0;
+  }
+  state.running = false;
+  state.completed = false;
+  state.currentT = 0;
+  state.samples = [];
+}
+
+function applyModeConstraint(mode) {
+  if (mode === 'mass') {
+    state.cartMass = clamp(round1(TOTAL_FIXED_MASS - state.weightMass), CART_MIN, CART_MAX);
+  }
+}
+
+function setMode(mode) {
+  if (mode !== 'mass' && mode !== 'force') return;
+  if (mode !== state.mode) {
+    if (state.mode === 'mass') {
+      state.massCartMass = state.cartMass;
+      state.massWeightMass = state.weightMass;
+      state.cartMass = clamp(round1(state.forceCartMass), FORCE_CART_MIN, FORCE_CART_MAX);
+      state.weightMass = FORCE_WEIGHT_MASS;
+    } else {
+      state.forceCartMass = state.cartMass;
+      state.cartMass = state.massCartMass;
+      state.weightMass = state.massWeightMass;
+    }
+    state.mode = mode;
+  }
+  if (mode === 'mass') {
+    applyModeConstraint(mode);
+    state.massCartMass = state.cartMass;
+    state.massWeightMass = state.weightMass;
+  }
+  stopRun();
+  updateUI();
+  drawAll();
+  startRun();
+}
+
+function startRun() {
+  if (rafId) {
+    cancelAnimationFrame(rafId);
+    rafId = 0;
+  }
+  const n = syncStateKinematics();
+  state.running = true;
+  state.completed = false;
+  state.currentT = 0;
+  state.startedAt = performance.now();
+  state.samples = [{ t: 0, v: 0, a: n.acceleration }];
+  drawAll();
+  rafId = requestAnimationFrame(tick);
+}
+
+function tick(now) {
+  if (!state.running) return;
+  const n = currentKinematics();
+  const elapsed = Math.max(0, (now - state.startedAt) / 1000);
+  const t = Math.min(state.tEnd, elapsed * PLAYBACK);
+  state.currentT = t;
+  while (state.samples.length * 0.1 <= t + 1e-9 && state.samples.length * 0.1 < state.tEnd - 1e-9) {
+    const ts = state.samples.length * 0.1;
+    state.samples.push({ t: ts, v: n.acceleration * ts, a: n.acceleration });
+  }
+  drawStage();
+  drawCharts();
+  drawEnlargedChart();
+  if (t >= state.tEnd - 1e-9) {
+    finishRun();
+    return;
+  }
+  rafId = requestAnimationFrame(tick);
+}
+
+function finishRun() {
+  const n = currentKinematics();
+  state.currentT = state.tEnd;
+  const last = state.samples[state.samples.length - 1];
+  if (!last || last.t < state.tEnd - 1e-7) {
+    state.samples.push({ t: state.tEnd, v: n.acceleration * state.tEnd, a: n.acceleration });
+  }
+  state.running = false;
+  state.completed = true;
+  rafId = 0;
+  recordRunPoint(n);
+  drawAll();
+}
+
+function drawEnlargedChart() {
+  if (!enlargedChart || !els.chartDialog || !els.chartDialog.open) return;
+  if (enlargedChart === 'vt') drawMiniChart(bigVtBitmap);
+  else drawStatsChart(bigStatsBitmap);
+}
+
+function openChartZoom(kind) {
+  if (kind !== 'vt' && kind !== 'stats') return;
+  const dialog = els.chartDialog;
+  if (!dialog) return;
+  const isForce = state.mode === 'force';
+  enlargedChart = kind;
+  chartZoomOpener = kind === 'vt' ? els.vtZoom : els.statsZoom;
+  const title = kind === 'vt' ? 'v–t 圖' : (isForce ? 'a–m 統計圖' : 'F–a 統計圖');
+  els.chartDialogTitle.textContent = title;
+  els.bigVtCanvas.hidden = kind !== 'vt';
+  els.bigStatsCanvas.hidden = kind !== 'stats';
+  els.bigStatsCanvas.setAttribute(
+    'aria-label',
+    isForce
+      ? '放大的 a–m 統計圖，每次實驗完成後標出總質量與加速度的對應點。'
+      : '放大的 F–a 統計圖，每次實驗完成後標出力量與加速度的對應點。'
+  );
+  document.body.classList.add('chart-open');
+  if (typeof dialog.showModal === 'function') {
+    if (!dialog.open) dialog.showModal();
+  } else {
+    dialog.setAttribute('open', '');
+  }
+  els.chartDialogClose.focus({ preventScroll: true });
+  const active = kind === 'vt' ? bigVtBitmap : bigStatsBitmap;
+  resizeBitmap(active);
+  drawEnlargedChart();
+  requestAnimationFrame(() => {
+    if (!dialog.open || enlargedChart !== kind) return;
+    resizeBitmap(active);
+    drawEnlargedChart();
+  });
+}
+
+function handleZoomClosed() {
+  document.body.classList.remove('chart-open');
+  enlargedChart = null;
+  const opener = chartZoomOpener;
+  chartZoomOpener = null;
+  if (opener) requestAnimationFrame(() => opener.focus({ preventScroll: true }));
+}
+
+function closeChartZoom() {
+  const dialog = els.chartDialog;
+  if (!dialog) return;
+  if (typeof dialog.close === 'function') {
+    if (dialog.open) dialog.close();
+  } else {
+    dialog.removeAttribute('open');
+    handleZoomClosed();
+  }
+}
+
+function recordRunPoint(kin) {
+  state.series[state.mode].push({
+    F: kin.force,
+    m: kin.totalMass,
+    a: kin.acceleration,
+  });
+  if (state.mode === 'force') state.forceSeriesWeight = FORCE_WEIGHT_MASS;
+}
+
+function handleSliderInput(which) {
+  if (which === 'weight' && (state.mode === 'force' || els.weightMass.disabled)) return;
+  stopRun();
+  if (which === 'cart') {
+    const range = cartRangeForMode(state.mode);
+    const cart = clamp(round1(Number(els.cartMass.value)), range.min, range.max);
+    state.cartMass = cart;
+    if (state.mode === 'mass') {
+      state.weightMass = weightForCart(cart);
+      state.massCartMass = cart;
+      state.massWeightMass = state.weightMass;
+    } else {
+      state.forceCartMass = cart;
+    }
+  } else {
+    const weight = clamp(round1(Number(els.weightMass.value)), WEIGHT_MIN, WEIGHT_MAX);
+    state.weightMass = weight;
+    state.cartMass = clamp(round1(TOTAL_FIXED_MASS - weight), CART_MIN, CART_MAX);
+    state.massCartMass = state.cartMass;
+    state.massWeightMass = weight;
+  }
+  updateUI();
+  drawAll();
+}
+
+function handleSliderChange(which) {
+  if (which === 'weight' && (state.mode === 'force' || els.weightMass.disabled)) return;
+  handleSliderInput(which);
+  startRun();
+}
+
+function attachEvents() {
+  els.modeMass.addEventListener('click', () => setMode('mass'));
+  els.modeForce.addEventListener('click', () => setMode('force'));
+  els.cartMass.addEventListener('input', () => handleSliderInput('cart'));
+  els.cartMass.addEventListener('change', () => handleSliderChange('cart'));
+  els.weightMass.addEventListener('input', () => handleSliderInput('weight'));
+  els.weightMass.addEventListener('change', () => handleSliderChange('weight'));
+  els.stageView.addEventListener('click', () => startRun());
+  els.vtZoom.addEventListener('click', () => openChartZoom('vt'));
+  els.statsZoom.addEventListener('click', () => openChartZoom('stats'));
+  els.chartDialogClose.addEventListener('click', closeChartZoom);
+  els.chartDialog.addEventListener('click', (event) => {
+    if (event.target === els.chartDialog) closeChartZoom();
+  });
+  els.chartDialog.addEventListener('close', handleZoomClosed);
+}
+
+function setupCanvasObservers() {
+  if (typeof ResizeObserver !== 'undefined') {
+    const views = new Map([
+      [els.stageCanvas, stageBitmap],
+      [els.vtCanvas, vtBitmap],
+      [els.statsCanvas, statsBitmap],
+      [els.bigVtCanvas, bigVtBitmap],
+      [els.bigStatsCanvas, bigStatsBitmap],
+    ]);
+    const ro = new ResizeObserver((entries) => {
+      let changed = false;
+      for (const entry of entries) {
+        const view = views.get(entry.target);
+        if (view && resizeBitmap(view)) changed = true;
+      }
+      if (changed) drawAll();
+    });
+    for (const canvas of views.keys()) ro.observe(canvas);
+  }
+  window.addEventListener('resize', () => {
+    resizeAll();
+    drawAll();
+  });
+}
+
+function exposeDebug() {
+  window.newtonLab = {
+    getState() {
+      const n = currentKinematics();
+      return {
+        mode: state.mode,
+        cartMass: state.cartMass,
+        weightMass: state.weightMass,
+        massCartMass: state.massCartMass,
+        massWeightMass: state.massWeightMass,
+        forceCartMass: state.forceCartMass,
+        totalMass: state.totalMass,
+        force: state.force,
+        acceleration: state.acceleration,
+        tEnd: state.tEnd,
+        playback: PLAYBACK,
+        running: state.running,
+        completed: state.completed,
+        currentT: state.currentT,
+        samples: state.samples.map((s) => ({ ...s })),
+        series: {
+          mass: state.series.mass.map((p) => ({ ...p })),
+          force: state.series.force.map((p) => ({ ...p })),
+        },
+        forceSeriesWeight: state.forceSeriesWeight,
+        enlargedChart,
+        cartDiscs: n.cartDiscs,
+        hangingDiscs: n.hangingDiscs,
+      };
+    },
+    constants: {
+      G, TRAVEL_M, PLAYBACK,
+      BASE_CART_MASS, DISC_MASS, TOTAL_FIXED_MASS,
+      CART_MIN, CART_MAX, WEIGHT_MIN, WEIGHT_MAX,
+      FORCE_WEIGHT_MASS, FORCE_CART_MIN, FORCE_CART_MAX, FORCE_CART_STEP,
+      FORCE_BASE_CART_MASS, FORCE_DISC_MASS, FORCE_DEFAULT_CART_MASS,
+    },
+  };
+  window.__newtonLabReady = true;
+}
+
+function init() {
+  cacheElements();
+  initBitmaps();
+  attachEvents();
+  setupCanvasObservers();
+  resizeAll();
+  updateUI();
+  drawAll();
+  exposeDebug();
+  startRun();
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init, { once: true });
+} else {
+  init();
+}
+
+})();
+
+</script>
+<style id="ycdg-style">
+/* 昱成自然｜全站教學頁共用工具列：合作信箱＋小額贊助
+   固定在畫面右上角；若頁面右上角已有按鈕，JS 會避開、改排在它們左側。
+   兩個入口按鈕只有圖示，沒有可見文字。 */
+#ycdg-root {
+  position: fixed;
+  top: max(10px, env(safe-area-inset-top, 0px));
+  right: max(10px, env(safe-area-inset-right, 0px));
+  z-index: 2147483000;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+  font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", "Heiti TC", sans-serif;
+}
+#ycdg-root .ycdg-btn {
+  box-sizing: border-box;
+  -webkit-appearance: none;
+  appearance: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  border: 1.5px solid #1d2832;
+  border-radius: 12px;
+  background: #fffaf0;
+  color: #19232d;
+  box-shadow: 3px 3px 0 rgba(11, 22, 32, 0.18);
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+  line-height: 1;
+  text-align: center;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+#ycdg-root .ycdg-btn:hover { background: #f4ead8; }
+#ycdg-root .ycdg-btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 rgba(11, 22, 32, 0.18);
+}
+#ycdg-root .ycdg-btn:focus-visible {
+  outline: 3px solid #1b7fd6;
+  outline-offset: 3px;
+}
+#ycdg-root .ycdg-btn svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+#ycdg-root .ycdg-btn[hidden] { display: none !important; }
+.ycdg-hidden-legacy { display: none !important; }
+
+.ycdg-dialog {
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  height: fit-content;
+  width: min(470px, calc(100vw - 32px));
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  padding: 22px 24px 20px;
+  border: 1.5px solid #1d2832;
+  border-radius: 18px;
+  background: #fffaf0;
+  color: #19232d;
+  box-shadow: 8px 8px 0 rgba(11, 22, 32, 0.28);
+  overflow: auto;
+  font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", "Heiti TC", sans-serif;
+  color-scheme: light;
+  text-align: left;
+  letter-spacing: normal;
+}
+.ycdg-dialog * { box-sizing: border-box; }
+.ycdg-dialog::backdrop { background: rgba(7, 14, 22, 0.58); }
+.ycdg-dialog button:focus-visible,
+.ycdg-dialog a:focus-visible {
+  outline: 3px solid #1b7fd6;
+  outline-offset: 3px;
+}
+
+.ycdg-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+.ycdg-kicker {
+  margin: 0;
+  color: #69737a;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.15em;
+}
+.ycdg-close {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1.5px solid #1d2832;
+  border-radius: 10px;
+  background: #fffaf0;
+  color: #19232d;
+  box-shadow: 2px 2px 0 rgba(11, 22, 32, 0.18);
+  cursor: pointer;
+}
+.ycdg-close:hover { background: #f4ead8; }
+.ycdg-close svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ycdg-dialog h2 {
+  margin: 0 0 14px;
+  padding: 0;
+  color: #19232d;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+.ycdg-mail {
+  display: inline-block;
+  max-width: 100%;
+  color: #19232d;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+}
+.ycdg-mail:hover { color: #1b6f9c; }
+.ycdg-note {
+  margin: 13px 0 0;
+  color: #49545d;
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+.ycdg-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+.ycdg-action {
+  min-height: 36px;
+  padding: 0 16px;
+  border: 1.5px solid #1d2832;
+  border-radius: 10px;
+  background: #19232d;
+  color: #fffaf0;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 rgba(11, 22, 32, 0.18);
+}
+.ycdg-action:hover { background: #24313d; }
+.ycdg-amounts {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin: 4px 0 14px;
+}
+.ycdg-amount {
+  min-height: 44px;
+  padding: 6px 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid #1d2832;
+  border-radius: 11px;
+  background: #fffdf8;
+  color: #19232d;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 rgba(11, 22, 32, 0.18);
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+.ycdg-amount:hover { background: #f4ead8; }
+.ycdg-amount:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 rgba(11, 22, 32, 0.18);
+}
+
+.ycdg-confirm {
+  width: min(320px, calc(100vw - 32px));
+  padding: 22px 24px 20px;
+  text-align: center;
+}
+.ycdg-confirm-title {
+  margin: 0 0 18px;
+  padding: 0;
+  color: #19232d;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+.ycdg-confirm-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.ycdg-confirm-actions button {
+  min-width: 92px;
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 1.5px solid #1d2832;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 2px 2px 0 rgba(11, 22, 32, 0.18);
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+.ycdg-no { background: #fffdf8; color: #19232d; }
+.ycdg-no:hover { background: #f4ead8; }
+.ycdg-yes { background: #19232d; color: #fffaf0; }
+.ycdg-yes:hover { background: #2b3947; }
+.ycdg-confirm-actions button:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 rgba(11, 22, 32, 0.18);
+}
+
+@media (max-width: 520px) {
+  #ycdg-root { gap: 5px; }
+  #ycdg-root .ycdg-btn { width: 40px; height: 40px; border-radius: 11px; }
+  #ycdg-root .ycdg-btn svg { width: 20px; height: 20px; }
+  .ycdg-dialog {
+    width: min(470px, calc(100vw - 24px));
+    max-width: calc(100vw - 24px);
+    padding: 18px 18px 16px;
+  }
+  .ycdg-dialog h2 { font-size: 20px; }
+  .ycdg-amounts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ycdg-confirm { width: min(300px, calc(100vw - 24px)); padding: 18px 18px 16px; }
+  .ycdg-confirm-title { font-size: 18px; }
+}
+
+@media print {
+  #ycdg-root { display: none !important; }
+}
+</style>
+<div id="ycdg-root" role="group" aria-label="合作信箱與小額贊助">
+  <button type="button" id="ycdg-contact" class="ycdg-btn" aria-label="合作信箱" aria-haspopup="dialog" aria-controls="ycdg-contact-dialog">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+      <path d="M3.5 7.5 12 13.5l8.5-6"></path>
+    </svg>
+  </button>
+  <button type="button" id="ycdg-donate" class="ycdg-btn" aria-label="小額贊助" aria-haspopup="dialog" aria-controls="ycdg-confirm">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path>
+    </svg>
+  </button>
+  <button type="button" id="ycdg-fullscreen" class="ycdg-btn" aria-label="全螢幕" aria-pressed="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M4 9V5a1 1 0 0 1 1-1h4M20 9V5a1 1 0 0 0-1-1h-4M4 15v4a1 1 0 0 0 1 1h4M20 15v4a1 1 0 0 1-1 1h-4"></path>
+    </svg>
+  </button>
+</div>
+
+<dialog id="ycdg-contact-dialog" class="ycdg-dialog" aria-labelledby="ycdg-contact-title">
+  <div class="ycdg-top">
+    <p class="ycdg-kicker">合作信箱</p>
+    <button type="button" class="ycdg-close" data-ycdg-close aria-label="關閉合作信箱">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M6 6l12 12M18 6L6 18"></path>
+      </svg>
+    </button>
+  </div>
+  <h2 id="ycdg-contact-title">昱成個人工作室-聯絡信箱</h2>
+  <a class="ycdg-mail" href="mailto:science20171101@gamil.com">science20171101@gamil.com</a>
+  <p class="ycdg-note">點擊信箱可開啟郵件程式；合作、教材授權或教學交流都歡迎來信。</p>
+  <div class="ycdg-actions">
+    <button type="button" class="ycdg-action" data-ycdg-close>關閉</button>
+  </div>
+</dialog>
+
+<dialog id="ycdg-confirm" class="ycdg-dialog ycdg-confirm" role="alertdialog" aria-modal="true" aria-labelledby="ycdg-confirm-title">
+  <p id="ycdg-confirm-title" class="ycdg-confirm-title">是否要小額贊助？</p>
+  <div class="ycdg-confirm-actions">
+    <button type="button" class="ycdg-no" data-ycdg-no>否</button>
+    <button type="button" class="ycdg-yes" data-ycdg-yes>是</button>
+  </div>
+</dialog>
+
+<dialog id="ycdg-donate-dialog" class="ycdg-dialog" aria-labelledby="ycdg-donate-title">
+  <div class="ycdg-top">
+    <p class="ycdg-kicker">小額贊助</p>
+    <button type="button" class="ycdg-close" data-ycdg-close aria-label="關閉小額贊助">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M6 6l12 12M18 6L6 18"></path>
+      </svg>
+    </button>
+  </div>
+  <h2 id="ycdg-donate-title">支持科學教材繼續更新</h2>
+  <div class="ycdg-amounts" role="group" aria-label="贊助金額">
+    <a class="ycdg-amount" data-amount="100" href="https://p.ecpay.com.tw/668834C" target="_blank" rel="noopener noreferrer">NT$100</a>
+    <a class="ycdg-amount" data-amount="200" href="https://p.ecpay.com.tw/05E77E0" target="_blank" rel="noopener noreferrer">NT$200</a>
+    <a class="ycdg-amount" data-amount="500" href="https://p.ecpay.com.tw/6D768D0" target="_blank" rel="noopener noreferrer">NT$500</a>
+    <a class="ycdg-amount" data-amount="1000" href="https://p.ecpay.com.tw/62AE495" target="_blank" rel="noopener noreferrer">NT$1,000</a>
+    <a class="ycdg-amount" data-amount="2000" href="https://p.ecpay.com.tw/84588E0" target="_blank" rel="noopener noreferrer">NT$2,000</a>
+  </div>
+</dialog>
+<script id="ycdg-script">
+(function () {
+  'use strict';
+
+  var root = document.getElementById('ycdg-root');
+  if (!root) return;
+
+  var contactBtn = document.getElementById('ycdg-contact');
+  var donateBtn = document.getElementById('ycdg-donate');
+  var fullscreenBtn = document.getElementById('ycdg-fullscreen');
+  var contactDialog = document.getElementById('ycdg-contact-dialog');
+  var confirmDialog = document.getElementById('ycdg-confirm');
+  var donateDialog = document.getElementById('ycdg-donate-dialog');
+
+  function openDialog(dialog) {
+    if (!dialog) return;
+    if (typeof dialog.showModal === 'function') {
+      if (!dialog.open) dialog.showModal();
+    } else {
+      dialog.setAttribute('open', '');
+    }
+  }
+
+  function closeDialog(dialog) {
+    if (!dialog) return;
+    if (typeof dialog.close === 'function') {
+      if (dialog.open) dialog.close();
+    } else {
+      dialog.removeAttribute('open');
+    }
+  }
+
+  function stop(event) {
+    if (event && event.stopPropagation) event.stopPropagation();
+  }
+
+  function openFrom(button, dialog) {
+    if (!button || !dialog) return;
+    button.addEventListener('click', function (event) {
+      stop(event);
+      openDialog(dialog);
+    });
+  }
+
+  openFrom(contactBtn, contactDialog);
+  openFrom(donateBtn, confirmDialog);
+
+  var noButton = confirmDialog ? confirmDialog.querySelector('[data-ycdg-no]') : null;
+  var yesButton = confirmDialog ? confirmDialog.querySelector('[data-ycdg-yes]') : null;
+
+  if (noButton) {
+    noButton.addEventListener('click', function (event) {
+      stop(event);
+      closeDialog(confirmDialog);
+    });
+  }
+
+  if (yesButton) {
+    yesButton.addEventListener('click', function (event) {
+      stop(event);
+      closeDialog(confirmDialog);
+      openDialog(donateDialog);
+    });
+  }
+
+  var rootElement = document.documentElement;
+  var fullscreenSupported = Boolean(
+    rootElement.requestFullscreen || rootElement.webkitRequestFullscreen || rootElement.msRequestFullscreen
+  );
+
+  function syncFullscreenButton() {
+    if (!fullscreenBtn) return;
+    var on = Boolean(document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement);
+    fullscreenBtn.setAttribute('aria-pressed', String(on));
+    fullscreenBtn.setAttribute('aria-label', on ? '離開全螢幕' : '全螢幕');
+    fullscreenBtn.classList.toggle('is-fullscreen', on);
+  }
+
+  if (fullscreenBtn) {
+    if (!fullscreenSupported) fullscreenBtn.hidden = true;
+    fullscreenBtn.addEventListener('click', function (event) {
+      stop(event);
+      try {
+        var activeFullscreen = document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement;
+        if (activeFullscreen) {
+          var exited = document.exitFullscreen
+            ? document.exitFullscreen()
+            : (document.webkitExitFullscreen ? document.webkitExitFullscreen() : document.msExitFullscreen());
+          if (exited && typeof exited.catch === 'function') exited.catch(function () {});
+        } else {
+          var entered = rootElement.requestFullscreen
+            ? rootElement.requestFullscreen()
+            : (rootElement.webkitRequestFullscreen ? rootElement.webkitRequestFullscreen() : rootElement.msRequestFullscreen());
+          if (entered && typeof entered.catch === 'function') entered.catch(function () {});
+        }
+      } catch (err) {}
+    });
+    document.addEventListener('fullscreenchange', syncFullscreenButton);
+    document.addEventListener('webkitfullscreenchange', syncFullscreenButton);
+    document.addEventListener('MSFullscreenChange', syncFullscreenButton);
+    syncFullscreenButton();
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-ycdg-close]'), function (button) {
+    button.addEventListener('click', function (event) {
+      stop(event);
+      var dialog = button.closest ? button.closest('dialog') : null;
+      if (dialog) closeDialog(dialog);
+    });
+  });
+
+  [contactDialog, confirmDialog, donateDialog].forEach(function (dialog) {
+    if (!dialog) return;
+    dialog.addEventListener('click', function (event) {
+      stop(event);
+      if (event.target === dialog) closeDialog(dialog);
+    });
+  });
+
+  // 全站工具列已有統一的全螢幕圖示；隱藏各頁原本大小、配色不一的全螢幕按鈕。
+  function isLegacyFullscreen(el) {
+    if (!el || (root && root.contains(el))) return false;
+    if (el.closest && el.closest('.ycdg-dialog')) return false;
+    var outer = typeof el.className === 'string' ? el.className : '';
+    var sig = [el.id || '', outer, el.getAttribute('aria-label') || '', el.getAttribute('title') || ''].join(' ');
+    if (/全螢幕|全屏|fullscreen|full-screen/i.test(sig)) return true;
+    return /^(fs|fsbtn|fs-btn|fullscreenbtn|fullscreen|fullscreen-btn|btn-fs|btn-full)$/i.test(el.id || '');
+  }
+
+  function hideLegacyFullscreen() {
+    if (!fullscreenSupported) return;
+    var controls = document.querySelectorAll('button, a[href], [role="button"]');
+    for (var i = 0; i < controls.length; i += 1) {
+      if (isLegacyFullscreen(controls[i])) controls[i].classList.add('ycdg-hidden-legacy');
+    }
+  }
+
+  // 盡量靠右上角；若頁面本來就有右上角按鈕（例如暫停），
+  // 自動往左避開，避免蓋住原本的控制項。
+  function overlaps(a, b) {
+    return !(a.right <= b.left - 4 || a.left >= b.right + 4 || a.bottom <= b.top - 4 || a.top >= b.bottom + 4);
+  }
+
+  function placeToolbar() {
+    hideLegacyFullscreen();
+    root.style.right = '';
+    root.style.top = '';
+    var maxShift = Math.max(8, window.innerWidth - 8 - root.offsetWidth);
+    for (var pass = 0; pass < 8; pass += 1) {
+      var rootRect = root.getBoundingClientRect();
+      var minLeft = Infinity;
+      var candidates = document.querySelectorAll('button, a[href], [role="button"], input, select, textarea');
+      for (var i = 0; i < candidates.length; i += 1) {
+        var el = candidates[i];
+        if (el === root || root.contains(el)) continue;
+        if (el.closest && el.closest('.ycdg-dialog')) continue;
+        var rect = el.getBoundingClientRect();
+        if (rect.width <= 0 || rect.height <= 0) continue;
+        if (!overlaps(rootRect, rect)) continue;
+        if (rect.left < minLeft) minLeft = rect.left;
+      }
+      if (!isFinite(minLeft)) break;
+      var nextRight = Math.min(Math.round(window.innerWidth - minLeft + 8), maxShift);
+      if (nextRight <= 8) break;
+      root.style.right = nextRight + 'px';
+    }
+  }
+
+  placeToolbar();
+  window.addEventListener('load', placeToolbar);
+  window.addEventListener('resize', placeToolbar);
+  window.addEventListener('orientationchange', function () { window.setTimeout(placeToolbar, 200); });
+  window.setTimeout(placeToolbar, 400);
+  window.setTimeout(placeToolbar, 1500);
+})();
+</script>
+</body>
+</html>
